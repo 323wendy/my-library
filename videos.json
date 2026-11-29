@@ -1,7 +1,7 @@
 {
   "app": "나만의 기록",
   "version": 1,
-  "updatedAt": "2026-11-29T04:49:35.389Z",
+  "updatedAt": "2026-11-29T04:50:59.013Z",
   "count": 4,
   "items": [
     {
@@ -61,11 +61,11 @@
       "endDate": "",
       "status": "봤음",
       "cover": "https://search.pstatic.net/common?type=f208_312&src=https%3A%2F%2Fcsearch-phinf.pstatic.net%2F20261001_84%2F1790852554098oSMf4_JPEG%2F24956cd2289922387b935893924b98d4.jpg",
-      "note": "서바이벌 중 최고",
+      "note": "서바이벌 중 최고\n레드 블루 화이트 골드팀",
       "rating": 3,
       "quotes": [],
       "link": "",
-      "updatedAt": "2026-11-21T12:40:08.475Z",
+      "updatedAt": "2026-11-29T04:50:58.109Z",
       "createdAt": "2026-11-21T12:40:08.474Z"
     }
   ]
