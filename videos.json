@@ -1,9 +1,25 @@
 {
   "app": "나만의 기록",
   "version": 1,
-  "updatedAt": "2026-11-28T06:44:11.827Z",
-  "count": 3,
+  "updatedAt": "2026-11-29T04:49:06.084Z",
+  "count": 4,
   "items": [
+    {
+      "id": "e1a79221-732f-44de-8820-a1c0c59eaf85",
+      "title": "mr.플랑크톤",
+      "creator": "홍종찬",
+      "kind": "드라마",
+      "startDate": "2026-11-28",
+      "endDate": "",
+      "status": "보는 중",
+      "cover": "https://www.netflix.com/kr/title/81506124",
+      "note": "우도환-머리에 새알심 폭탄 / 이유미-조기폐경 곧 신부",
+      "rating": 3,
+      "quotes": [],
+      "link": "",
+      "updatedAt": "2026-11-29T04:49:05.179Z",
+      "createdAt": "2026-11-29T04:49:05.179Z"
+    },
     {
       "id": "56ef6fa6-8ac8-412d-b092-eb81f27df76d",
       "title": "100일의 거짓말",
