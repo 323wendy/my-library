@@ -1,25 +1,9 @@
 {
   "app": "나만의 기록",
   "version": 1,
-  "updatedAt": "2026-12-02T13:37:35.661Z",
+  "updatedAt": "2026-12-02T13:37:56.563Z",
   "count": 4,
   "items": [
-    {
-      "id": "56ef6fa6-8ac8-412d-b092-eb81f27df76d",
-      "title": "100일의 거짓말",
-      "creator": "유인식",
-      "kind": "드라마",
-      "startDate": "2026-11-03",
-      "endDate": "",
-      "status": "보는 중",
-      "cover": "https://en.wikipedia.org/wiki/Special:FilePath/100_Days_of_Deception_poster.jpeg?width=400",
-      "note": "",
-      "rating": 3,
-      "quotes": [],
-      "link": "",
-      "updatedAt": "2026-11-17T06:56:38.596Z",
-      "createdAt": "2026-11-17T06:56:38.596Z"
-    },
     {
       "id": "e1a79221-732f-44de-8820-a1c0c59eaf85",
       "title": "mr.플랑크톤",
@@ -35,6 +19,22 @@
       "link": "",
       "updatedAt": "2026-12-02T13:37:34.756Z",
       "createdAt": "2026-11-29T04:49:05.179Z"
+    },
+    {
+      "id": "56ef6fa6-8ac8-412d-b092-eb81f27df76d",
+      "title": "100일의 거짓말",
+      "creator": "유인식",
+      "kind": "드라마",
+      "startDate": "2026-11-03",
+      "endDate": "2026-11-30",
+      "status": "봤음",
+      "cover": "https://en.wikipedia.org/wiki/Special:FilePath/100_Days_of_Deception_poster.jpeg?width=400",
+      "note": "",
+      "rating": 3,
+      "quotes": [],
+      "link": "",
+      "updatedAt": "2026-12-02T13:37:55.659Z",
+      "createdAt": "2026-11-17T06:56:38.596Z"
     },
     {
       "id": "1a5d112e-10df-4108-889a-00ad87eeac80",
