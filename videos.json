@@ -1,25 +1,9 @@
 {
   "app": "나만의 기록",
   "version": 1,
-  "updatedAt": "2026-11-29T06:53:25.000Z",
+  "updatedAt": "2026-12-02T13:37:35.661Z",
   "count": 4,
   "items": [
-    {
-      "id": "e1a79221-732f-44de-8820-a1c0c59eaf85",
-      "title": "mr.플랑크톤",
-      "creator": "홍종찬",
-      "kind": "드라마",
-      "startDate": "2026-11-28",
-      "endDate": "",
-      "status": "보는 중",
-      "cover": "https://i.namu.wiki/i/W4VMZJSrBqIum1s1b76GcjOoaX--1deIBMTw8qLPVRfYa59yini72p2bh70HF4Nx-NiCMCT34imKXJPnfuNYufhEB_CZsGr9H0S8Le-PWttUIJsHsUXF0fAZiGEk5_c8cjlae9ZL87FCGUFEPv6mpQ.webp",
-      "note": "우도환(해조)-머리에 새알심 폭탄 / 이유미(조재미)-고아 조기폐경 곧 신부 / 오정세(어흥)-한의사. 손 귀한 집 장남",
-      "rating": 3,
-      "quotes": [],
-      "link": "",
-      "updatedAt": "2026-11-29T06:53:24.096Z",
-      "createdAt": "2026-11-29T04:49:05.179Z"
-    },
     {
       "id": "56ef6fa6-8ac8-412d-b092-eb81f27df76d",
       "title": "100일의 거짓말",
@@ -35,6 +19,22 @@
       "link": "",
       "updatedAt": "2026-11-17T06:56:38.596Z",
       "createdAt": "2026-11-17T06:56:38.596Z"
+    },
+    {
+      "id": "e1a79221-732f-44de-8820-a1c0c59eaf85",
+      "title": "mr.플랑크톤",
+      "creator": "홍종찬",
+      "kind": "드라마",
+      "startDate": "2026-11-28",
+      "endDate": "2026-12-02",
+      "status": "봤음",
+      "cover": "https://i.namu.wiki/i/W4VMZJSrBqIum1s1b76GcjOoaX--1deIBMTw8qLPVRfYa59yini72p2bh70HF4Nx-NiCMCT34imKXJPnfuNYufhEB_CZsGr9H0S8Le-PWttUIJsHsUXF0fAZiGEk5_c8cjlae9ZL87FCGUFEPv6mpQ.webp",
+      "note": "우도환(해조)-머리에 새알심 폭탄 / 이유미(조재미)-고아 조기폐경 곧 신부 / 오정세(어흥)-한의사. 손 귀한 집 장남",
+      "rating": 3,
+      "quotes": [],
+      "link": "",
+      "updatedAt": "2026-12-02T13:37:34.756Z",
+      "createdAt": "2026-11-29T04:49:05.179Z"
     },
     {
       "id": "1a5d112e-10df-4108-889a-00ad87eeac80",
