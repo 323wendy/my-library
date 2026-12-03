@@ -1,8 +1,8 @@
 {
   "app": "나만의 기록",
   "version": 3,
-  "updatedAt": "2026-11-28T08:49:21.985Z",
-  "count": 21,
+  "updatedAt": "2026-12-03T00:17:58.015Z",
+  "count": 22,
   "books": [
     {
       "id": "c55b5e15-13bf-4118-984e-39cc7c907a5f",
@@ -36,6 +36,22 @@
       ],
       "updatedAt": "2026-11-28T08:49:21.079Z",
       "createdAt": "2026-11-28T07:34:30.481Z"
+    },
+    {
+      "id": "a7a9c5dd-3997-4ffa-96a4-dd76e9337988",
+      "title": "인생의 베일",
+      "author": "서머싯 몸",
+      "category": "소설",
+      "startDate": "2026-11-25",
+      "endDate": "",
+      "finishedAt": "",
+      "status": "읽는 중",
+      "cover": "https://books.google.com/books/content?id=X2vEILHqPGQC&printsec=frontcover&img=1&zoom=3&source=gbs_gdata",
+      "memo": "인생에 대한 깊은 통찰이 돋보이는 감동적인 러브스토리 󰡔달과 6펜스󰡕, 󰡔인간의 굴레에서󰡕의 작가 서머싯 몸의 또 다른 걸작 󰡔인생의 베일󰡕은 허영과 욕망이라는 인간의..",
+      "rating": 0,
+      "quotes": [],
+      "updatedAt": "2026-12-03T00:17:57.111Z",
+      "createdAt": "2026-12-03T00:17:57.111Z"
     },
     {
       "id": "e4744cc2-65e5-450c-a6a8-c4d2727e53e6",
