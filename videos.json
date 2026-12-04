@@ -1,9 +1,25 @@
 {
   "app": "나만의 기록",
   "version": 1,
-  "updatedAt": "2026-12-02T13:37:56.563Z",
-  "count": 4,
+  "updatedAt": "2026-12-04T13:28:25.932Z",
+  "count": 5,
   "items": [
+    {
+      "id": "a0153d66-168c-4fec-9a03-356affbfaec9",
+      "title": "from",
+      "creator": "",
+      "kind": "드라마",
+      "startDate": "2026-12-04",
+      "endDate": "",
+      "status": "보는 중",
+      "cover": "https://en.wikipedia.org/wiki/Special:FilePath/From_title_card.jpg?width=400",
+      "note": "성씨 (From)",
+      "rating": 0,
+      "quotes": [],
+      "link": "",
+      "updatedAt": "2026-12-04T13:28:25.028Z",
+      "createdAt": "2026-12-04T13:28:25.028Z"
+    },
     {
       "id": "e1a79221-732f-44de-8820-a1c0c59eaf85",
       "title": "mr.플랑크톤",
