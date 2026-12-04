@@ -1,7 +1,7 @@
 {
   "app": "나만의 기록",
   "version": 1,
-  "updatedAt": "2026-12-04T13:36:37.863Z",
+  "updatedAt": "2026-12-04T13:43:57.586Z",
   "count": 5,
   "items": [
     {
@@ -13,11 +13,11 @@
       "endDate": "",
       "status": "보는 중",
       "cover": "https://en.wikipedia.org/wiki/Special:FilePath/From_title_card.jpg?width=400",
-      "note": "성씨 (From)",
+      "note": "스티븐 보안관 /",
       "rating": 0,
       "quotes": [],
       "link": "",
-      "updatedAt": "2026-12-04T13:36:37.423Z",
+      "updatedAt": "2026-12-04T13:43:56.684Z",
       "createdAt": "2026-12-04T13:28:25.028Z"
     },
     {
