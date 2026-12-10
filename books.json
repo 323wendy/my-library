@@ -1,7 +1,7 @@
 {
   "app": "나만의 기록",
   "version": 3,
-  "updatedAt": "2026-12-03T00:17:58.015Z",
+  "updatedAt": "2026-12-10T00:28:25.857Z",
   "count": 22,
   "books": [
     {
@@ -49,8 +49,14 @@
       "cover": "https://books.google.com/books/content?id=X2vEILHqPGQC&printsec=frontcover&img=1&zoom=3&source=gbs_gdata",
       "memo": "인생에 대한 깊은 통찰이 돋보이는 감동적인 러브스토리 󰡔달과 6펜스󰡕, 󰡔인간의 굴레에서󰡕의 작가 서머싯 몸의 또 다른 걸작 󰡔인생의 베일󰡕은 허영과 욕망이라는 인간의..",
       "rating": 0,
-      "quotes": [],
-      "updatedAt": "2026-12-03T00:17:57.111Z",
+      "quotes": [
+        {
+          "id": "6ade2d9b-5f18-4651-88e4-36f0ec57f9eb",
+          "text": "불륜 이후. 콜레라. 키티",
+          "createdAt": "2026-12-10T00:28:24.954Z"
+        }
+      ],
+      "updatedAt": "2026-12-10T00:28:24.954Z",
       "createdAt": "2026-12-03T00:17:57.111Z"
     },
     {
