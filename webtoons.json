@@ -1,9 +1,26 @@
 {
   "app": "나만의 기록",
   "version": 1,
-  "updatedAt": "2026-11-21T08:24:33.242Z",
-  "count": 3,
+  "updatedAt": "2026-12-11T07:13:45.322Z",
+  "count": 4,
   "items": [
+    {
+      "id": "5f9bb87a-dff9-437b-9c79-307abfe479a6",
+      "title": "남편은 한 명으로 족하다",
+      "creator": "고선영",
+      "kind": "웹툰",
+      "platform": "",
+      "startDate": "2026-12-10",
+      "endDate": "2026-12-11",
+      "status": "완독",
+      "cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx181317-192roftWXCDr.jpg",
+      "note": "모두가 매료에 빠져서 날 좋아함. 행복할까? \n남3",
+      "rating": 2,
+      "quotes": [],
+      "link": "https://anilist.co/manga/181317",
+      "updatedAt": "2026-12-11T07:13:44.411Z",
+      "createdAt": "2026-12-11T07:13:44.411Z"
+    },
     {
       "id": "dbc51662-880c-4198-8c64-b0a0af180ef5",
       "title": "미완결",
