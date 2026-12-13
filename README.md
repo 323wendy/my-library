@@ -7,13 +7,15 @@ GitHub Pages에 올리면 폰 홈 화면에 앱처럼 설치할 수 있습니다
 - 실서비스: <https://323wendy.github.io/my-library/>
 - **첫 화면 잠금**: 앱을 열면 비밀번호를 넣어야 기록이 열립니다(한 번 열면 새로고침 전까지 유지, `🔒 잠금`으로 다시 잠금).
 - **전체 암호화**: 기록은 모두 금고 비밀번호에서 만든 열쇠(PBKDF2-SHA256 210,000회 + AES-GCM)로 암호화해
-  `books.enc.json` · `videos.enc.json` · `webtoons.enc.json` · `diary.enc.json` 에 저장합니다.
+  `books.enc.json` · `videos.enc.json` · `webtoons.enc.json` · `diary.enc.json` · `english-answers.enc.json` 에 저장합니다.
   공개 저장소여도 내용은 알아볼 수 없고, 비밀번호는 어디에도 저장하지 않습니다.
 - 금고 머리말(공개): `vault.enc.json` — salt·반복 횟수·확인용 암호문만 들어 있습니다.
 
 ## 화면
 
-- **네 가지 탭** — 📚 독서 / 🎬 영상 / 🖍️ 웹툰·웹소설 / 🗓️ 나의 하루. 탭마다 자기 기록만 보여 주고, 탭마다 포인트 색이 살짝 다릅니다(크림 · 라벤더 · 피치 · 세이지).
+- **세 갈래 탭** — 🗓️ 하루 / 🎨 문화 / 🔤 영어. 앱을 열면 첫 화면이 🗓️ 하루(달력)입니다.
+  - 🎨 문화 안에 📚 독서 / 🎬 영상 / 🖍️ 웹툰·웹소설 세 가지 기록이 들어 있고, 갈래마다 포인트 색이 살짝 다릅니다(크림 · 라벤더 · 피치).
+  - 🔤 영어는 '나만의 영어 공부'(my-english)를 그대로 옮겨 온 화면입니다(달력 · Day 학습 · 힌트/정답 비교 · 스티커 · ★ 체크 문장 테스트).
 - **🗓️ 나의 하루 (달력)** — 연도를 고르면(2026은 12월부터, 2027·2028은 1월부터) 달이 아래로 계속 이어지고, 스크롤하면 다음 달이 자동으로 붙습니다. 날짜 칸에는 그날의 자판 글 요약·손글씨/그림 썸네일·스티커가 작게 보입니다. 칸을 누르면 크게 열려 S펜·터치로 필기·색칠(색 8가지, 펜 3굵기, 지우개, 되돌리기, 전체 지우기), 자판 기록, 스티커 6종(헬스·필테·생리·감기·소화불량·모임) 붙이기·옮기기·지우기를 할 수 있습니다.
 - **목록 보기** — 3열 표지 그리드, 분류 칩(전체 / ★★★ / ★★ / ★ / 분야…), 상태 칩(전체 / 완료 / 중단 / 보는 중), 제목·저자·한 줄 평·문구 실시간 검색.
 - **정렬** — '보는 중'(책은 '읽는 중')이 항상 맨 앞, 나머지는 끝난 날짜 최신순. 날짜가 없으면 맨 뒤.
@@ -36,6 +38,7 @@ GitHub Pages에 올리면 폰 홈 화면에 앱처럼 설치할 수 있습니다
 | 🎬 영상 | `videos.json` (`items`) | 봤음 / 중단 / 보는 중 | 영화·드라마·애니·예능·다큐 | 감독·제작, 링크, 표지·감독 자동 검색 |
 | 🖍️ 웹툰·웹소설 | `webtoons.json` (`items`) | 완독 / 중단 / 보는 중 | 웹툰·웹소설 | 작가·원작, 플랫폼(네이버웹툰·카카오페이지·리디…), 링크, 표지·작가 자동 검색 |
 | 🗓️ 나의 하루 | `diary.enc.json` (`entries`) | — | — | 날짜별 자판 글·손글씨/그림(캔버스)·스티커 6종, 연도별 누적 달력 |
+| 🔤 영어 | `english-days.json` (강의·문항 · 평문) / `english-answers.enc.json` (내 답안·완료·스티커·복습 체크 · 암호문) | — | — | 달력에서 Day 열기, 문장별 답안·힌트·정답 낱말 비교, ★ 체크 문장 테스트 |
 
 ## 파일 구성
 
@@ -47,12 +50,16 @@ my-library/
 ├─ core.js                 데이터 로직 (기록 종류 정의, 파싱/병합/통계) — DOM 없이 동작
 ├─ vault.js                첫 화면 잠금 · 열쇠(PBKDF2) · 암호화(AES-GCM) · 암호문 파일 읽기/쓰기
 ├─ diary.js                🗓️ 나의 하루 달력 · 캔버스 펜/색칠 · 스티커 · 암호화 저장
+├─ english.js              🔤 영어 탭 (my-english 통합) · 답안 암호화 저장
+├─ english.css             🔤 영어 화면 스타일 (#view-english 안에서만 적용)
 ├─ sync.js                 기기 간 동기화 (GitHub Contents API, 암호문 파일별)
 ├─ vault.enc.json          금고 머리말 (salt · 반복 횟수 · 확인용 암호문)
 ├─ books.enc.json          독서 기록 (암호문, 19권)
 ├─ videos.enc.json         영상 기록 (암호문)
 ├─ webtoons.enc.json       웹툰·웹소설 기록 (암호문)
 ├─ diary.enc.json          나의 하루 기록 (암호문)
+├─ english-days.json       영어 학습 강의·문항 (평문 — 예약 작업이 Day를 추가)
+├─ english-answers.enc.json 내 영어 답안·완료·스티커·복습 체크 (암호문)
 ├─ covers/                 예전 샘플 책 표지 이미지
 ├─ manifest.webmanifest    PWA 설정 (홈 화면 추가)
 ├─ sw.js                   오프라인 캐시
@@ -137,7 +144,7 @@ my-library/
 
 ## 데이터는 어떻게 저장되나요
 
-- `books.enc.json` · `videos.enc.json` · `webtoons.enc.json` · `diary.enc.json` = **암호문으로 저장되는 기본 목록**(공개 저장소여도 내용은 안 보임). `secret-webtoons.json`은 비밀 보관함 전용 암호문입니다.
+- `books.enc.json` · `videos.enc.json` · `webtoons.enc.json` · `diary.enc.json` · `english-answers.enc.json` = **암호문으로 저장되는 기본 목록**(공개 저장소여도 내용은 안 보임). `secret-webtoons.json`은 비밀 보관함 전용 암호문입니다.
 - 브라우저 `localStorage` = 내가 고친 내용·스냅샷·나의 하루 기록을 **같은 열쇠로 암호화해서**(`reading-app:vault:*`) 보관합니다. 예전 평문(`reading-app:v1`)은 처음 열 때 한 번 암호문으로 옮기고 지웁니다.
 - 앱을 열 때 두 가지를 **`id` 기준으로 합칩니다.** 그래서 앱에서 고치거나 지운 기록은 JSON이 바뀌어도 내 선택이 유지되고, JSON에 새로 올라온 기록은 폰에도 나타납니다.
 - 웹툰·웹소설은 따로 된 칸에서 봅니다. 예전에 독서 목록에 있던 웹툰·웹소설은 `webtoons.json`으로 옮겼습니다.
@@ -149,7 +156,7 @@ my-library/
 - 외부 라이브러리 없음. 데이터 `fetch`는 캐시를 피하려고 `?t=시간`을 붙입니다.
 - `core.js`는 화면과 분리되어 있어 브라우저 없이도 테스트할 수 있습니다(`module.exports` 지원). 세 기록 종류의 정의(`COLLECTIONS`)도 여기에 있습니다.
 - 서비스 워커는 앱 껍데기만 캐시하고 기록 JSON 세 개는 항상 네트워크를 먼저 확인합니다.
-  코드를 고친 뒤 폰에서 옛 화면이 보이면 `sw.js`의 `CACHE` 이름(`shelf-v6`)을 올리면 됩니다.
+  코드를 고친 뒤 폰에서 옛 화면이 보이면 `sw.js`의 `CACHE` 이름(`shelf-v15`)을 올리면 됩니다.
 - 동기화는 `core.js`의 `mergeForSync`(순수 함수)와 `sync.js`(통신·상태, 파일별)로 나뉩니다. 병합 규칙은 `mergeForSync` 한 곳에만 있습니다.
 - 표지·저자 검색은 `books.google.com/books/feeds/volumes`(키 없이 CORS 허용)와 `openlibrary.org`를 함께 써서 결과를 합칩니다.
   Google Books의 `www.googleapis.com/books/v1`은 키 없는 요청이 하루 할당량 0으로 막혀 있어 마지막 순서로만 시도합니다.
