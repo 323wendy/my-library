@@ -4,7 +4,9 @@
    · 날짜 칸에 자판 글 · 손글씨/그림 · 스티커를 남깁니다.
    · S펜/터치로 캔버스에 그리고 색칠하고, 지우개·실행 취소·전체 지우기를 씁니다.
    · 스티커는 `😊 스티커` 버튼을 눌러 연 패널에서 고릅니다 — 캐릭터 25종(stickers/char-*.webp),
-     손그림 6종(헬스 · 필테 · 생리 · 감기 · 소화불량 · 모임), 이모지 55종.
+     손그림 7종(헬스 · 필테 · 생리 · 감기 · 소화불량 · 모임 · 유튜브), 이모지 55종.
+   · 스티커를 누르면 오른쪽 아래 ↘ 손잡이를 끌거나 −/+ 로 크기를 바꿉니다.
+     크기(scale 0.5~2.6)는 확대 보드와 달력 칸에 같은 비율로 저장됩니다.
    · 기록은 금고 열쇠로 암호화해 diary.enc.json 에 저장합니다(공개 저장소여도 내용은 안 보임).
    ============================================================ */
 (function (root) {
@@ -26,6 +28,15 @@
   var MAX_MONTHS = 420;
   var MAX_UNDO = 15;
 
+  /* 스티커 크기 — 저장한 scale은 확대 보드와 달력 칸에 똑같은 비율로 적용됩니다.
+     1이 처음 크기이고, 0.5(절반) ~ 2.6(2.6배)까지 바꿀 수 있습니다. */
+  var STK_MIN = 0.5;
+  var STK_MAX = 2.6;
+  var STK_STEP = 0.15;
+  /* 손잡이를 끌 때: 스티커 중심에서 손가락까지의 거리 비율로 크기를 바꿉니다.
+     작은 스티커에서 너무 민감해지지 않도록 기준 거리에 바닥을 둡니다. */
+  var STK_DRAG_FLOOR = 44;
+
   /* 2026년은 12월부터, 그 뒤 해는 1월부터 시작합니다.
      2026년부터 2040년(그보다 미래면 올해+15년)까지 드롭다운에서 고를 수 있습니다. */
   var FIRST_YEAR = 2026;
@@ -33,7 +44,7 @@
   var FIRST_MONTH = { 2026: 12 };
 
   /* 스티커는 두 갈래입니다.
-     · 손으로 그린 6종(헬스·필테·생리·감기·소화불량·모임): id가 곧 kind라서
+     · 손으로 그린 7종(헬스·필테·생리·감기·소화불량·모임·유튜브): id가 곧 kind라서
        이미 저장된 기록과 그대로 이어집니다(호환 유지).
      · 기본 이모지 스티커: id는 'e:' + 이모지. 캔버스에는 같은 그림의 SVG로 붙습니다. */
   var BASE_STICKERS = [
@@ -73,6 +84,16 @@
         + '<path d="M6.4 30.6c0-4.6 3.6-7.4 7.6-7.4s7.6 2.8 7.6 7.4" fill="#fbeec9" stroke="#b09355" stroke-width="1.5"/>'
         + '<circle cx="27.4" cy="18.6" r="3.4" fill="#f3e0ae" stroke="#b09355" stroke-width="1.5"/>'
         + '<path d="M21.4 30.6c0-3.6 2.8-5.6 6-5.6s6 2 6 5.6" fill="#f3e0ae" stroke="#b09355" stroke-width="1.5"/>'
+    },
+    {
+      /* 유튜브 — 모니터 화면 가운데 빨간 로고 + 흰 재생 삼각형 */
+      id: '유튜브', label: '유튜브', tone: '#f6d3d1',
+      svg: '<rect x="13.4" y="30.4" width="13.2" height="3.2" rx="1.6" fill="#eef2f8" stroke="#8a94a6" stroke-width="1.5"/>'
+        + '<rect x="18.5" y="26.8" width="3" height="3.8" rx="1" fill="#e6ebf4" stroke="#8a94a6" stroke-width="1.4"/>'
+        + '<rect x="3.6" y="5.6" width="32.8" height="21.8" rx="3.6" fill="#fdfdff" stroke="#8a94a6" stroke-width="1.5"/>'
+        + '<rect x="6.6" y="8.6" width="26.8" height="15.8" rx="1.8" fill="#f6f8fc"/>'
+        + '<rect x="13.6" y="12.2" width="12.8" height="8.8" rx="2.7" fill="#ef4b45"/>'
+        + '<path d="M18.2 13.9 24 16.6 18.2 19.3z" fill="#ffffff"/>'
     }
   ];
 
@@ -164,6 +185,7 @@
     undo: [],
     dirty: false,
     drag: null,
+    resize: null,
     selected: null
   };
 
@@ -226,7 +248,9 @@
         id: String(s.id || ('s' + Math.random().toString(36).slice(2, 8))),
         kind: String(s.kind),
         x: Math.min(1, Math.max(0, Number(s.x) || 0.5)),
-        y: Math.min(1, Math.max(0, Number(s.y) || 0.5))
+        y: Math.min(1, Math.max(0, Number(s.y) || 0.5)),
+        /* 크기를 저장하지 않은 옛 기록은 1(처음 크기)로 그대로 이어집니다. */
+        scale: clampScale(s.scale)
       };
     }).filter(Boolean) : [];
     var drawing = typeof raw.drawing === 'string' && /^data:image\//.test(raw.drawing) ? raw.drawing : '';
@@ -487,6 +511,29 @@
     return s && s.img ? s.img : '';
   }
 
+  function findSticker(id) {
+    for (var i = 0; i < ed.stickers.length; i++) {
+      if (ed.stickers[i].id === id) return ed.stickers[i];
+    }
+    return null;
+  }
+
+  /* 저장된 크기 — 값이 없거나 잘못된 값이면 1, 0.5~2.6 사이로 다듬습니다. */
+  function clampScale(v) {
+    var n = Number(v);
+    if (!isFinite(n) || n <= 0) n = 1;
+    n = Math.round(n * 100) / 100;
+    return Math.min(STK_MAX, Math.max(STK_MIN, n));
+  }
+
+  /* 스티커 상자의 한 변(보드 너비 기준 %) — 그림 스티커는 안쪽 여백이 있어 조금 큽니다. */
+  function stickerWidth(kind, scale) {
+    var base = stickerImage(kind) ? 13 : 11;
+    return Math.round(base * clampScale(scale) * 100) / 100;
+  }
+
+  function scaleLabel(scale) { return Math.round(clampScale(scale) * 100) + '%'; }
+
   /* 캔버스·달력 칸 모두 같은 상자에 담아 크기·그림자·미리보기가 똑같이 동작합니다. */
   function stickerIcon(kind, cls) {
     var img = stickerImage(kind);
@@ -537,7 +584,7 @@
     if (e && e.stickers && e.stickers.length) {
       card += e.stickers.map(function (s) {
         return '<span class="dstk-item' + (stickerImage(s.kind) ? ' is-img' : '') + '"'
-          + ' style="left:' + (s.x * 100) + '%;top:' + (s.y * 100) + '%">'
+          + ' style="left:' + (s.x * 100) + '%;top:' + (s.y * 100) + '%;width:' + stickerWidth(s.kind, s.scale) + '%">'
           + stickerIcon(s.kind) + '</span>';
       }).join('');
     }
@@ -863,18 +910,42 @@
     if (!els.layer) return;
     var html = ed.stickers.map(function (s) {
       /* 그림 스티커는 안쪽 여백이 있어 조금 크게 붙여 이모지와 비슷한 크기로 보이게 합니다. */
+      var sc = clampScale(s.scale);
       var cls = 'dstk-item' + (stickerImage(s.kind) ? ' is-img' : '') + (ed.selected === s.id ? ' is-selected' : '');
-      return '<div class="' + cls + '" data-stk-id="' + s.id + '" style="left:' + (s.x * 100) + '%;top:' + (s.y * 100) + '%">'
+      return '<div class="' + cls + '" data-stk-id="' + s.id + '" data-scale="' + sc + '"'
+        + ' style="left:' + (s.x * 100) + '%;top:' + (s.y * 100) + '%;width:' + stickerWidth(s.kind, sc) + '%">'
         + stickerIcon(s.kind)
         + '<button type="button" class="dstk-del" data-stk-del="' + s.id + '" aria-label="스티커 지우기">×</button>'
+        + '<span class="dstk-size">'
+        + '<button type="button" class="dstk-step" data-stk-step="-1" aria-label="스티커 작게" title="작게">−</button>'
+        + '<span class="dstk-pct" aria-hidden="true">' + scaleLabel(sc) + '</span>'
+        + '<button type="button" class="dstk-step" data-stk-step="1" aria-label="스티커 크게" title="크게">+</button>'
+        + '<button type="button" class="dstk-handle" data-stk-handle="1" aria-label="끌어서 스티커 크기 조절" title="끌어서 크기 조절">↘</button>'
+        + '</span>'
         + '</div>';
     }).join('');
     els.layer.innerHTML = html;
   }
 
+  /* 크기 바꾸기 — 보드에 붙은 그 스티커만 바로 키우거나 줄입니다. */
+  function setStickerScale(id, next) {
+    var s = findSticker(id);
+    if (!s) return;
+    var sc = clampScale(next);
+    if (sc === clampScale(s.scale)) return;
+    s.scale = sc;
+    ed.dirty = true;
+    var node = els.layer ? els.layer.querySelector('.dstk-item[data-stk-id="' + id + '"]') : null;
+    if (!node) { renderStickers(); return; }
+    node.style.width = stickerWidth(s.kind, sc) + '%';
+    node.setAttribute('data-scale', String(sc));
+    var pct = node.querySelector('.dstk-pct');
+    if (pct) pct.textContent = scaleLabel(sc);
+  }
+
   function stickersOfEntry(e) {
     return (e && Array.isArray(e.stickers) ? e.stickers : []).map(function (s) {
-      return { id: s.id, kind: s.kind, x: s.x, y: s.y };
+      return { id: s.id, kind: s.kind, x: s.x, y: s.y, scale: clampScale(s.scale) };
     });
   }
 
@@ -887,6 +958,8 @@
     ed.undo = [];
     ed.dirty = false;
     ed.selected = null;
+    ed.drag = null;
+    ed.resize = null;
     ed.tool = 'pen';
     ed.color = COLORS[0];
     ed.widthId = 'mid';
@@ -975,6 +1048,8 @@
 
   function onPointerDown(e) {
     pushUndo();
+    /* 그림을 그리기 시작하면 스티커 선택을 풀어 크기 버튼이 보드 위에 남지 않게 합니다. */
+    if (ed.selected) { ed.selected = null; renderStickers(); }
     var g = ctx();
     if (!g) return;
     if (canvas().setPointerCapture) {
@@ -1021,14 +1096,21 @@
     if (!item) return;
     if (e.target.closest('[data-stk-del]')) return;
     var id = item.getAttribute('data-stk-id');
-    var s = null;
-    for (var i = 0; i < ed.stickers.length; i++) if (ed.stickers[i].id === id) s = ed.stickers[i];
+    var s = findSticker(id);
     if (!s) return;
     ed.selected = id;
     /* 다시 그리면 방금 누른 요소가 사라져 드래그가 끊깁니다. 그래서 자리 표시만 바꿉니다. */
     Array.prototype.forEach.call(els.layer.querySelectorAll('.dstk-item'), function (n) {
       n.classList.toggle('is-selected', n.getAttribute('data-stk-id') === id);
     });
+    /* 오른쪽 아래 ↘ 손잡이 — 끌어서 크기 조절 */
+    var handle = e.target.closest('[data-stk-handle]');
+    if (handle) {
+      startResize(e, s, handle);
+      return;
+    }
+    /* −/+ 버튼과 % 표시는 크기만 건드리고 스티커를 옮기지 않습니다. */
+    if (e.target.closest('.dstk-size')) return;
     if (item.setPointerCapture) {
       try { item.setPointerCapture(e.pointerId); } catch (err) { /* noop */ }
     }
@@ -1036,7 +1118,34 @@
     e.preventDefault();
   }
 
+  /* 크기 조절 시작 — 스티커 중심에서 손가락까지의 거리를 기준으로 잡습니다. */
+  function startResize(e, s, handle) {
+    var board = els.board;
+    if (!board) return;
+    var rect = board.getBoundingClientRect();
+    var cx = rect.left + s.x * rect.width;
+    var cy = rect.top + s.y * rect.height;
+    var dx = e.clientX - cx;
+    var dy = e.clientY - cy;
+    var d0 = Math.sqrt(dx * dx + dy * dy);
+    if (d0 < STK_DRAG_FLOOR) d0 = STK_DRAG_FLOOR;
+    if (handle.setPointerCapture) {
+      try { handle.setPointerCapture(e.pointerId); } catch (err) { /* noop */ }
+    }
+    ed.resize = { id: s.id, pointerId: e.pointerId, startScale: clampScale(s.scale), d0: d0, cx: cx, cy: cy };
+    e.preventDefault();
+  }
+
   function onLayerPointerMove(e) {
+    if (ed.resize && e.pointerId === ed.resize.pointerId) {
+      var r = ed.resize;
+      var rdx = e.clientX - r.cx;
+      var rdy = e.clientY - r.cy;
+      var d = Math.sqrt(rdx * rdx + rdy * rdy);
+      setStickerScale(r.id, r.startScale * d / r.d0);
+      e.preventDefault();
+      return;
+    }
     if (!ed.drag || e.pointerId !== ed.drag.pointerId) return;
     var board = els.board;
     if (!board) return;
@@ -1063,6 +1172,12 @@
   }
 
   function onLayerPointerUp(e) {
+    if (ed.resize && (e.pointerId === undefined || e.pointerId === ed.resize.pointerId)) {
+      ed.resize = null;
+      ed.dirty = true;
+      renderStickers();
+      return;
+    }
     if (!ed.drag || (e.pointerId !== undefined && e.pointerId !== ed.drag.pointerId)) return;
     ed.drag = null;
     renderStickers();
@@ -1077,7 +1192,8 @@
       id: 's' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5),
       kind: kind,
       x: 0.16 + col * 0.17,
-      y: 0.16 + row * 0.22
+      y: 0.16 + row * 0.22,
+      scale: 1
     });
     ed.dirty = true;
     ed.selected = ed.stickers[ed.stickers.length - 1].id;
@@ -1169,6 +1285,14 @@
         if (del) {
           e.stopPropagation();
           deleteSticker(del.getAttribute('data-stk-del'));
+          return;
+        }
+        var step = e.target.closest('[data-stk-step]');
+        if (step) {
+          e.stopPropagation();
+          var item = step.closest('.dstk-item');
+          var s = item ? findSticker(item.getAttribute('data-stk-id')) : null;
+          if (s) setStickerScale(s.id, clampScale(s.scale) + Number(step.getAttribute('data-stk-step')) * STK_STEP);
         }
       });
     }
