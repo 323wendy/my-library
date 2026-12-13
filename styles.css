@@ -163,6 +163,7 @@ h1 {
   border-radius: 16px;
 }
 .tabs.tabs-3 { grid-template-columns: repeat(3, 1fr); gap: 3px; }
+.tabs.tabs-4 { grid-template-columns: repeat(4, 1fr); gap: 3px; }
 .tab {
   height: 42px;
   border: 0;
@@ -1572,9 +1573,9 @@ h1 { font-size: 25px; }
 .tool-pill:active, .sync-pill:active { transform: scale(.97); }
 .sync-pill { margin-left: auto; }
 
-/* 3분할 탭 — 둥근 알약, 고른 탭만 파스텔 배경 */
-.tabs.tabs-3 { background: var(--tray); border-radius: 20px; transition: background .25s ease; }
-.tabs-3 .tab {
+/* 3·4분할 탭 — 둥근 알약, 고른 탭만 파스텔 배경 */
+.tabs.tabs-3, .tabs.tabs-4 { background: var(--tray); border-radius: 20px; transition: background .25s ease; }
+.tabs-3 .tab, .tabs-4 .tab {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1590,13 +1591,13 @@ h1 { font-size: 25px; }
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.tabs-3 .tab-emoji { font-size: 14px; line-height: 1; transform: translateY(-.5px); }
-.tabs-3 .tab.is-active {
+.tabs-3 .tab-emoji, .tabs-4 .tab-emoji { font-size: 14px; line-height: 1; transform: translateY(-.5px); }
+.tabs-3 .tab.is-active, .tabs-4 .tab.is-active {
   background: var(--surface);
   color: var(--accent-ink);
   box-shadow: 0 2px 8px rgba(120, 96, 84, .14), inset 0 0 0 1px rgba(255, 255, 255, .7);
 }
-.tabs-3 .tab.is-active .tab-text { font-weight: 800; }
+.tabs-3 .tab.is-active .tab-text, .tabs-4 .tab.is-active .tab-text { font-weight: 800; }
 
 /* 카테고리 칩 — 고른 칩은 그 탭의 포인트 색 */
 .app[data-collection="videos"] .chip.is-active { background: #6f5f93; border-color: #6f5f93; }
@@ -1703,8 +1704,8 @@ h1 { font-size: 25px; }
 .cover .card-stars svg.star.on { fill: #f5b82e; }
 
 @media (max-width: 360px) {
-  .tabs-3 .tab { font-size: 12.5px; gap: 3px; }
-  .tabs-3 .tab-emoji { font-size: 13px; }
+  .tabs-3 .tab, .tabs-4 .tab { font-size: 12.5px; gap: 3px; }
+  .tabs-3 .tab-emoji, .tabs-4 .tab-emoji { font-size: 13px; }
   h1 { font-size: 23px; }
   .summary { font-size: 13.5px; gap: 3px 6px; }
 }

@@ -3,7 +3,7 @@
    english-days.json · *.enc.json)는
    항상 새로 확인합니다. 비밀 보관함(secret-webtoons.json)은 앱이 GitHub API로
    직접 다루고(암호문), 이 캐시는 건드리지 않습니다. */
-const CACHE = 'shelf-v18';
+const CACHE = 'shelf-v20';
 const SHELL = [
   './',
   './index.html',
@@ -15,6 +15,10 @@ const SHELL = [
   './diary.js',
   './english.js',
   './english.css',
+  './stocks-core.js',
+  './stocks-quotes.js',
+  './stocks.js',
+  './stocks.css',
   './app.js',
   './manifest.webmanifest',
   './icon.svg',
@@ -22,12 +26,16 @@ const SHELL = [
   './icons/icon-512.png'
 ];
 const DATA_FILES = ['/books.json', '/videos.json', '/webtoons.json', '/vault.enc.json',
-  '/english-days.json', '/english-answers.enc.json'];
+  '/english-days.json', '/english-answers.enc.json', '/stocks.enc.json'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE).then((cache) =>
-      Promise.all(SHELL.map((url) => cache.add(url).catch(() => null)))
+      Promise.all(SHELL.map((url) =>
+        fetch(new Request(url, { cache: 'reload' }))
+          .then((res) => (res && res.ok ? cache.put(url, res) : null))
+          .catch(() => null)
+      ))
     ).then(() => self.skipWaiting())
   );
 });

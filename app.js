@@ -614,9 +614,9 @@
 
   /* ---------------- 화면 전환 ---------------- */
 
-  /* 큰 갈래(하루 · 문화 · 영어)를 고릅니다. */
+  /* 큰 갈래(하루 · 문화 · 영어 · 주식)를 고릅니다. */
   function setMain(id) {
-    id = (id === 'culture' || id === 'english') ? id : 'day';
+    id = (id === 'culture' || id === 'english' || id === 'stocks') ? id : 'day';
     if (state.main === 'culture' && id !== 'culture' && state.current === 'secret') {
       lockSecret({ silent: true });
     }
@@ -634,6 +634,7 @@
     if (el.btnView) el.btnView.hidden = id !== 'culture';
     if (el.viewDiary) el.viewDiary.hidden = id !== 'day';
     if (el.viewEnglish) el.viewEnglish.hidden = id !== 'english';
+    if (el.viewStocks) el.viewStocks.hidden = id !== 'stocks';
     if (el.viewList) el.viewList.hidden = !(id === 'culture' && state.view === 'list');
     if (el.viewStats) el.viewStats.hidden = !(id === 'culture' && state.view === 'stats');
     if (el.searchBox) el.searchBox.hidden = !(id === 'culture' && state.view === 'list');
@@ -641,22 +642,39 @@
 
     if (id === 'day') {
       if (window.ShelfEnglish) window.ShelfEnglish.hide();
+      if (window.ShelfStocks) window.ShelfStocks.hide();
       renderDiarySummary();
       if (window.ShelfDiary) window.ShelfDiary.show();
     } else if (id === 'english') {
       if (window.ShelfDiary) window.ShelfDiary.hide();
+      if (window.ShelfStocks) window.ShelfStocks.hide();
       renderSummary();
       if (window.ShelfEnglish) {
         window.ShelfEnglish.show();
         if (!window.ShelfEnglish.isStarted()) window.ShelfEnglish.start();
       }
+    } else if (id === 'stocks') {
+      if (window.ShelfDiary) window.ShelfDiary.hide();
+      if (window.ShelfEnglish) window.ShelfEnglish.hide();
+      renderStocksSummary();
+      if (window.ShelfStocks) window.ShelfStocks.show();
     } else {
       if (window.ShelfDiary) window.ShelfDiary.hide();
       if (window.ShelfEnglish) window.ShelfEnglish.hide();
+      if (window.ShelfStocks) window.ShelfStocks.hide();
       renderSummary();
       renderSampleNote();
     }
     window.scrollTo(0, 0);
+  }
+
+  /* 📈 주식 머리말 요약 — 기록을 불러오면 그 수로 다시 그립니다. */
+  function renderStocksSummary(count) {
+    if (!el.summary) return;
+    var d = window.ShelfStocks && typeof window.ShelfStocks.getData === 'function' ? window.ShelfStocks.getData() : null;
+    var n = typeof count === 'number' ? count : ((d && d.trades) ? d.trades.length : null);
+    var label = n === null ? '주식 기록을 불러오는 중…' : '📈 주식 기록 · 매매 ' + n + '건';
+    el.summary.innerHTML = '<span class="sum-part">' + esc(label) + '</span>';
   }
 
   function setView(view) {
@@ -3097,7 +3115,7 @@
     if (!('serviceWorker' in navigator)) return;
     if (location.protocol !== 'http:' && location.protocol !== 'https:') return;
     window.addEventListener('load', function () {
-      navigator.serviceWorker.register('sw.js').then(function (reg) {
+      navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(function (reg) {
         /* 새 코드가 올라왔는지 바로 확인합니다(브라우저가 스스로 확인하는 주기를 기다리지 않도록). */
         if (reg && typeof reg.update === 'function') reg.update().catch(function () {});
       }).catch(function () {});
@@ -3397,6 +3415,7 @@
       cultureBar: $('culture-bar'),
       viewDiary: $('view-diary'),
       viewEnglish: $('view-english'),
+      viewStocks: $('view-stocks'),
       searchBox: $('search-box'),
       search: $('search'),
       searchClear: $('search-clear'),
@@ -3572,6 +3591,13 @@
         if (typeof window.ShelfEnglish.registerSync === 'function') window.ShelfEnglish.registerSync();
       }
 
+      if (window.ShelfStocks) {
+        window.ShelfStocks.init({
+          toast: toast,
+          setSummary: renderStocksSummary
+        });
+      }
+
       if (window.ShelfSecret) {
         window.ShelfSecret.init({
           onUnlocked: enterSecret,
@@ -3609,6 +3635,7 @@
     if (el.viewStats) el.viewStats.hidden = true;
     if (el.viewDiary) el.viewDiary.hidden = true;
     if (el.viewEnglish) el.viewEnglish.hidden = true;
+    if (el.viewStocks) el.viewStocks.hidden = true;
     if (el.cultureBar) el.cultureBar.hidden = true;
     state.main = 'day';
     if (el.empty) el.empty.hidden = true;
@@ -3617,6 +3644,7 @@
     if (window.ShelfSync) window.ShelfSync.stopPolling();
     if (window.ShelfDiary) window.ShelfDiary.lock();
     if (window.ShelfEnglish) window.ShelfEnglish.lock();
+    if (window.ShelfStocks) window.ShelfStocks.lock();
     if (window.ShelfSecret && window.ShelfSecret.isUnlocked()) window.ShelfSecret.lock();
   }
 

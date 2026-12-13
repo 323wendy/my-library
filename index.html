@@ -17,6 +17,7 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="english.css">
+<link rel="stylesheet" href="stocks.css">
 </head>
 <body class="is-locked">
 
@@ -69,8 +70,8 @@
       </button>
     </div>
 
-    <!-- 큰 갈래: 하루 · 문화 · 영어 -->
-    <nav class="tabs tabs-3 main-tabs" id="main-tabs" role="tablist" aria-label="큰 갈래">
+    <!-- 큰 갈래: 하루 · 문화 · 영어 · 주식 -->
+    <nav class="tabs tabs-4 main-tabs" id="main-tabs" role="tablist" aria-label="큰 갈래">
       <button type="button" class="tab is-active" role="tab" id="tab-day" aria-selected="true" data-main="day">
         <span class="tab-emoji" aria-hidden="true">🗓️</span><span class="tab-text">하루</span>
       </button>
@@ -79,6 +80,9 @@
       </button>
       <button type="button" class="tab" role="tab" id="tab-english" aria-selected="false" data-main="english">
         <span class="tab-emoji" aria-hidden="true">🔤</span><span class="tab-text">영어</span>
+      </button>
+      <button type="button" class="tab" role="tab" id="tab-stocks" aria-selected="false" data-main="stocks">
+        <span class="tab-emoji" aria-hidden="true">📈</span><span class="tab-text">주식</span>
       </button>
     </nav>
 
@@ -394,6 +398,771 @@
   </div>
     </section>
 
+    <!-- 📈 주식 — '나만의 주식 기록'(my-stocks)을 통합한 화면 -->
+    <section class="view" id="view-stocks" role="tabpanel" aria-labelledby="tab-stocks" hidden>
+  <div class="stk-app" id="stk-app">
+    <header class="app-header">
+      <div class="header-top">
+        <div class="header-titles">
+          <h1>나만의 주식 기록 <span class="h1-emoji" aria-hidden="true">📈</span></h1>
+          <p class="summary" id="stk-summary">—</p>
+          <p class="stk-status" id="stk-status" aria-live="polite"></p>
+        </div>
+        <div class="head-actions">
+          <button type="button" class="icon-btn" id="stk-btn-settings" aria-label="설정" title="설정"><span aria-hidden="true">⚙️</span></button>
+        </div>
+      </div>
+
+      <div class="account-bar">
+        <div class="chips" id="stk-account-chips" role="group" aria-label="계좌 선택"></div>
+      </div>
+
+      <nav class="tabs" id="stk-tabs" role="tablist" aria-label="화면 선택">
+        <button type="button" class="tab is-active" role="tab" id="stk-tab-assets" aria-selected="true" data-view="assets">
+          <span class="tab-emoji" aria-hidden="true">📊</span><span class="tab-text">자산</span>
+        </button>
+        <button type="button" class="tab" role="tab" id="stk-tab-trades" aria-selected="false" data-view="trades">
+          <span class="tab-emoji" aria-hidden="true">💹</span><span class="tab-text"><span class="tab-long">매매·보유</span><span class="tab-short">매매</span></span>
+        </button>
+        <button type="button" class="tab" role="tab" id="stk-tab-cash" aria-selected="false" data-view="cash">
+          <span class="tab-emoji" aria-hidden="true">💵</span><span class="tab-text">입출금</span>
+        </button>
+        <button type="button" class="tab" role="tab" id="stk-tab-pnl" aria-selected="false" data-view="pnl">
+          <span class="tab-emoji" aria-hidden="true">📈</span><span class="tab-text">실현손익</span>
+        </button>
+        <button type="button" class="tab" role="tab" id="stk-tab-exchange" aria-selected="false" data-view="exchange">
+          <span class="tab-emoji" aria-hidden="true">💱</span><span class="tab-text">환전</span>
+        </button>
+        <button type="button" class="tab" role="tab" id="stk-tab-dividend" aria-selected="false" data-view="dividend">
+          <span class="tab-emoji" aria-hidden="true">💰</span><span class="tab-text">배당</span>
+        </button>
+      </nav>
+
+      <div class="quote-bar" id="stk-quote-bar">
+        <div class="stk-quote-text">
+          <b id="stk-quote-state">매수금액 기준</b>
+          <span id="stk-quote-detail">현재가를 불러오면 평가금액이 최신 시세로 바뀌어요</span>
+        </div>
+        <button type="button" class="btn-quote" id="stk-btn-quote">
+          <span class="q-ico" id="stk-quote-ico" aria-hidden="true">🔄</span>
+          <span id="stk-quote-btn-text">현재가 새로고침</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="app-main">
+      <!-- 자산 -->
+      <section class="view" id="stk-view-assets" role="tabpanel" aria-labelledby="tab-assets">
+        <div class="hero" id="stk-hero-card">
+          <div class="hero-top">
+            <span class="hero-label">총 평가자본</span>
+            <span class="hero-asof" id="stk-hero-asof"></span>
+          </div>
+          <strong class="hero-value" id="stk-hero-total">—</strong>
+          <div class="hero-meta">
+            <div class="hero-meta-item">
+              <span>누적 순입금</span>
+              <b id="stk-hero-deposit">—</b>
+            </div>
+            <div class="hero-meta-item">
+              <span>평가손익</span>
+              <b id="stk-hero-pl">—</b>
+              <small id="stk-hero-pct">—</small>
+            </div>
+          </div>
+          <p class="hero-note" id="stk-hero-note"></p>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>분야별 투자 비중</h2>
+              <p class="card-sub" id="stk-sector-sub">매수금액과 예수금 기준</p>
+            </div>
+          </div>
+          <div class="sector-wrap" id="stk-sector-chart"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>월별 자본 변화</h2>
+              <p class="card-sub">총자본과 누적 순입금을 겹쳐 봐요</p>
+            </div>
+          </div>
+          <div class="legend" id="stk-legend">
+            <button type="button" class="legend-item is-on" data-series="total" aria-pressed="true">
+              <i class="dot total" aria-hidden="true"></i>총자본
+            </button>
+            <button type="button" class="legend-item is-on" data-series="deposits" aria-pressed="true">
+              <i class="dot deposits" aria-hidden="true"></i>누적 순입금
+            </button>
+          </div>
+          <div class="chart-wrap" id="stk-chart-wrap">
+            <svg class="chart" id="stk-chart" viewBox="0 0 480 280" role="img" aria-label="월별 총자본과 누적 순입금 그래프"></svg>
+            <div class="chart-tip" id="stk-chart-tip" hidden></div>
+            <p class="chart-empty" id="stk-chart-empty" hidden></p>
+          </div>
+          <p class="chart-note" id="stk-chart-note" hidden></p>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>월별 기록</h2>
+              <p class="card-sub" id="stk-snap-sub">달마다 자본을 남겨 두면 그래프가 채워져요</p>
+            </div>
+            <button type="button" class="btn-add" id="stk-btn-snapshot">+ 스냅샷</button>
+          </div>
+          <div class="snap-table" id="stk-snap-table"></div>
+        </div>
+      </section>
+
+      <!-- 매매·보유 -->
+      <section class="view" id="stk-view-trades" role="tabpanel" aria-labelledby="tab-trades" hidden>
+        <div class="stat-row">
+          <div class="stat">
+            <span>보유 종목</span>
+            <b id="stk-hold-count">0</b>
+          </div>
+          <div class="stat">
+            <span>총 매수금액</span>
+            <b id="stk-hold-cost">0원</b>
+          </div>
+          <div class="stat" id="stk-hold-eval-stat" hidden>
+            <span>총 평가금액</span>
+            <b id="stk-hold-eval">—</b>
+          </div>
+          <div class="stat" id="stk-hold-pl-stat" hidden>
+            <span>평가손익</span>
+            <b id="stk-hold-pl">—</b>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div><h2>보유 종목</h2><p class="card-sub" id="stk-hold-sub">평균 매수단가와 매수금액(원)</p></div>
+          </div>
+          <div class="holding-list" id="stk-holdings"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div><h2>매매 내역</h2><p class="card-sub" id="stk-trade-sub"></p></div>
+            <button type="button" class="btn-add" id="stk-btn-trade">+ 매매</button>
+          </div>
+          <div class="record-list" id="stk-trade-list"></div>
+        </div>
+      </section>
+
+      <!-- 입출금 -->
+      <section class="view" id="stk-view-cash" role="tabpanel" aria-labelledby="tab-cash" hidden>
+        <div class="stat-row">
+          <div class="stat">
+            <span>이번 달 순입금</span>
+            <b id="stk-cash-month">0원</b>
+          </div>
+          <div class="stat">
+            <span>누적 순입금</span>
+            <b id="stk-cash-total">0원</b>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div><h2>월별 순입금</h2><p class="card-sub">넣은 돈과 뺀 돈의 합</p></div>
+            <button type="button" class="btn-add" id="stk-btn-cash">+ 입출금</button>
+          </div>
+          <div class="bars" id="stk-cash-bars"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div><h2>입출금 내역</h2><p class="card-sub" id="stk-cash-sub"></p></div>
+          </div>
+          <div class="record-list" id="stk-cash-list"></div>
+        </div>
+      </section>
+
+      <!-- 실현손익 -->
+      <section class="view" id="stk-view-pnl" role="tabpanel" aria-labelledby="tab-pnl" hidden>
+        <div class="hero" id="stk-pnl-hero">
+          <div class="hero-top">
+            <span class="hero-label">실제실현손익</span>
+            <span class="hero-asof" id="stk-pnl-asof"></span>
+          </div>
+          <strong class="hero-value" id="stk-pnl-total">—</strong>
+          <div class="hero-meta">
+            <div class="hero-meta-item">
+              <span id="stk-pnl-year-label">올해 실수입</span>
+              <b id="stk-pnl-year-net">—</b>
+            </div>
+            <div class="hero-meta-item">
+              <span>양도세 합계</span>
+              <b id="stk-pnl-tax-sum">—</b>
+            </div>
+          </div>
+          <p class="hero-note" id="stk-pnl-note"></p>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>연도별</h2>
+              <p class="card-sub">세전 · 세금 · 실수입 (카드를 누르면 세금을 고칠 수 있어요)</p>
+            </div>
+          </div>
+          <div class="pnl-cards" id="stk-pnl-cards"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>월별 실현손익</h2>
+              <p class="card-sub">막대를 누르면 그 달을 고칠 수 있어요</p>
+            </div>
+          </div>
+          <div class="bars" id="stk-pnl-bars"></div>
+          <p class="chart-note">좌우로 넘겨 2021년부터 볼 수 있어요.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div><h2>월별 상세</h2><p class="card-sub" id="stk-pnl-sub"></p></div>
+            <button type="button" class="btn-add" id="stk-btn-pnl">+ 추가</button>
+          </div>
+          <div class="pnl-table" id="stk-pnl-table"></div>
+        </div>
+      </section>
+
+      <!-- 환전 -->
+      <section class="view" id="stk-view-exchange" role="tabpanel" aria-labelledby="tab-exchange" hidden>
+        <div class="hero" id="stk-exchange-hero">
+          <div class="hero-top">
+            <span class="hero-label">순 환전 달러</span>
+            <span class="hero-asof" id="stk-x-asof"></span>
+          </div>
+          <strong class="hero-value" id="stk-x-net-usd">—</strong>
+          <div class="hero-meta">
+            <div class="hero-meta-item">
+              <span>순 투입 원화</span>
+              <b id="stk-x-net-krw">—</b>
+            </div>
+            <div class="hero-meta-item">
+              <span>평균 환전 환율</span>
+              <b id="stk-x-avg-rate">—</b>
+            </div>
+          </div>
+          <p class="hero-note" id="stk-x-note"></p>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>환전 내역</h2>
+              <p class="card-sub" id="stk-x-sub"></p>
+            </div>
+            <button type="button" class="btn-add" id="stk-btn-exchange">+ 환전</button>
+          </div>
+          <div class="x-list" id="stk-x-list"></div>
+        </div>
+      </section>
+
+      <!-- 배당 -->
+      <section class="view" id="stk-view-dividend" role="tabpanel" aria-labelledby="tab-dividend" hidden>
+        <div class="hero" id="stk-dv-hero">
+          <div class="hero-top">
+            <span class="hero-label">총 누적 세후 배당금</span>
+            <span class="hero-asof" id="stk-dv-asof"></span>
+          </div>
+          <strong class="hero-value" id="stk-dv-total">—</strong>
+          <p class="hero-value-sub" id="stk-dv-usd"></p>
+          <div class="hero-meta">
+            <div class="hero-meta-item">
+              <span id="stk-dv-year-label">올해 배당금</span>
+              <b id="stk-dv-year">—</b>
+              <small id="stk-dv-year-sub"></small>
+            </div>
+            <div class="hero-meta-item">
+              <span>이번 달 배당금</span>
+              <b id="stk-dv-month">—</b>
+              <small id="stk-dv-month-sub"></small>
+            </div>
+          </div>
+          <p class="hero-note" id="stk-dv-note"></p>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div><h2>월별 배당금</h2><p class="card-sub">세후 원화 기준</p></div>
+          </div>
+          <div class="bars" id="stk-dv-bars"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>배당 내역</h2>
+              <p class="card-sub" id="stk-dv-sub"></p>
+            </div>
+            <button type="button" class="btn-add" id="stk-btn-dividend">+ 배당</button>
+          </div>
+          <div class="record-list" id="stk-dv-list"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ===================== 매매 추가/수정 ===================== -->
+  <div class="modal" id="stk-trade-modal" hidden>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="trade-title">
+      <div class="sheet-head">
+        <h2 id="stk-trade-title">매매 추가</h2>
+        <button type="button" class="icon-btn" id="stk-trade-close" aria-label="닫기">×</button>
+      </div>
+      <form class="form-body" id="stk-trade-form" novalidate>
+        <div class="field">
+          <label>계좌</label>
+          <div class="chips select-chips" id="stk-tf-accounts" role="group" aria-label="계좌 선택"></div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label>구분</label>
+            <div class="seg" id="stk-tf-side" role="group" aria-label="매수 또는 매도">
+              <button type="button" data-side="buy" class="is-on">매수</button>
+              <button type="button" data-side="sell">매도</button>
+            </div>
+          </div>
+          <div class="field">
+            <label>통화</label>
+            <div class="seg" id="stk-tf-currency" role="group" aria-label="통화">
+              <button type="button" data-cur="KRW" class="is-on">원화</button>
+              <button type="button" data-cur="USD">달러</button>
+            </div>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="tf-date">날짜</label>
+            <input class="input" id="stk-tf-date" type="date">
+          </div>
+          <div class="field" id="stk-tf-fx-field" hidden>
+            <label for="tf-fx">환율(원/달러)</label>
+            <input class="input" id="stk-tf-fx" inputmode="decimal" placeholder="1380">
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="tf-name">종목명</label>
+            <input class="input" id="stk-tf-name" type="text" placeholder="예: TQQQ" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="tf-symbol">티커</label>
+            <input class="input" id="stk-tf-symbol" type="text" placeholder="예: TQQQ" autocomplete="off" autocapitalize="characters" spellcheck="false">
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="tf-price">단가</label>
+            <input class="input num" id="stk-tf-price" inputmode="decimal" placeholder="0">
+          </div>
+          <div class="field">
+            <label for="tf-qty">수량</label>
+            <input class="input num" id="stk-tf-qty" inputmode="decimal" placeholder="0">
+          </div>
+        </div>
+        <div class="amount-preview" id="stk-tf-preview">금액 —</div>
+        <div class="field">
+          <label for="tf-memo">메모</label>
+          <input class="input" id="stk-tf-memo" type="text" placeholder="선택" autocomplete="off">
+        </div>
+        <p class="form-error" id="stk-tf-error" hidden></p>
+      </form>
+      <div class="sheet-actions">
+        <button type="button" class="btn-danger-soft" id="stk-tf-delete" hidden>삭제</button>
+        <button type="button" class="btn-primary wide" id="stk-tf-save">저장</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== 입출금 추가/수정 ===================== -->
+  <div class="modal" id="stk-cash-modal" hidden>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="cash-title">
+      <div class="sheet-head">
+        <h2 id="stk-cash-title">입출금 추가</h2>
+        <button type="button" class="icon-btn" id="stk-cash-close" aria-label="닫기">×</button>
+      </div>
+      <form class="form-body" id="stk-cash-form" novalidate>
+        <div class="field">
+          <label>계좌</label>
+          <div class="chips select-chips" id="stk-cf-accounts" role="group" aria-label="계좌 선택"></div>
+        </div>
+        <div class="field">
+          <label>구분</label>
+          <div class="seg seg-2" id="stk-cf-type" role="group" aria-label="입금 또는 출금">
+            <button type="button" data-type="deposit" class="is-on">입금 +</button>
+            <button type="button" data-type="withdraw">출금 −</button>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="cf-date">날짜</label>
+            <input class="input" id="stk-cf-date" type="date">
+          </div>
+          <div class="field">
+            <label for="cf-amount">금액(원)</label>
+            <input class="input num" id="stk-cf-amount" inputmode="numeric" placeholder="0">
+          </div>
+        </div>
+        <div class="field">
+          <label for="cf-memo">메모</label>
+          <input class="input" id="stk-cf-memo" type="text" placeholder="예: 11월 적립" autocomplete="off">
+        </div>
+        <p class="form-error" id="stk-cf-error" hidden></p>
+      </form>
+      <div class="sheet-actions">
+        <button type="button" class="btn-danger-soft" id="stk-cf-delete" hidden>삭제</button>
+        <button type="button" class="btn-primary wide" id="stk-cf-save">저장</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== 월별 자본 스냅샷 ===================== -->
+  <div class="modal" id="stk-snapshot-modal" hidden>
+    <div class="sheet full" role="dialog" aria-modal="true" aria-labelledby="snap-title">
+      <div class="sheet-head">
+        <div>
+          <h2 id="stk-snap-title">월별 자본 스냅샷</h2>
+          <p class="snap-live" id="stk-sf-live">총자본 0원</p>
+        </div>
+        <button type="button" class="icon-btn" id="stk-snap-close" aria-label="닫기">×</button>
+      </div>
+      <form class="form-body" id="stk-snap-form" novalidate>
+        <div class="field-row">
+          <div class="field">
+            <label for="sf-month">기준 월</label>
+            <input class="input" id="stk-sf-month" type="month">
+          </div>
+          <div class="field">
+            <label>입력 방식</label>
+            <div class="seg" id="stk-sf-mode" role="group" aria-label="입력 방식">
+              <button type="button" data-mode="accounts" class="is-on">계좌별</button>
+              <button type="button" data-mode="total">총액만</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="stk-sf-accounts" class="snap-accounts"></div>
+
+        <div id="stk-sf-total" class="snap-total-inputs" hidden>
+          <div class="field">
+            <label for="sf-total-value">총 평가자본(원)</label>
+            <input class="input num" id="stk-sf-total-value" inputmode="numeric" placeholder="0">
+          </div>
+          <div class="field">
+            <label for="sf-total-cash">그중 현금(원)</label>
+            <input class="input num" id="stk-sf-total-cash" inputmode="numeric" placeholder="0">
+          </div>
+        </div>
+
+        <div class="snap-sum">
+          <div><span>평가금 합계</span><b id="stk-sf-sum-value">0원</b></div>
+          <div><span>현금 합계</span><b id="stk-sf-sum-cash">0원</b></div>
+          <div class="snap-sum-total"><span>총자본</span><b id="stk-sf-sum-total">0원</b></div>
+        </div>
+
+        <div class="field">
+          <label for="sf-memo">메모</label>
+          <input class="input" id="stk-sf-memo" type="text" placeholder="예: 11월 말 기준" autocomplete="off">
+        </div>
+        <p class="form-error" id="stk-sf-error" hidden></p>
+        <p class="form-hint" id="stk-sf-hint"></p>
+      </form>
+      <div class="sheet-actions">
+        <button type="button" class="btn-danger-soft" id="stk-sf-delete" hidden>삭제</button>
+        <button type="button" class="btn-primary wide" id="stk-sf-save">저장</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== 설정 ===================== -->
+  <div class="modal" id="stk-settings-modal" hidden>
+    <div class="sheet full" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+      <div class="sheet-head">
+        <h2 id="stk-settings-title">⚙️ 설정</h2>
+        <button type="button" class="icon-btn" id="stk-settings-close" aria-label="닫기">×</button>
+      </div>
+      <div class="form-body">
+        <section class="setting-block">
+          <h3>달러 환율</h3>
+          <p class="field-hint">달러 종목을 살 때 기본으로 채울 환율이에요. 거래마다 바꿀 수 있어요.</p>
+          <div class="inline-input">
+            <input class="input num" id="stk-set-fx" inputmode="numeric" placeholder="1380">
+            <span>원 / 1달러</span>
+            <button type="button" class="btn-soft" id="stk-set-fx-save">저장</button>
+          </div>
+        </section>
+
+        <section class="setting-block">
+          <h3>계좌 추가</h3>
+          <p class="field-hint">기본 계좌: <span id="stk-set-accounts"></span></p>
+          <div class="inline-input">
+            <input class="input" id="stk-set-account-name" type="text" placeholder="예: 미래에셋" maxlength="20">
+            <button type="button" class="btn-soft" id="stk-set-account-add">추가</button>
+          </div>
+        </section>
+
+        <section class="setting-block">
+          <h3>데이터 백업</h3>
+          <p class="field-hint">비밀번호를 푼 상태의 JSON을 내려받아요. 공용 기기에서는 받지 마세요.</p>
+          <div class="inline-input">
+            <button type="button" class="btn-soft" id="stk-set-export">📤 JSON 내려받기</button>
+          </div>
+        </section>
+
+        <p class="setting-version" id="stk-set-version"></p>
+      </div>
+      <div class="sheet-actions">
+        <button type="button" class="btn-primary wide" id="stk-settings-done">닫기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== 실현손익 추가/수정 ===================== -->
+  <div class="modal" id="stk-pnl-modal" hidden>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="pnl-title">
+      <div class="sheet-head">
+        <div>
+          <h2 id="stk-pnl-title">실현손익 추가</h2>
+          <p class="snap-live" id="stk-pnl-live">—</p>
+        </div>
+        <button type="button" class="icon-btn" id="stk-pnl-close" aria-label="닫기">×</button>
+      </div>
+      <form class="form-body" id="stk-pnl-form" novalidate>
+        <div class="field-row">
+          <div class="field">
+            <label for="pf-month">기준 월</label>
+            <input class="input" id="stk-pf-month" type="month">
+          </div>
+          <div class="field">
+            <label for="pf-tax">이 달에 낸 양도세(원)</label>
+            <input class="input num" id="stk-pf-tax" inputmode="numeric" placeholder="0">
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="pf-usd">실현손익(달러)</label>
+            <input class="input num" id="stk-pf-usd" inputmode="decimal" placeholder="0">
+          </div>
+          <div class="field">
+            <label for="pf-krw">실현손익(원)</label>
+            <input class="input num" id="stk-pf-krw" inputmode="numeric" placeholder="0">
+          </div>
+        </div>
+        <div class="amount-preview" id="stk-pf-preview">달러만 넣으면 기준환율로 원화를 계산해요.</div>
+        <div class="field">
+          <label for="pf-memo">비고</label>
+          <input class="input" id="stk-pf-memo" type="text" placeholder="예: 2,000달러 환전 빚 갚음" autocomplete="off">
+        </div>
+        <p class="form-error" id="stk-pf-error" hidden></p>
+      </form>
+      <div class="sheet-actions">
+        <button type="button" class="btn-danger-soft" id="stk-pf-delete" hidden>삭제</button>
+        <button type="button" class="btn-primary wide" id="stk-pf-save">저장</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== 환전 추가/수정 ===================== -->
+  <div class="modal" id="stk-exchange-modal" hidden>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="x-title">
+      <div class="sheet-head">
+        <div>
+          <h2 id="stk-x-title">환전 추가</h2>
+          <p class="snap-live" id="stk-x-live">—</p>
+        </div>
+        <button type="button" class="icon-btn" id="stk-x-close" aria-label="닫기">×</button>
+      </div>
+      <form class="form-body" id="stk-x-form" novalidate>
+        <div class="field">
+          <label>계좌</label>
+          <div class="chips select-chips" id="stk-xf-accounts" role="group" aria-label="계좌 선택"></div>
+        </div>
+        <div class="field">
+          <label>방향</label>
+          <div class="seg seg-2" id="stk-xf-direction" role="group" aria-label="환전 방향">
+            <button type="button" data-dir="krw_to_usd" class="is-on">원→달러</button>
+            <button type="button" data-dir="usd_to_krw">달러→원</button>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="xf-date">날짜</label>
+            <input class="input" id="stk-xf-date" type="date">
+          </div>
+          <div class="field">
+            <label for="xf-rate">적용 환율(원/$)</label>
+            <input class="input num" id="stk-xf-rate" inputmode="decimal" placeholder="1380">
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="xf-krw">원화(원)</label>
+            <input class="input num" id="stk-xf-krw" inputmode="numeric" data-int="1" placeholder="0">
+          </div>
+          <div class="field">
+            <label for="xf-usd">달러($)</label>
+            <input class="input num" id="stk-xf-usd" inputmode="decimal" placeholder="0">
+          </div>
+        </div>
+        <div class="amount-preview" id="stk-xf-preview">원화·달러·환율 중 두 칸만 넣으면 나머지가 자동으로 계산돼요.</div>
+        <div class="field">
+          <label for="xf-memo">메모</label>
+          <input class="input" id="stk-xf-memo" type="text" placeholder="선택" autocomplete="off">
+        </div>
+        <p class="form-hint">세 칸 중 두 칸만 넣으면 나머지 한 칸이 자동으로 채워져요.</p>
+        <p class="form-error" id="stk-xf-error" hidden></p>
+      </form>
+      <div class="sheet-actions">
+        <button type="button" class="btn-danger-soft" id="stk-xf-delete" hidden>삭제</button>
+        <button type="button" class="btn-primary wide" id="stk-xf-save">저장</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== 배당 추가/수정 ===================== -->
+  <div class="modal" id="stk-dividend-modal" hidden>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="dv-title">
+      <div class="sheet-head">
+        <div>
+          <h2 id="stk-dv-title">배당 추가</h2>
+          <p class="snap-live" id="stk-dv-live">—</p>
+        </div>
+        <button type="button" class="icon-btn" id="stk-dv-close" aria-label="닫기">×</button>
+      </div>
+      <form class="form-body" id="stk-dv-form" novalidate>
+        <div class="field">
+          <label>계좌</label>
+          <div class="chips select-chips" id="stk-dvf-accounts" role="group" aria-label="계좌 선택"></div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="dvf-date">지급일</label>
+            <input class="input" id="stk-dvf-date" type="date">
+          </div>
+          <div class="field">
+            <label>통화</label>
+            <div class="seg seg-2" id="stk-dvf-currency" role="group" aria-label="통화">
+              <button type="button" data-cur="USD" class="is-on">달러</button>
+              <button type="button" data-cur="KRW">원화</button>
+            </div>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="dvf-name">종목명</label>
+            <input class="input" id="stk-dvf-name" type="text" placeholder="예: JEPQ" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="dvf-symbol">티커</label>
+            <input class="input" id="stk-dvf-symbol" type="text" placeholder="예: JEPQ" autocomplete="off" autocapitalize="characters" spellcheck="false">
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="dvf-gross">세전 금액</label>
+            <input class="input num" id="stk-dvf-gross" inputmode="decimal" placeholder="0">
+          </div>
+          <div class="field">
+            <label for="dvf-tax">세금</label>
+            <input class="input num" id="stk-dvf-tax" inputmode="decimal" placeholder="0">
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="dvf-net">세후 금액</label>
+            <input class="input num" id="stk-dvf-net" inputmode="decimal" placeholder="0">
+          </div>
+          <div class="field" id="stk-dvf-fx-field">
+            <label for="dvf-fx">적용 환율(원/$)</label>
+            <input class="input num" id="stk-dvf-fx" inputmode="decimal" placeholder="1319.40">
+          </div>
+        </div>
+        <div class="amount-preview" id="stk-dvf-preview">세전·세금·세후 중 둘만 넣으면 나머지가 자동으로 계산돼요.</div>
+        <div class="field">
+          <label for="dvf-memo">메모</label>
+          <input class="input" id="stk-dvf-memo" type="text" placeholder="선택 (예: 55주 분배금)" autocomplete="off">
+        </div>
+        <p class="form-hint">배당은 인출하지 않고 예수금에 더해집니다. 저장하면 예수금과 총자본에 반영돼요.</p>
+        <p class="form-error" id="stk-dvf-error" hidden></p>
+      </form>
+      <div class="sheet-actions">
+        <button type="button" class="btn-danger-soft" id="stk-dvf-delete" hidden>삭제</button>
+        <button type="button" class="btn-primary wide" id="stk-dvf-save">저장</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== 연도 세금 ===================== -->
+  <div class="modal center" id="stk-pnl-year-modal" hidden>
+    <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="pyt-title">
+      <h2 id="stk-pyt-title">연도 세금</h2>
+      <p class="dialog-note">그 해에 낸 양도소득세를 적어 주세요. 세전은 달별 기록에서 계산해요.</p>
+      <label class="dialog-label" for="pyt-usd">세금(달러)</label>
+      <input class="input num" id="stk-pyt-usd" inputmode="decimal" placeholder="0">
+      <label class="dialog-label" for="pyt-krw">세금(원)</label>
+      <input class="input num" id="stk-pyt-krw" inputmode="numeric" placeholder="0">
+      <p class="form-error" id="stk-pyt-error" hidden></p>
+      <div class="dialog-actions">
+        <button type="button" class="btn-soft" id="stk-pyt-cancel">취소</button>
+        <button type="button" class="btn-primary" id="stk-pyt-save">저장</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== 분야 바꾸기 ===================== -->
+  <div class="modal center" id="stk-sector-modal" hidden>
+    <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="sector-title">
+      <h2 id="stk-sector-title">분야 바꾸기</h2>
+      <p class="dialog-note" id="stk-sector-note">종목의 분야를 고르면 원그래프에 바로 반영돼요.</p>
+      <select class="input" id="stk-sector-select" aria-label="분야 선택"></select>
+      <p class="form-error" id="stk-sector-error" hidden></p>
+      <div class="dialog-actions">
+        <button type="button" class="btn-soft" id="stk-sector-cancel">취소</button>
+        <button type="button" class="btn-primary" id="stk-sector-save">저장</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== 계좌 추가 ===================== -->
+  <div class="modal center" id="stk-account-modal" hidden>
+    <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="account-title">
+      <h2 id="stk-account-title">계좌 추가</h2>
+      <p class="dialog-note">새 계좌 이름을 적어 주세요. 계좌는 나중에 지울 수 없어요.</p>
+      <input class="input" id="stk-account-name" type="text" placeholder="예: 미래에셋" maxlength="20" autocomplete="off">
+      <p class="form-error" id="stk-account-error" hidden></p>
+      <div class="dialog-actions">
+        <button type="button" class="btn-soft" id="stk-account-cancel">취소</button>
+        <button type="button" class="btn-primary" id="stk-account-save">추가</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== 확인 ===================== -->
+  <div class="modal center" id="stk-confirm-modal" hidden>
+    <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+      <h2 id="stk-confirm-title">삭제할까요?</h2>
+      <p id="stk-confirm-message">삭제한 기록은 되돌릴 수 없어요.</p>
+      <div class="dialog-actions">
+        <button type="button" class="btn-soft" id="stk-confirm-cancel">취소</button>
+        <button type="button" class="btn-danger" id="stk-confirm-ok">삭제</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="stk-toast" role="status" aria-live="polite"></div>
+    </section>
+
   </main>
 </div>
 
@@ -693,6 +1462,9 @@
 <script src="secret.js"></script>
 <script src="diary.js"></script>
 <script src="english.js"></script>
+<script src="stocks-core.js"></script>
+<script src="stocks-quotes.js"></script>
+<script src="stocks.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

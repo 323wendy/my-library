@@ -92,7 +92,7 @@
     });
     Object.keys(EXTRAS).forEach(function (id) {
       var n = st.counts[id];
-      if (typeof n === 'number') parts.push(EXTRAS[id].label + ' ' + n + '일');
+      if (typeof n === 'number') parts.push(EXTRAS[id].label + ' ' + n + (EXTRAS[id].unit || '일'));
     });
     return parts.join(' · ');
   }
