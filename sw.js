@@ -3,7 +3,7 @@
    english-days.json · *.enc.json)는
    항상 새로 확인합니다. 비밀 보관함(secret-webtoons.json)은 앱이 GitHub API로
    직접 다루고(암호문), 이 캐시는 건드리지 않습니다. */
-const CACHE = 'shelf-v22';
+const CACHE = 'shelf-v23';
 const SHELL = [
   './',
   './index.html',
@@ -25,6 +25,8 @@ const SHELL = [
   './icons/icon-192.png',
   './icons/icon-512.png'
 ];
+/* 캐릭터 스티커 25개(오프라인에서도 붙일 수 있게 함께 저장) */
+for (let i = 1; i <= 25; i++) SHELL.push('./stickers/char-' + (i < 10 ? '0' + i : i) + '.webp');
 const DATA_FILES = ['/books.json', '/videos.json', '/webtoons.json', '/vault.enc.json',
   '/english-days.json', '/english-answers.enc.json', '/stocks.enc.json'];
 
@@ -74,7 +76,7 @@ self.addEventListener('fetch', (event) => {
     caches.match(request).then((hit) => {
       if (hit) return hit;
       return fetch(request).then((response) => {
-        if (response && response.ok && url.pathname.match(/\.(?:css|js|png|jpg|jpeg|svg|webmanifest|html)$/)) {
+        if (response && response.ok && url.pathname.match(/\.(?:css|js|png|jpg|jpeg|webp|svg|webmanifest|html)$/)) {
           const copy = response.clone();
           caches.open(CACHE).then((cache) => cache.put(request, copy)).catch(() => {});
         }

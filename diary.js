@@ -101,7 +101,17 @@
     });
   });
 
-  var STICKERS = BASE_STICKERS.concat(EMOJI_STICKERS);
+  /* 캐릭터 스티커 25개 — stickers/char-01.webp … char-25.webp (배경 투명 WebP 240px) */
+  var CHARACTER_STICKERS = [];
+  for (var ci = 1; ci <= 25; ci++) {
+    var cname = 'char-' + (ci < 10 ? '0' + ci : String(ci));
+    CHARACTER_STICKERS.push({ id: 'c:' + cname, img: 'stickers/' + cname + '.webp', label: '캐릭터 ' + ci });
+  }
+
+  var STICKERS = CHARACTER_STICKERS.concat(BASE_STICKERS).concat(EMOJI_STICKERS);
+
+  /* 패널 순서: 캐릭터 → 손그림 → 이모지 */
+  var STICKER_GROUPS = [CHARACTER_STICKERS, BASE_STICKERS, EMOJI_STICKERS];
 
   var STICKER_MAP = {};
   STICKERS.forEach(function (s) { STICKER_MAP[s.id] = s; });
@@ -463,8 +473,17 @@
     return String(kind || '').indexOf('e:') === 0 ? String(kind).slice(2) : '';
   }
 
-  /* 캔버스·달력 칸 모두 같은 SVG 상자에 담아 크기·그림자·미리보기가 똑같이 동작합니다. */
+  function stickerImage(kind) {
+    var s = STICKER_MAP[kind];
+    return s && s.img ? s.img : '';
+  }
+
+  /* 캔버스·달력 칸 모두 같은 상자에 담아 크기·그림자·미리보기가 똑같이 동작합니다. */
   function stickerIcon(kind, cls) {
+    var img = stickerImage(kind);
+    if (img) {
+      return '<img class="stk stk-img ' + (cls || '') + '" src="' + img + '" alt="" loading="lazy" decoding="async">';
+    }
     var em = stickerEmoji(kind);
     if (em) {
       return '<svg class="stk emo ' + (cls || '') + '" viewBox="0 0 40 40" aria-hidden="true" focusable="false">'
@@ -705,13 +724,19 @@
   /* 스티커 고르기 — 설명 글자 없이 이모지 그림만 격자로 늘어놓습니다. */
   function drawStickerPanel() {
     if (!els.stkGrid) return;
-    els.stkGrid.innerHTML = STICKERS.map(function (s) {
-      var inner = s.emoji
-        ? '<span class="dstk-em" aria-hidden="true">' + s.emoji + '</span>'
-        : '<span class="dstk-svg">' + stickerIcon(s.id, 'pick') + '</span>';
-      return '<button type="button" class="dstk-pick" data-sticker="' + esc(s.id) + '" aria-label="' + esc(s.label) + '" title="' + esc(s.label) + '">'
-        + inner + '</button>';
-    }).join('');
+    var html = '';
+    STICKER_GROUPS.forEach(function (group, gi) {
+      if (gi) html += '<span class="dstk-sep" aria-hidden="true"></span>';
+      html += group.map(function (s) {
+        var inner;
+        if (s.emoji) inner = '<span class="dstk-em" aria-hidden="true">' + s.emoji + '</span>';
+        else if (s.img) inner = '<img class="stk-img-pick" src="' + s.img + '" alt="" loading="lazy" decoding="async">';
+        else inner = '<span class="dstk-svg">' + stickerIcon(s.id, 'pick') + '</span>';
+        return '<button type="button" class="dstk-pick" data-sticker="' + esc(s.id) + '" aria-label="' + esc(s.label) + '" title="' + esc(s.label) + '">'
+          + inner + '</button>';
+      }).join('');
+    });
+    els.stkGrid.innerHTML = html;
   }
 
   function setStickerPanel(open) {
@@ -726,7 +751,9 @@
   function renderStickers() {
     if (!els.layer) return;
     var html = ed.stickers.map(function (s) {
-      return '<div class="dstk-item' + (ed.selected === s.id ? ' is-selected' : '') + '" data-stk-id="' + s.id + '" style="left:' + (s.x * 100) + '%;top:' + (s.y * 100) + '%">'
+      /* 그림 스티커는 안쪽 여백이 있어 조금 크게 붙여 이모지와 비슷한 크기로 보이게 합니다. */
+      var cls = 'dstk-item' + (stickerImage(s.kind) ? ' is-img' : '') + (ed.selected === s.id ? ' is-selected' : '');
+      return '<div class="' + cls + '" data-stk-id="' + s.id + '" style="left:' + (s.x * 100) + '%;top:' + (s.y * 100) + '%">'
         + stickerIcon(s.kind)
         + '<button type="button" class="dstk-del" data-stk-del="' + s.id + '" aria-label="스티커 지우기">×</button>'
         + '</div>';

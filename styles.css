@@ -2308,6 +2308,7 @@ body.is-locked .app { display: none !important; }
   gap: 0;
 }
 .dday .dstk .stk { width: 11px; height: 11px; display: block; }
+.dday .dstk .stk-img { width: 12px; height: 12px; object-fit: contain; }
 .dday .dstk i { font-size: 8px; font-style: normal; font-weight: 800; color: var(--ink-3); }
 
 .months-foot { padding: 4px 16px 26px; text-align: center; }
@@ -2438,7 +2439,9 @@ body.is-locked .app { display: none !important; }
   cursor: grab;
   filter: drop-shadow(0 1px 2px rgba(120, 96, 84, .16));
 }
+.dstk-item.is-img { width: 13%; min-width: 38px; max-width: 62px; }
 .dstk-item svg { display: block; width: 100%; height: auto; }
+.dstk-item img { display: block; width: 100%; height: auto; }
 .stk.emo text { font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", "Segoe UI Symbol", sans-serif; }
 .dstk-item.is-selected { filter: drop-shadow(0 0 4px rgba(143, 169, 139, .9)); }
 .dstk-del {
@@ -2500,11 +2503,24 @@ body.is-locked .app { display: none !important; }
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
   gap: 2px;
-  max-height: 216px;
+  max-height: 240px;
   overflow-y: auto;
   overscroll-behavior: contain;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: thin;
+}
+.dstk-sep {
+  grid-column: 1 / -1;
+  height: 1px;
+  margin: 5px 4px;
+  background: var(--line);
+}
+.dstk-pick .stk-img-pick {
+  display: block;
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  pointer-events: none;
 }
 .dstk-pick {
   display: grid;
