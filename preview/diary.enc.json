@@ -1,0 +1,10 @@
+{
+  "v": 1,
+  "alg": "AES-GCM",
+  "kdf": "PBKDF2-SHA256",
+  "iter": 210000,
+  "salt": "YrcFq0EvJYnqEYffgS9Kcw==",
+  "iv": "TcR6Y7/+LBL2yKIv",
+  "data": "ZJO/4rTlllW3ekHeDG85yOVff02ImxumLooH48/OaboiqmIVX/Wh2JElhe6E1O3w3FS6jq8UuEPDb1+5O/bCxxTyiDENB6wQrg3jFCJ21TilExTCRBYbUhdzb7Nd7N+FJLN6btsOdooB8DMC18Ow2TI0voIIkVvmn6YoVvWT7nEkmhD20FFPjlFCrWZ9tLM=",
+  "savedAt": "2026-12-13T13:22:02+09:00"
+}
