@@ -44,9 +44,11 @@
   var FIRST_MONTH = { 2026: 12 };
 
   /* 스티커는 두 갈래입니다.
-     · 손으로 그린 7종(헬스·필테·생리·감기·소화불량·모임·유튜브): id가 곧 kind라서
-       이미 저장된 기록과 그대로 이어집니다(호환 유지).
-     · 기본 이모지 스티커: id는 'e:' + 이모지. 캔버스에는 같은 그림의 SVG로 붙습니다. */
+     · 손으로 그린 6종(헬스·생리·감기·소화불량·모임·유튜브)과 사진 스티커(필테·요가):
+       id가 곧 kind라서 이미 저장된 기록과 그대로 이어집니다(호환 유지).
+     · 기본 이모지 스티커: id는 'e:' + 이모지. 캔버스에는 같은 그림의 SVG로 붙습니다.
+       하트 5종(❤️·💗·🖤·💙·💜)은 기기 이모지 글꼴의 검은 윤곽선이 보이지 않도록
+       처음부터 순수 채움(fill-only) SVG 하트로 그립니다(저장된 kind는 그대로 'e:❤️'). */
   var BASE_STICKERS = [
     {
       id: '헬스', label: '헬스', tone: '#cfe3d2',
@@ -55,11 +57,14 @@
         + '<rect x="25.6" y="10.5" width="5.4" height="19" rx="2.4" fill="#a9c9b0" stroke="#77957e" stroke-width="1.5"/>'
     },
     {
+      /* 필테 — 배럴 필라테스 캐릭터 사진(배경 투명 WebP 240px) */
       id: '필테', label: '필테', tone: '#e2dafa',
-      svg: '<circle cx="24.5" cy="11.5" r="4" fill="#f4eefc" stroke="#9b8ac4" stroke-width="1.5"/>'
-        + '<path d="M24 15.5c-3 3-6 6-9 7" fill="none" stroke="#9b8ac4" stroke-width="2.4" stroke-linecap="round"/>'
-        + '<path d="M8 26.5h24" stroke="#b9a9de" stroke-width="5" stroke-linecap="round"/>'
-        + '<path d="M8 26.5h24" stroke="#f7f2ff" stroke-width="1.6" stroke-linecap="round"/>'
+      img: 'stickers/pilates.webp'
+    },
+    {
+      /* 요가 — 요가하는 캐릭터 사진(배경 투명 WebP 240px) */
+      id: '요가', label: '요가', tone: '#e8e4dc',
+      img: 'stickers/yoga.webp'
     },
     {
       id: '생리', label: '생리', tone: '#f6c8c5',
@@ -97,6 +102,32 @@
     }
   ];
 
+  /* 하트 5종 — 기기 이모지 글꼴 대신 순수 채움(fill-only) SVG 하트로 그립니다.
+     테두리(stroke)를 전혀 쓰지 않아 어떤 브라우저에서도 검은 윤곽선이 보이지 않습니다.
+     id·kind는 이모지 그대로('e:❤️')라서 이미 저장된 하트 스티커와 100% 호환됩니다. */
+  var HEART_FILL = {
+    '❤️': '#e85356',
+    '💗': '#f472b6',
+    '🖤': '#2a2625',
+    '💙': '#4a8fe7',
+    '💜': '#8b6ce8'
+  };
+  var HEART_PATH = 'M20,34.2C20,34.2 4.6,25.1 4.6,15.1C4.6,10.6 8.1,7 12.6,7C16,7 18.8,8.9 20,11.6'
+    + 'C21.2,8.9 24,7 27.4,7C31.9,7 35.4,10.6 35.4,15.1C35.4,25.1 20,34.2 20,34.2Z';
+  var HEART_INNER = 'M20,27.4C20,27.4 11.8,21.8 11.8,16.2C11.8,13.8 13.7,11.8 16.1,11.8'
+    + 'C17.9,11.8 19.3,12.9 20,14.3C20.7,12.9 22.1,11.8 23.9,11.8C26.3,11.8 28.2,13.8 28.2,16.2'
+    + 'C28.2,21.8 20,27.4 20,27.4Z';
+  function heartSvg(emoji) {
+    var fill = HEART_FILL[emoji];
+    if (!fill) return '';
+    var gloss = emoji === '🖤' ? '#9b948f' : '#ffffff';
+    var glossOp = emoji === '🖤' ? '0.4' : '0.42';
+    return '<path d="' + HEART_PATH + '" fill="' + fill + '"/>'
+      + (emoji === '💗' ? '<path d="' + HEART_INNER + '" fill="#ffd9e8"/>' : '')
+      + '<ellipse cx="13.8" cy="13.6" rx="4" ry="2.7" transform="rotate(-32 13.8 13.6)"'
+      + ' fill="' + gloss + '" opacity="' + glossOp + '"/>';
+  }
+
   var EMOJI_GROUPS = [
     { name: '기분·표정', items: [
       ['😊', '웃는 얼굴'], ['😄', '활짝 웃음'], ['🥰', '하트 눈'], ['😍', '반한 얼굴'],
@@ -123,7 +154,10 @@
   var EMOJI_STICKERS = [];
   EMOJI_GROUPS.forEach(function (g) {
     g.items.forEach(function (it) {
-      EMOJI_STICKERS.push({ id: 'e:' + it[0], emoji: it[0], label: it[1] });
+      var item = { id: 'e:' + it[0], emoji: it[0], label: it[1] };
+      var h = heartSvg(it[0]);
+      if (h) item.svg = h;   /* 하트는 SVG 그림으로 그립니다(이모지 글꼴 대신) */
+      EMOJI_STICKERS.push(item);
     });
   });
 
@@ -715,18 +749,23 @@
 
   function scaleLabel(scale) { return Math.round(clampScale(scale) * 100) + '%'; }
 
-  /* 캔버스·달력 칸 모두 같은 상자에 담아 크기·그림자·미리보기가 똑같이 동작합니다. */
+  /* 캔버스·달력 칸 모두 같은 상자에 담아 크기·그림자·미리보기가 똑같이 동작합니다.
+     사진 스티커(img) → 그린 그림(svg: 손그림·하트) → 이모지 글꼴 순서로 그립니다. */
   function stickerIcon(kind, cls) {
     var img = stickerImage(kind);
     if (img) {
       return '<img class="stk stk-img ' + (cls || '') + '" src="' + img + '" alt="" loading="lazy" decoding="async">';
+    }
+    var inner = stickerInner(kind);
+    if (inner) {
+      return '<svg class="stk ' + (cls || '') + '" viewBox="0 0 40 40" aria-hidden="true" focusable="false">' + inner + '</svg>';
     }
     var em = stickerEmoji(kind);
     if (em) {
       return '<svg class="stk emo ' + (cls || '') + '" viewBox="0 0 40 40" aria-hidden="true" focusable="false">'
         + '<text x="20" y="20" text-anchor="middle" dominant-baseline="central" font-size="31">' + esc(em) + '</text></svg>';
     }
-    return '<svg class="stk ' + (cls || '') + '" viewBox="0 0 40 40" aria-hidden="true" focusable="false">' + stickerInner(kind) + '</svg>';
+    return '<svg class="stk ' + (cls || '') + '" viewBox="0 0 40 40" aria-hidden="true" focusable="false"></svg>';
   }
 
   function entryOf(date) { return st.entries[date] || null; }
@@ -1081,8 +1120,9 @@
       if (gi) html += '<span class="dstk-sep" aria-hidden="true"></span>';
       html += group.map(function (s) {
         var inner;
-        if (s.emoji) inner = '<span class="dstk-em" aria-hidden="true">' + s.emoji + '</span>';
-        else if (s.img) inner = '<img class="stk-img-pick" src="' + s.img + '" alt="" loading="lazy" decoding="async">';
+        if (s.img) inner = '<img class="stk-img-pick" src="' + s.img + '" alt="" loading="lazy" decoding="async">';
+        else if (s.svg) inner = '<span class="dstk-svg">' + stickerIcon(s.id, 'pick') + '</span>';
+        else if (s.emoji) inner = '<span class="dstk-em" aria-hidden="true">' + s.emoji + '</span>';
         else inner = '<span class="dstk-svg">' + stickerIcon(s.id, 'pick') + '</span>';
         return '<button type="button" class="dstk-pick" data-sticker="' + esc(s.id) + '" aria-label="' + esc(s.label) + '" title="' + esc(s.label) + '">'
           + inner + '</button>';

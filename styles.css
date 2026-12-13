@@ -2486,9 +2486,12 @@ body.is-locked .app { display: none !important; }
   content: "";
   position: absolute;
   inset: 0;
-  background-image: radial-gradient(#f3e7de 1px, transparent 1px);
-  background-size: 5% 7.1428%;
-  opacity: .55;
+  /* 모눈종이 — 아주 연한 회갈색 점선 격자(보드 너비의 3.5% = 800px 보드에서 28px 칸).
+     확대 보드에만 깔리고 달력의 작은 칸에는 넣지 않습니다.
+     사진을 넣은 날에는 사진(z-index 0)이 이 위를 덮어 자연스럽게 가려집니다. */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28'%3E%3Cpath d='M0 .6H28M.6 0V28' fill='none' stroke='%23c9b4a5' stroke-width='1.1' stroke-dasharray='2.8 4.2' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-size: 3.5% 5%;
+  opacity: .5;
   pointer-events: none;
 }
 #diary-canvas {
