@@ -2513,7 +2513,7 @@ body.is-locked .app { display: none !important; }
   position: absolute;
   left: 50%;
   top: 100%;
-  transform: translate(-50%, 6px);
+  transform: translate(-50%, 22px);
   display: none;
   align-items: center;
   gap: 3px;
