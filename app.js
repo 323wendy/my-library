@@ -3114,7 +3114,7 @@
   function registerSW() {
     if (!('serviceWorker' in navigator)) return;
     if (location.protocol !== 'http:' && location.protocol !== 'https:') return;
-    window.addEventListener('load', function () {
+    function go() {
       navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(function (reg) {
         /* 새 코드가 올라왔는지 바로 확인합니다(브라우저가 스스로 확인하는 주기를 기다리지 않도록). */
         if (reg && typeof reg.update === 'function') reg.update().catch(function () {});
@@ -3125,7 +3125,11 @@
         swReloading = true;
         location.reload();
       });
-    });
+    }
+    /* 잠금을 풀고 나서야 이 코드가 도는데, 그때는 이미 load가 지나갔을 수 있어
+       그 경우 바로 등록합니다(안 그러면 서비스워커가 영영 갱신되지 않습니다). */
+    if (document.readyState === 'complete') go();
+    else window.addEventListener('load', go);
   }
 
   /* ---------------- 이벤트 ---------------- */

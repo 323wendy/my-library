@@ -113,8 +113,8 @@
       ['🎬', '영화'], ['📚', '책'], ['✏️', '연필'], ['💻', '노트북'], ['🧹', '청소'], ['🐾', '발자국']
     ] },
     { name: '기호·날씨', items: [
-      ['❤️', '빨간 하트'], ['🧡', '주황 하트'], ['💛', '노란 하트'], ['💚', '초록 하트'],
-      ['💙', '파란 하트'], ['💜', '보라 하트'], ['⭐', '별'], ['✨', '반짝임'], ['🔥', '불꽃'],
+      ['❤️', '빨간 하트'], ['💗', '분홍 하트'], ['🖤', '검은 하트'], ['💙', '파란 하트'],
+      ['💜', '보라 하트'], ['⭐', '별'], ['✨', '반짝임'], ['🔥', '불꽃'],
       ['💯', '백 점'], ['✅', '체크'], ['❌', '엑스'], ['☀️', '해'], ['☁️', '구름'],
       ['🌧️', '비'], ['❄️', '눈'], ['🌸', '벚꽃'], ['🍀', '네잎클로버']
     ] }
@@ -278,6 +278,33 @@
     return Object.keys(st.entries).sort().map(function (k) { return st.entries[k]; });
   }
 
+  /* 기록 한 칸의 내용 지문 — 저장 시각이 같아도 사진·그림·글씨·스티커가 다르면
+     다른 기록으로 봅니다(사진 없이 저장해 둔 옛 화면이 사진을 가리지 않게). */
+  function entrySignature(e) {
+    if (!e) return '';
+    return [
+      e.updatedAt || '',
+      (e.photo || '').length,
+      (e.drawing || '').length,
+      (e.text || '').length,
+      (e.stickers || []).length
+    ].join('|');
+  }
+
+  /* 시각이 같을 때는 내용이 더 많은 쪽(사진 → 그림 → 글씨 → 스티커 순)을 남깁니다. */
+  function richerEntry(a, b) {
+    function rank(e) {
+      return [e && e.photo ? 1 : 0, e && e.drawing ? 1 : 0,
+        e && e.text ? 1 : 0, e && e.stickers ? e.stickers.length : 0];
+    }
+    var ra = rank(a);
+    var rb = rank(b);
+    for (var i = 0; i < ra.length; i++) {
+      if (ra[i] !== rb[i]) return ra[i] > rb[i] ? a : b;
+    }
+    return a;
+  }
+
   function mergeEntries(local, remote) {
     var map = {};
     (local || []).forEach(function (e) { if (e && e.date) map[e.date] = e; });
@@ -287,6 +314,7 @@
       var a = Date.parse(e.updatedAt || '') || 0;
       var b = known ? (Date.parse(known.updatedAt || '') || 0) : -1;
       if (!known || a > b) map[e.date] = e;
+      else if (a === b && entrySignature(known) !== entrySignature(e)) map[e.date] = richerEntry(known, e);
     });
     return map;
   }
@@ -361,28 +389,57 @@
     });
   }
 
-  /* 다른 기기 기록 받아 합치기 */
-  function pull() {
+  /* 합친 기록을 화면과 이 기기 저장소에 반영합니다.
+     사진·그림·글씨 중 하나라도 달라졌으면 무조건 다시 그립니다. */
+  function applyMerged(merged) {
+    var changed = false;
+    Object.keys(merged).forEach(function (k) {
+      var before = st.entries[k];
+      if (!before || entrySignature(before) !== entrySignature(merged[k])) changed = true;
+      st.entries[k] = merged[k];
+    });
+    if (changed) {
+      saveLocalSoon();
+      renderMonths(false);
+    }
+    return changed;
+  }
+
+  /* 원격 기록을 받아 이 기기 기록과 합칩니다.
+     allowPush가 참이면(☁️ 동기화 버튼) 이 기기에만 있는 칸도 GitHub에 올립니다. */
+  function mergeRemote(allowPush) {
     var v = vault();
     readCfg();
     if (!v || !v.isUnlocked() || !st.started) return Promise.resolve({ ok: false });
-    if (st.loading) return Promise.resolve({ ok: false });
+    if (st.loading) return Promise.resolve({ ok: false, busy: true });
     st.loading = true;
     return v.readEnc(FILE).then(function (r) {
       st.loading = false;
-      if (!r || r.missing) { if (!st.token) setStatus('이 기기에만 저장됨'); return { ok: true, empty: true }; }
-      st.sha = r.sha || st.sha;
+      if (!r || r.missing) {
+        if (!st.token) setStatus('이 기기에만 저장됨');
+        if (!allowPush || !Object.keys(st.entries).length) return { ok: true, empty: true };
+        return push().then(function (p) { return { ok: !!(p && p.ok), pushed: !!(p && p.ok) }; });
+      }
+      if (r.sha) st.sha = r.sha;
       var remote = normalizeList((r.data && r.data.entries) || []);
       var merged = mergeEntries(sortedEntries(), remote);
-      var changed = false;
-      Object.keys(merged).forEach(function (k) {
-        var before = st.entries[k];
-        if (!before || before.updatedAt !== merged[k].updatedAt) changed = true;
-        st.entries[k] = merged[k];
-      });
-      if (changed) {
-        saveLocalSoon();
-        renderMonths(false);
+      var changed = applyMerged(merged);
+
+      /* 원격에 없는 칸이나 내용이 다른 칸이 있으면 이 기기 것을 올립니다. */
+      if (allowPush) {
+        var remoteSig = {};
+        remote.forEach(function (e) { remoteSig[e.date] = entrySignature(e); });
+        var needPush = Object.keys(merged).length !== Object.keys(remoteSig).length;
+        if (!needPush) {
+          Object.keys(merged).forEach(function (k) {
+            if (remoteSig[k] !== entrySignature(merged[k])) needPush = true;
+          });
+        }
+        if (needPush) {
+          return push().then(function (p) {
+            return { ok: !!(p && p.ok), pushed: !!(p && p.ok), changed: changed };
+          });
+        }
       }
       if (st.token) setStatus('저장됨', hm(new Date().toISOString()));
       return { ok: true, changed: changed };
@@ -390,6 +447,25 @@
       st.loading = false;
       setStatus((err && err.message) || '기록을 확인하지 못했어요');
       return { ok: false, error: err };
+    });
+  }
+
+  /* 다른 기기 기록 받아 합치기(올리지는 않습니다). */
+  function pull() { return mergeRemote(false); }
+
+  /* ☁️ 동기화 버튼·자동 동기화에서 부르는 한 번에 맞추기(받고 → 다르면 올리기). */
+  function syncWithRemote() { return mergeRemote(true); }
+
+  /* 나만의 기록의 ☁️ 동기화에 하루 기록을 함께 묶습니다. */
+  function registerSync() {
+    var s = root.ShelfSync;
+    if (!s || typeof s.registerExtra !== 'function') return;
+    s.registerExtra('diary', {
+      label: '하루',
+      unit: '일',
+      count: function () { return st.started ? Object.keys(st.entries).length : null; },
+      sync: function () { return syncWithRemote(); },
+      push: push
     });
   }
 
@@ -677,7 +753,12 @@
     bindOnce();
     st.shown = true;
     if (!st.started) start();
-    else { drawYearSelect(); if (!els.months.children.length) renderMonths(true); }
+    else {
+      drawYearSelect();
+      if (!els.months.children.length) renderMonths(true);
+      /* 탭을 열 때마다 최신 기록을 한 번 확인합니다(다른 기기에서 넣은 사진도 바로). */
+      if (st.token && !st.dirty) pull();
+    }
     renderStatus();
     setTimeout(observeCheck, 120);
   }
@@ -1411,12 +1492,14 @@
   }
 
   root.ShelfDiary = {
-    init: function (h) { hooks = h || {}; bindOnce(); },
+    init: function (h) { hooks = h || {}; bindOnce(); registerSync(); },
     start: start,
     lock: lock,
     show: show,
     hide: hide,
     count: count,
+    sync: syncWithRemote,
+    registerSync: registerSync,
     setYear: setYear,
     open: openEditor,
     STICKERS: STICKERS,
@@ -1431,4 +1514,7 @@
       };
     }
   };
+
+  /* sync.js가 이미 불러온 뒤(스크립트 순서상)라 바로 ☁️ 동기화에 묶어 둡니다. */
+  registerSync();
 })(typeof globalThis !== 'undefined' ? globalThis : this);
