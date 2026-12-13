@@ -2502,3 +2502,69 @@ body.is-locked .app { display: none !important; }
 @media (prefers-reduced-motion: reduce) {
   .lock-card.shake { animation: none; }
 }
+
+/* ============================================================
+   큰 갈래(하루 · 문화 · 영어) + 문화 하위 탭
+   ============================================================ */
+
+.main-tabs { margin-top: 14px; }
+.main-tabs .tab-emoji { font-size: 15px; }
+
+.culture-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+}
+.culture-bar[hidden] { display: none; }
+.culture-bar .tabs { flex: 1; min-width: 0; margin-top: 0; }
+.culture-bar .secret-clover {
+  position: static;
+  top: auto;
+  right: auto;
+  flex: none;
+  width: 40px;
+  height: 44px;
+}
+.culture-bar .secret-clover svg { width: 26px; height: 26px; }
+
+/* 🔤 영어 탭 머리 */
+.en-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0 16px 12px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: #f3eefc;
+  color: #6d5aa8;
+}
+.en-banner-text { min-width: 0; }
+.en-banner-text strong { display: block; font-size: 14px; font-weight: 800; letter-spacing: -.3px; }
+.en-banner-text p {
+  margin: 3px 0 0;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #7c7287;
+  line-height: 1.45;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.en-status {
+  flex: none;
+  margin: 0;
+  font-size: 11px;
+  font-weight: 700;
+  color: #9b90ad;
+  white-space: nowrap;
+}
+
+/* 영어 화면은 나만의 기록 배경 위에 그대로 얹습니다 */
+#view-english { background: transparent; background-attachment: scroll; }
+#view-english .app {
+  max-width: 100%;
+  min-height: 0;
+  padding-bottom: calc(20px + var(--safe-bottom));
+}
+#view-english .app-foot { display: none; }

@@ -13,6 +13,7 @@
   var SNAP_PREFIX = 'reading-app:v1:snapshot';
 
   var state = {
+    main: 'day',           /* day | culture | english */
     current: 'books',
     view: 'list',          /* list | stats */
     remote: {},
@@ -327,7 +328,13 @@
   /* ---------------- 렌더 ---------------- */
 
   function renderSummary() {
-    if (state.current === 'diary') { renderDiarySummary(); return; }
+    if (state.main === 'day') { renderDiarySummary(); return; }
+    if (state.main === 'english') {
+      var en = window.ShelfEnglish;
+      var text = en && typeof en.summaryText === 'function' ? en.summaryText() : '';
+      el.summary.innerHTML = '<span class="sum-part">' + esc('🔤 영어' + (text ? ' · ' + text : ' · 학습을 불러오는 중…')) + '</span>';
+      return;
+    }
     var c = current();
     var list = itemsOf();
     var starred = 0;
@@ -607,9 +614,53 @@
 
   /* ---------------- 화면 전환 ---------------- */
 
+  /* 큰 갈래(하루 · 문화 · 영어)를 고릅니다. */
+  function setMain(id) {
+    id = (id === 'culture' || id === 'english') ? id : 'day';
+    if (state.main === 'culture' && id !== 'culture' && state.current === 'secret') {
+      lockSecret({ silent: true });
+    }
+    state.main = id;
+    el.app.setAttribute('data-main', id);
+
+    Array.prototype.forEach.call(el.mainTabs.querySelectorAll('[data-main]'), function (btn) {
+      var on = btn.getAttribute('data-main') === id;
+      btn.classList.toggle('is-active', on);
+      btn.setAttribute('aria-selected', String(on));
+    });
+
+    if (el.cultureBar) el.cultureBar.hidden = id !== 'culture' || state.current === 'secret';
+    if (el.btnAdd) el.btnAdd.hidden = id !== 'culture';
+    if (el.btnView) el.btnView.hidden = id !== 'culture';
+    if (el.viewDiary) el.viewDiary.hidden = id !== 'day';
+    if (el.viewEnglish) el.viewEnglish.hidden = id !== 'english';
+    if (el.viewList) el.viewList.hidden = !(id === 'culture' && state.view === 'list');
+    if (el.viewStats) el.viewStats.hidden = !(id === 'culture' && state.view === 'stats');
+    if (el.searchBox) el.searchBox.hidden = !(id === 'culture' && state.view === 'list');
+    if (el.secretBar) el.secretBar.hidden = !(id === 'culture' && state.current === 'secret');
+
+    if (id === 'day') {
+      if (window.ShelfEnglish) window.ShelfEnglish.hide();
+      renderDiarySummary();
+      if (window.ShelfDiary) window.ShelfDiary.show();
+    } else if (id === 'english') {
+      if (window.ShelfDiary) window.ShelfDiary.hide();
+      renderSummary();
+      if (window.ShelfEnglish) {
+        window.ShelfEnglish.show();
+        if (!window.ShelfEnglish.isStarted()) window.ShelfEnglish.start();
+      }
+    } else {
+      if (window.ShelfDiary) window.ShelfDiary.hide();
+      if (window.ShelfEnglish) window.ShelfEnglish.hide();
+      renderSummary();
+      renderSampleNote();
+    }
+    window.scrollTo(0, 0);
+  }
+
   function setView(view) {
-    /* '나의 하루' 달력이 열려 있으면 목록·통계 화면으로 바뀌지 않습니다. */
-    if (state.current === 'diary') return;
+    if (state.main !== 'culture') return;
     state.view = view;
     var isList = view === 'list';
     el.viewList.hidden = !isList;
@@ -630,38 +681,11 @@
   }
 
   function openDiary() {
-    if (state.current === 'secret') lockSecret({ silent: true });
-    state.current = 'diary';
-    state.query = '';
-    state.filter = 'all';
-    state.statusFilter = 'all';
-    el.search.value = '';
-    el.searchClear.hidden = true;
-
-    Array.prototype.forEach.call(el.collectionTabs.querySelectorAll('[data-collection]'), function (btn) {
-      var on = btn.getAttribute('data-collection') === 'diary';
-      btn.classList.toggle('is-active', on);
-      btn.setAttribute('aria-selected', String(on));
-    });
-    el.app.setAttribute('data-collection', 'diary');
-    el.collectionTabs.hidden = false;
-    el.secretBar.hidden = true;
-    el.viewList.hidden = true;
-    el.viewStats.hidden = true;
-    if (el.viewDiary) el.viewDiary.hidden = false;
-    el.searchBox.hidden = true;
-    el.btnView.hidden = true;
-    el.btnAdd.hidden = true;
-    renderDiarySummary();
-    window.scrollTo(0, 0);
-    if (window.ShelfDiary) window.ShelfDiary.show();
+    setMain('day');
   }
 
   function leaveDiary() {
     if (el.viewDiary) el.viewDiary.hidden = true;
-    el.btnView.hidden = false;
-    el.btnAdd.hidden = false;
-    el.searchBox.hidden = false;
     if (window.ShelfDiary) window.ShelfDiary.hide();
   }
 
@@ -670,8 +694,13 @@
     if (!id || !C.collection(id)) return;
     /* 비밀 보관함에서 다른 탭으로 옮기면 바로 잠깁니다. */
     if (!internal && state.current === 'secret' && id !== 'secret') { lockSecret(); return; }
-    if (state.current === 'diary') leaveDiary();
     state.current = id;
+    if (state.main !== 'culture') {
+      if (window.ShelfDiary) window.ShelfDiary.hide();
+      if (window.ShelfEnglish) window.ShelfEnglish.hide();
+      setMain('culture');
+    }
+    el.app.setAttribute('data-collection', id);
     state.query = '';
     state.filter = 'all';
     state.statusFilter = 'all';
@@ -702,6 +731,7 @@
   function updateSecretChrome() {
     var on = state.current === 'secret';
     if (el.collectionTabs) el.collectionTabs.hidden = on;
+    if (el.cultureBar) el.cultureBar.hidden = on || state.main !== 'culture';
     if (el.secretBar) el.secretBar.hidden = !on;
     if (on) renderSecretStatus();
   }
@@ -3107,6 +3137,12 @@
       setCollection(btn.getAttribute('data-collection'));
     });
 
+    el.mainTabs.addEventListener('click', function (e) {
+      var btn = e.target.closest('[data-main]');
+      if (!btn) return;
+      setMain(btn.getAttribute('data-main'));
+    });
+
     el.search.addEventListener('input', function () {
       state.query = el.search.value;
       el.searchClear.hidden = state.query.length === 0;
@@ -3357,7 +3393,10 @@
       btnSync: $('btn-sync'),
       syncLabel: $('sync-label'),
       collectionTabs: $('collection-tabs'),
+      mainTabs: $('main-tabs'),
+      cultureBar: $('culture-bar'),
       viewDiary: $('view-diary'),
+      viewEnglish: $('view-english'),
       searchBox: $('search-box'),
       search: $('search'),
       searchClear: $('search-clear'),
@@ -3497,8 +3536,8 @@
       if (el.btnLock) el.btnLock.hidden = false;
       el.search.placeholder = current().searchPlaceholder;
       el.search.setAttribute('aria-label', current().searchPlaceholder);
-      setCollection(current().id);
       refresh();
+      setMain('day');
 
       if (window.ShelfSync) {
         window.ShelfSync.init({
@@ -3519,6 +3558,17 @@
           onChange: function () { renderDiarySummary(); }
         });
         window.ShelfDiary.start();
+      }
+
+      if (window.ShelfEnglish) {
+        window.ShelfEnglish.init({
+          toast: toast,
+          setSummary: function (text) {
+            if (state.main === 'english') {
+              el.summary.innerHTML = '<span class="sum-part">' + esc('🔤 영어 · ' + text) + '</span>';
+            }
+          }
+        });
       }
 
       if (window.ShelfSecret) {
@@ -3557,11 +3607,15 @@
     if (el.viewList) el.viewList.hidden = true;
     if (el.viewStats) el.viewStats.hidden = true;
     if (el.viewDiary) el.viewDiary.hidden = true;
+    if (el.viewEnglish) el.viewEnglish.hidden = true;
+    if (el.cultureBar) el.cultureBar.hidden = true;
+    state.main = 'day';
     if (el.empty) el.empty.hidden = true;
     if (el.search) el.search.value = '';
     if (el.searchClear) el.searchClear.hidden = true;
     if (window.ShelfSync) window.ShelfSync.stopPolling();
     if (window.ShelfDiary) window.ShelfDiary.lock();
+    if (window.ShelfEnglish) window.ShelfEnglish.lock();
     if (window.ShelfSecret && window.ShelfSecret.isUnlocked()) window.ShelfSecret.lock();
   }
 

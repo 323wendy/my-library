@@ -23,6 +23,7 @@
   }
 
   var hooks = null;
+  var EXTRAS = {};            /* 컬렉션 모양이 다른 추가 파일(영어 답안) → { label, count, sync, push } */
   var st = {
     token: '',
     repo: DEFAULT_REPO,
@@ -88,6 +89,10 @@
     syncedCollections().forEach(function (c) {
       var n = st.counts[c.id];
       if (typeof n === 'number') parts.push(c.label + ' ' + n + c.unit);
+    });
+    Object.keys(EXTRAS).forEach(function (id) {
+      var n = st.counts[id];
+      if (typeof n === 'number') parts.push(EXTRAS[id].label + ' ' + n + '일');
     });
     return parts.join(' · ');
   }
@@ -273,6 +278,9 @@
     st.lastSyncAt = new Date().toISOString();
     st.counts[id] = count;
     writeCfg();
+    Object.keys(EXTRAS).forEach(function (k) {
+      st.counts[k] = EXTRAS[k].count ? EXTRAS[k].count() : 0;
+    });
     var c = coll(id);
     var text = summaryText();
     setPhase('synced', pushed
@@ -394,6 +402,16 @@
         return r;
       });
     });
+    Object.keys(EXTRAS).forEach(function (id) {
+      chain = chain.then(function () {
+        setPhase('syncing', EXTRAS[id].label + ' 기록을 확인하고 있어요.');
+        return EXTRAS[id].sync(reason || 'manual').then(function (r) {
+          st.counts[id] = EXTRAS[id].count ? EXTRAS[id].count() : 0;
+          if (r && r.pushed) pushed++;
+          return r;
+        });
+      });
+    });
     st.syncing = chain.then(function () {
       st.syncing = null;
       var text = summaryText();
@@ -412,11 +430,29 @@
   }
 
   function schedulePush(id, delay) {
-    if (!id) { syncedCollections().forEach(function (c) { schedulePush(c.id, delay); }); return; }
+    if (!id) {
+      syncedCollections().forEach(function (c) { schedulePush(c.id, delay); });
+      Object.keys(EXTRAS).forEach(function (k) { schedulePush(k, delay); });
+      return;
+    }
     if (id === 'secret') return;   /* 비밀 보관함은 ShelfSecret이 따로 저장합니다. */
     clearTimeout(st.pushTimers[id]);
     st.pushTimers[id] = setTimeout(function () {
       st.pushTimers[id] = null;
+      if (EXTRAS[id]) {
+        var v = vault();
+        if (!st.token || !v || !v.isUnlocked()) return;
+        setPhase('syncing', EXTRAS[id].label + ' 기록을 저장하고 있어요.');
+        EXTRAS[id].push().then(function (r) {
+          if (r && r.ok) {
+            st.counts[id] = EXTRAS[id].count ? EXTRAS[id].count() : 0;
+            st.lastSyncAt = new Date().toISOString();
+            writeCfg();
+            if (st.phase !== 'error') setPhase('synced', summaryText() ? summaryText() + ' — 최신이에요.' : '최신 상태예요.');
+          }
+        }, function (err) { failWith(err); });
+        return;
+      }
       if (!fileState(id).firstSyncDone) { syncAll('local-first'); return; }
       pushFile(id);
     }, delay || PUSH_DELAY);
@@ -430,6 +466,7 @@
       return;
     }
     if (id) {
+      if (EXTRAS[id]) { schedulePush(id); return; }
       /* 처음 연결하기 전에는 어느 파일이 최신인지 모르므로 전체를 한 번 맞춥니다. */
       if (!fileState(id).firstSyncDone) { schedulePush(id); return; }
       schedulePush(id);
@@ -544,6 +581,11 @@
 
   root.ShelfSync = {
     DEFAULT_REPO: DEFAULT_REPO,
+    /* 컬렉션 모양이 다른 추가 파일(영어 답안 등)을 같은 ☁️ 동기화에 연결합니다. */
+    registerExtra: function (id, handler) {
+      if (!id || !handler || typeof handler.sync !== 'function') return;
+      EXTRAS[id] = handler;
+    },
     readCfg: readCfg,
     config: cfg,
     getStatus: getStatus,

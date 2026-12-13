@@ -16,6 +16,7 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="english.css">
 </head>
 <body class="is-locked">
 
@@ -59,26 +60,6 @@
       <button type="button" class="btn-primary" id="btn-add">+ 등록</button>
     </div>
 
-    <!-- 웹툰·웹소설 탭에서만 보이는 작은 장식 (비밀 보관함으로 들어가는 입구) -->
-    <button type="button" class="secret-clover" id="secret-clover" aria-label="네잎클로버 장식">
-      <svg viewBox="0 0 40 40" aria-hidden="true" focusable="false">
-        <g class="cl-out">
-          <ellipse cx="14.6" cy="13.6" rx="7.1" ry="6.2" transform="rotate(-32 14.6 13.6)"/>
-          <ellipse cx="25.4" cy="13.6" rx="7.1" ry="6.2" transform="rotate(32 25.4 13.6)"/>
-          <ellipse cx="14.6" cy="23.2" rx="7.1" ry="6.2" transform="rotate(32 14.6 23.2)"/>
-          <ellipse cx="25.4" cy="23.2" rx="7.1" ry="6.2" transform="rotate(-32 25.4 23.2)"/>
-          <path d="M20.3 26.2c.5 2.6.7 4.4.5 6.1"/>
-        </g>
-        <g class="cl-in">
-          <ellipse cx="14.6" cy="13.6" rx="7.1" ry="6.2" transform="rotate(-32 14.6 13.6)"/>
-          <ellipse cx="25.4" cy="13.6" rx="7.1" ry="6.2" transform="rotate(32 25.4 13.6)"/>
-          <ellipse cx="14.6" cy="23.2" rx="7.1" ry="6.2" transform="rotate(32 14.6 23.2)"/>
-          <ellipse cx="25.4" cy="23.2" rx="7.1" ry="6.2" transform="rotate(-32 25.4 23.2)"/>
-          <path d="M20.3 26.2c.5 2.6.7 4.4.5 6.1"/>
-        </g>
-        <path class="cl-vein" d="M20 19.3c-1.7-.5-2.8-1.5-3.4-2.9M20 19.3c1.7-.5 2.8-1.5 3.4-2.9M20 20.7c-1.5.8-2.3 1.8-2.7 3.1M20 20.7c1.5.8 2.3 1.8 2.7 3.1"/>
-      </svg>
-    </button>
 
     <div class="header-tools">
       <button type="button" class="tool-pill" id="btn-view" aria-pressed="false">📊 통계</button>
@@ -88,20 +69,54 @@
       </button>
     </div>
 
-    <nav class="tabs tabs-4" id="collection-tabs" role="tablist" aria-label="기록 종류">
-      <button type="button" class="tab is-active" role="tab" id="tab-books" aria-selected="true" data-collection="books">
-        <span class="tab-emoji" aria-hidden="true">📚</span><span class="tab-text">독서</span>
+    <!-- 큰 갈래: 하루 · 문화 · 영어 -->
+    <nav class="tabs tabs-3 main-tabs" id="main-tabs" role="tablist" aria-label="큰 갈래">
+      <button type="button" class="tab is-active" role="tab" id="tab-day" aria-selected="true" data-main="day">
+        <span class="tab-emoji" aria-hidden="true">🗓️</span><span class="tab-text">하루</span>
       </button>
-      <button type="button" class="tab" role="tab" id="tab-videos" aria-selected="false" data-collection="videos">
-        <span class="tab-emoji" aria-hidden="true">🎬</span><span class="tab-text">영상</span>
+      <button type="button" class="tab" role="tab" id="tab-culture" aria-selected="false" data-main="culture">
+        <span class="tab-emoji" aria-hidden="true">🎨</span><span class="tab-text">문화</span>
       </button>
-      <button type="button" class="tab" role="tab" id="tab-webtoons" aria-selected="false" data-collection="webtoons">
-        <span class="tab-emoji" aria-hidden="true">🖍️</span><span class="tab-text">웹툰·웹소설</span>
-      </button>
-      <button type="button" class="tab" role="tab" id="tab-diary" aria-selected="false" data-collection="diary">
-        <span class="tab-emoji" aria-hidden="true">🗓️</span><span class="tab-text">나의 하루</span>
+      <button type="button" class="tab" role="tab" id="tab-english" aria-selected="false" data-main="english">
+        <span class="tab-emoji" aria-hidden="true">🔤</span><span class="tab-text">영어</span>
       </button>
     </nav>
+
+    <!-- 🎨 문화 안의 세 가지 기록 -->
+    <div class="culture-bar" id="culture-bar" hidden>
+      <nav class="tabs tabs-3" id="collection-tabs" role="tablist" aria-label="기록 종류">
+        <button type="button" class="tab is-active" role="tab" id="tab-books" aria-selected="true" data-collection="books">
+          <span class="tab-emoji" aria-hidden="true">📚</span><span class="tab-text">독서</span>
+        </button>
+        <button type="button" class="tab" role="tab" id="tab-videos" aria-selected="false" data-collection="videos">
+          <span class="tab-emoji" aria-hidden="true">🎬</span><span class="tab-text">영상</span>
+        </button>
+        <button type="button" class="tab" role="tab" id="tab-webtoons" aria-selected="false" data-collection="webtoons">
+          <span class="tab-emoji" aria-hidden="true">🖍️</span><span class="tab-text">웹툰·웹소설</span>
+        </button>
+      </nav>
+
+      <!-- 웹툰·웹소설 탭에서만 보이는 작은 장식 (비밀 보관함으로 들어가는 입구) -->
+      <button type="button" class="secret-clover" id="secret-clover" aria-label="네잎클로버 장식">
+        <svg viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+          <g class="cl-out">
+            <ellipse cx="14.6" cy="13.6" rx="7.1" ry="6.2" transform="rotate(-32 14.6 13.6)"/>
+            <ellipse cx="25.4" cy="13.6" rx="7.1" ry="6.2" transform="rotate(32 25.4 13.6)"/>
+            <ellipse cx="14.6" cy="23.2" rx="7.1" ry="6.2" transform="rotate(32 14.6 23.2)"/>
+            <ellipse cx="25.4" cy="23.2" rx="7.1" ry="6.2" transform="rotate(-32 25.4 23.2)"/>
+            <path d="M20.3 26.2c.5 2.6.7 4.4.5 6.1"/>
+          </g>
+          <g class="cl-in">
+            <ellipse cx="14.6" cy="13.6" rx="7.1" ry="6.2" transform="rotate(-32 14.6 13.6)"/>
+            <ellipse cx="25.4" cy="13.6" rx="7.1" ry="6.2" transform="rotate(32 25.4 13.6)"/>
+            <ellipse cx="14.6" cy="23.2" rx="7.1" ry="6.2" transform="rotate(32 14.6 23.2)"/>
+            <ellipse cx="25.4" cy="23.2" rx="7.1" ry="6.2" transform="rotate(-32 25.4 23.2)"/>
+            <path d="M20.3 26.2c.5 2.6.7 4.4.5 6.1"/>
+          </g>
+          <path class="cl-vein" d="M20 19.3c-1.7-.5-2.8-1.5-3.4-2.9M20 19.3c1.7-.5 2.8-1.5 3.4-2.9M20 20.7c-1.5.8-2.3 1.8-2.7 3.1M20 20.7c1.5.8 2.3 1.8 2.7 3.1"/>
+        </svg>
+      </button>
+    </div>
 
     <div class="secret-bar" id="secret-bar" hidden>
       <span class="secret-bar-title" id="secret-bar-title">
@@ -198,6 +213,187 @@
         <button type="button" class="diary-more" id="diary-more">다음 달 더 보기 ⌄</button>
       </div>
     </section>
+    <!-- 🔤 영어 — '나만의 영어 공부'(my-english)를 통합한 화면 -->
+    <section class="view" id="view-english" role="tabpanel" aria-labelledby="tab-english" hidden>
+      <div class="en-banner">
+        <div class="en-banner-text">
+          <strong>🔤 영어</strong>
+          <p id="en-day-summary">달력에서 날짜를 눌러 그날 학습을 열어요</p>
+        </div>
+        <p class="en-status" id="en-status" aria-live="polite"></p>
+      </div>
+
+  <main class="en-main" id="en-main">
+
+      <!-- ===================== 달력 (첫 화면) ===================== -->
+      <section class="cal-view" id="en-cal-view" aria-labelledby="en-cal-title">
+        <div class="cal-bar">
+          <button type="button" class="cal-nav" id="en-cal-prev" aria-label="이전 달">‹</button>
+          <h2 class="cal-title" id="en-cal-title">불러오는 중…</h2>
+          <button type="button" class="cal-nav" id="en-cal-next" aria-label="다음 달">›</button>
+          <button type="button" class="cal-today" id="en-cal-today">오늘</button>
+        </div>
+
+        <p class="cal-stats" id="en-cal-stats"></p>
+
+        <div class="cal-week" aria-hidden="true">
+          <span>월</span><span>화</span><span>수</span><span>목</span><span>금</span>
+          <span class="weekend">토</span><span class="weekend">일</span>
+        </div>
+        <div class="cal-grid" id="en-cal-grid" aria-label="학습 달력"></div>
+
+        <button type="button" class="cal-open-today" id="en-cal-open-today" hidden>
+          <span id="en-cal-open-today-label">오늘 학습 열기</span>
+          <span class="arr" aria-hidden="true">→</span>
+        </button>
+
+        <button type="button" class="cal-review-test" id="en-cal-review-test" data-empty="true">
+          <span id="en-cal-review-test-label">★ 체크 문장 테스트 (0개)</span>
+          <span class="arr" aria-hidden="true">→</span>
+        </button>
+
+        <p class="cal-note">새 학습은 평일(월~금)에 올라와요. 주말에는 밀린 평일 학습을 복습·보충할 수 있어요.</p>
+      </section>
+
+      <!-- ===================== 체크 문장 테스트 ===================== -->
+      <section class="test-view" id="en-test-view" hidden aria-labelledby="en-test-title">
+        <button type="button" class="back-btn" id="en-test-back">
+          <span aria-hidden="true">←</span> 캘린더로
+        </button>
+
+        <div class="test-head">
+          <span class="step-badge">★ 테스트</span>
+          <h2 class="test-title" id="en-test-title">체크 문장 테스트</h2>
+          <p class="test-sub" id="en-test-sub">체크해 둔 문장만 모아 우리말을 영어로 다시 써 봐요. 여기 쓴 답은 저장되지 않아요.</p>
+        </div>
+
+        <div class="test-tools">
+          <button type="button" class="btn-soft" id="en-test-shuffle">순서 섞기</button>
+          <span class="test-count" id="en-test-count">0문장</span>
+        </div>
+
+        <div class="q-list" id="en-test-list"></div>
+
+        <div class="finish-card test-empty" id="en-test-empty" hidden>
+          <div class="finish-text">
+            <strong>체크한 문장이 없어요</strong>
+            <p>학습 화면에서 문항 오른쪽의 <b>☆ 복습</b>을 누르면 이 테스트에 모여요.</p>
+          </div>
+          <button type="button" class="btn-soft" id="en-test-empty-back">캘린더로</button>
+        </div>
+      </section>
+
+      <!-- ===================== 학습 화면 ===================== -->
+      <div class="day-view" id="en-day-view" hidden>
+
+        <button type="button" class="back-btn" id="en-btn-back">
+          <span aria-hidden="true">←</span> 캘린더로
+        </button>
+
+        <nav class="day-strip" id="en-day-strip" aria-label="Day 선택"></nav>
+
+        <div class="progress-card">
+          <div class="progress-head">
+            <span id="en-progress-label">아직 쓴 답안이 없어요</span>
+            <strong id="en-progress-pct">0%</strong>
+          </div>
+          <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="오늘 학습 진행률">
+            <i id="en-progress-bar"></i>
+          </div>
+        </div>
+
+        <!-- 오늘의 강의 영상 (data/days.json에 videoUrl이 있는 Day에만 보여요) -->
+        <a class="video-card" id="en-video-card" href="#" target="_blank" rel="noopener" hidden>
+          <span class="video-play" aria-hidden="true">▶</span>
+          <span class="video-body">
+            <span class="video-eyebrow">🎬 오늘의 강의 보기</span>
+            <span class="video-title" id="en-video-title">오늘의 강의</span>
+          </span>
+          <span class="video-dur" id="en-video-meta" hidden></span>
+        </a>
+
+        <!-- 이전에 별표 친 복습 문제 (오늘보다 앞선 모든 학습일의 ★ 체크 문항) -->
+        <section class="step review-step" id="en-review-step" hidden aria-labelledby="en-review-title">
+          <div class="step-head">
+            <span class="step-badge review-badge">🔁 이전 복습</span>
+            <h2 id="en-review-title">이전에 별표 친 복습 문제 <span class="review-count" id="en-review-count">(0개)</span></h2>
+            <p class="step-sub" id="en-review-sub">빈칸에 다시 써 봐요. 여기 쓴 답은 오늘 답안과 따로 이 기기에 저장돼요.</p>
+          </div>
+          <div class="q-list" id="en-review-list"></div>
+        </section>
+
+        <div class="step-nav" id="en-step-nav">
+          <a href="#en-step1" class="step-link">STEP 1 <span id="en-step1-link-sub">뼈대 확장</span></a>
+          <a href="#en-step2" class="step-link" id="en-step2-link">STEP 2 <span id="en-step2-count">문장</span></a>
+        </div>
+
+        <!-- STEP 1 -->
+        <section class="step" id="en-step1" aria-labelledby="en-step1-title">
+          <div class="step-head">
+            <span class="step-badge">STEP 1</span>
+            <h2 id="en-step1-title">뼈대 문장에서 확장 문장으로</h2>
+            <p class="step-sub" id="en-step1-sub">오늘의 뼈대 패턴을 한 덩어리씩 늘려 봐요.</p>
+          </div>
+
+          <article class="pattern-card" id="en-pattern-card" aria-label="오늘의 뼈대 패턴" hidden></article>
+
+          <h3 class="list-title">직접 만들어 보기 <small>힌트·정답은 버튼을 눌러야 보여요</small></h3>
+          <div class="q-list" id="en-exercise-list"></div>
+        </section>
+
+        <!-- STEP 2 -->
+        <section class="step" id="en-step2" aria-labelledby="en-step2-title">
+          <div class="step-head step-head-row">
+            <div>
+              <span class="step-badge">STEP 2</span>
+              <h2 id="en-step2-title">응용하여 쓰기</h2>
+              <p class="step-sub">어순 구조만 보고 먼저 만들어 보고, 막히면 힌트를 눌러 보세요.</p>
+            </div>
+            <button type="button" class="btn-soft" id="en-toggle-all-answers" aria-pressed="false">정답 모두 보기</button>
+          </div>
+
+          <div class="q-list" id="en-writing-list"></div>
+        </section>
+
+        <!-- 오늘 학습 완료 -->
+        <section class="finish-card" id="en-finish-card">
+          <div class="finish-text">
+            <strong>오늘 학습 완료</strong>
+            <p id="en-finish-sub">다 써 봤으면 체크해 두세요. 달력에 스티커가 붙어요.</p>
+          </div>
+          <button type="button" class="btn-done" id="en-btn-done" aria-pressed="false">
+            <span class="done-icon" aria-hidden="true">✓</span><span id="en-btn-done-label">완료로 표시</span>
+          </button>
+          <button type="button" class="sticker-open" id="en-sticker-open" hidden>
+            <span class="sticker-preview" id="en-sticker-preview" aria-hidden="true">⭐</span>
+            <span id="en-sticker-open-label">스티커 바꾸기</span>
+          </button>
+        </section>
+
+        <footer class="app-foot">
+          <p id="en-foot-sync">이 기기에 자동 저장돼요. ☁️를 연결하면 폰과 PC에서 이어서 볼 수 있어요.</p>
+          <p class="foot-ver">나만의 영어 공부 · v16</p>
+        </footer>
+      </div>
+
+  <!-- ===================== 스티커 고르기 ===================== -->
+  <div class="modal" id="en-sticker-modal" hidden>
+    <div class="sheet sticker-sheet" role="dialog" aria-modal="true" aria-labelledby="en-sticker-title">
+      <div class="sheet-head">
+        <h2 id="en-sticker-title">스티커 고르기</h2>
+        <button type="button" class="icon-btn" id="en-sticker-close" aria-label="닫기">×</button>
+      </div>
+      <div class="form-body">
+        <p class="sticker-lead" id="en-sticker-lead">완료한 날에 붙일 스티커를 골라 주세요.</p>
+        <div class="sticker-grid" id="en-sticker-grid" role="listbox" aria-label="스티커 목록"></div>
+      </div>
+      <div class="sheet-actions">
+        <button type="button" class="btn-soft" id="en-sticker-remove">스티커 빼기</button>
+      </div>
+    </div>
+  </div>
+    </section>
+
   </main>
 </div>
 
@@ -496,6 +692,7 @@
 <script src="sync.js"></script>
 <script src="secret.js"></script>
 <script src="diary.js"></script>
+<script src="english.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
