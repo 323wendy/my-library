@@ -2382,7 +2382,8 @@ body.is-locked .app { display: none !important; }
 .dstk-item.dtxt-item {
   z-index: 2;
   width: max-content;
-  max-width: 92%;
+  /* 한 줄이 아주 길어도 카드 폭의 78%에서 줄을 바꿔, 좌우로 옮길 자리를 남깁니다. */
+  max-width: 78%;
   cursor: grab;
 }
 .dstk-item.dtxt-item.is-selected { cursor: grabbing; }

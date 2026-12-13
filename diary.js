@@ -1264,9 +1264,9 @@
     var r = node.getBoundingClientRect();
     var w = r.width, h = r.height, bw = br.width, bh = br.height;
     if (!bw || !bh) return { x: x, y: y };
-    /* 카드 테두리에 글씨가 닿지 않게 1.5%만 안쪽으로 둡니다. */
-    var padX = Math.min(8, bw * 0.015);
-    var padY = Math.min(8, bh * 0.015);
+    /* 카드 테두리에 글씨가 닿지 않게 2.5%만 안쪽으로 둡니다. */
+    var padX = Math.min(10, bw * 0.025);
+    var padY = Math.min(10, bh * 0.025);
     var left = x * bw - w / 2;
     var top = y * bh - h / 2;
     left = w <= bw - padX * 2 ? Math.min(Math.max(left, padX), bw - w - padX) : 0;
