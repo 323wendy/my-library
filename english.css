@@ -1510,8 +1510,8 @@
 #view-english h1 { font-size: 24px; }
 #view-english .cal-cell { aspect-ratio: 1 / 0.66; }
 #view-english .cal-num { font-size: 13px; }
-#view-english .cal-tag { font-size: 9.5px; }
-#view-english .cal-sticker { width: 24px; height: 24px; font-size: 16px; }
+#view-english .cal-tag { font-size: 9px; }
+#view-english .cal-sticker { width: 20px; height: 20px; font-size: 13px; }
 #view-english .pattern-card { padding: 14px 16px 12px; }
 #view-english .q-card { transition: box-shadow .18s ease, transform .18s ease; }
 #view-english .q-card:hover { box-shadow: 0 4px 26px -14px rgba(70, 54, 86, .35); }
