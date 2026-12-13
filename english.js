@@ -1681,11 +1681,9 @@ dayId, qid) { return 'review_' + dayId + '_' + qid; }
       var merged = mergeDocs(state.doc, remoteDoc);
       var changed = !sameDocs(merged, state.doc);
       state.doc = merged;
-      if (changed) {
-        saveLocal();
-        refreshView();
-      }
+      if (changed) saveLocal();
       setStatus('저장됨', hm(nowISO()));
+      if (changed) refreshView();
       return { ok: true, changed: changed };
     }, function (err) {
       setStatus((err && err.message) || '답안을 확인하지 못했어요');
@@ -1785,10 +1783,15 @@ dayId, qid) { return 'review_' + dayId + '_' + qid; }
 
   function refreshView() {
     if (!state.loaded) return;
-    if (state.view === 'day') { renderDayStrip(); renderDay(); }
-    else if (state.view === 'test') { renderTest(); }
-    else { renderCalendar(); }
-    updateSummary();
+    /* 화면을 다시 그리다 생긴 오류가 저장·동기화 흐름을 막지 않게 합니다. */
+    try {
+      if (state.view === 'day') { renderDayStrip(); renderDay(); }
+      else if (state.view === 'test') { renderTest(); }
+      else { renderCalendar(); }
+      updateSummary();
+    } catch (e) {
+      if (root.console && root.console.warn) root.console.warn('영어 화면을 다시 그리지 못했어요', e);
+    }
   }
 
   function updateSummary() {
@@ -1967,13 +1970,13 @@ dayId, qid) { return 'review_' + dayId + '_' + qid; }
   }
 
   function start() {
-    if (state.started) return Promise.resolve({ ok: false });
+    if (state.started) return state.startPromise || Promise.resolve({ ok: false });
     state.started = true;
     bindUI();
     loadUI();
     registerSync();
 
-    return Promise.all([loadLocal(), loadReviewDrafts()]).then(function (res) {
+    state.startPromise = Promise.all([loadLocal(), loadReviewDrafts()]).then(function (res) {
       state.doc = res[0];
       setStatus(unlocked() ? '불러오는 중…' : '이 기기에만 저장돼요');
       return fetch(DAYS_FILE + '?t=' + Date.now(), { cache: 'no-store' }).then(function (res2) {
@@ -2008,6 +2011,7 @@ dayId, qid) { return 'review_' + dayId + '_' + qid; }
       setStatus('학습 내용을 불러오지 못했어요');
       return { ok: false, error: err };
     });
+    return state.startPromise;
   }
 
   root.ShelfEnglish = {
