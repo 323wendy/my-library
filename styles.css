@@ -2251,18 +2251,22 @@ body.is-locked .app { display: none !important; }
 .dweek .sun { color: #c98d84; }
 .dweek .sat { color: #8ba3bd; }
 
-.dgrid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; }
+.dgrid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; }
 
 /* 달력 한 칸 = 확대 모달의 보드와 똑같은 카드(800 : 560).
-   그 칸이 그대로 커지고 작아지도록, 안쪽 카드는 언제나 같은 종횡비를 지킵니다. */
+   칸의 크기는 글·사진·스티커가 있든 없든 **언제나 같습니다** —
+   글은 칸을 밀지 않고 카드 안에 겹쳐 그려지므로, 어느 날에 긴 글을 써도
+   그 주(행)의 높이가 늘어나거나 옆 칸이 찌그러지지 않습니다. */
 .dday {
   position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
+  display: block;
+  width: 100%;
+  aspect-ratio: 800 / 560;
+  min-width: 0;
   min-height: 0;
   padding: 0;
   border: 0;
+  overflow: hidden;
   background: transparent;
   color: var(--ink);
   font-family: inherit;
@@ -2273,10 +2277,11 @@ body.is-locked .app { display: none !important; }
 .dday.blank { background: transparent; border-color: transparent; pointer-events: none; }
 
 .dcard {
-  position: relative;
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
-  aspect-ratio: 800 / 560;
+  height: 100%;
   /* 테두리를 안쪽 그림자로 그려서, 보드와 마찬가지로 안쪽 좌표가 카드 전체 기준이 됩니다. */
   border: 0;
   border-radius: 4.5% / 6.43%;
@@ -2296,7 +2301,7 @@ body.is-locked .app { display: none !important; }
   position: absolute;
   left: 4%;
   top: 3.2%;
-  z-index: 3;
+  z-index: 5;
   padding: 0 .26em;
   border-radius: 999px;
   background: rgba(255, 255, 255, .84);
@@ -2371,17 +2376,62 @@ body.is-locked .app { display: none !important; }
   -webkit-user-select: none;
 }
 
-.dday .dtext {
+/* 자판 기록 — 보드 위에서 스티커처럼 손으로 옮기고 크기를 바꾸는 글상자.
+   글자 크기를 보드·칸 너비(cqw)에 비례시켜, 확대 보드에서 키우거나 줄인 그대로
+   달력 네모칸에 1:1로 들어갑니다(칸 밖으로 나가는 부분은 카드의 overflow: hidden이 자릅니다). */
+.dstk-item.dtxt-item {
+  z-index: 2;
+  width: max-content;
+  max-width: 92%;
+  cursor: grab;
+}
+.dstk-item.dtxt-item.is-selected { cursor: grabbing; }
+.dtxt-body {
   display: block;
-  max-width: 100%;
-  padding: 0 1px;
-  font-size: 8.5px;
+  padding: .08em .16em;
+  border-radius: .3em;
+  font-size: calc(3.2cqw * var(--tsc, 1));
   font-weight: 600;
-  line-height: 1.25;
-  color: var(--ink-2);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  line-height: 1.28;
+  letter-spacing: -.01em;
+  color: #3b3532;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  text-align: left;
+  text-shadow: 0 .05em .16em rgba(255, 255, 255, .55);
+}
+/* 배경 사진 위에서는 글이 묻히지 않게 은은한 반투명 종이를 깔아 줍니다. */
+.dtxt-item.has-bg .dtxt-body {
+  background: rgba(255, 255, 255, .66);
+  box-shadow: 0 1px 6px rgba(70, 50, 40, .10);
+  -webkit-backdrop-filter: blur(1.5px);
+  backdrop-filter: blur(1.5px);
+}
+/* 달력 칸의 글은 보기만 하므로 손가락을 받지 않습니다(칸을 누르면 확대 보드가 열립니다). */
+.dcard .dtxt-item { pointer-events: none; cursor: default; }
+/* 글상자가 보드 아래쪽 끝에 있으면 −/%/+ 를 글 위로 올려 보드 밖으로 잘리지 않게 합니다.
+   위아래 모두 자리가 없을 만큼 글상자가 크면 글 안쪽 아래 모서리에 겹쳐 보여 줍니다. */
+.dstk-item.dtxt-item.ctrl-top .dstk-size {
+  top: auto;
+  bottom: 100%;
+  transform: translate(-50%, -6px);
+}
+.dstk-item.dtxt-item.ctrl-top .dstk-handle {
+  bottom: auto;
+  top: -14px;
+}
+.dstk-item.dtxt-item.ctrl-in .dstk-size {
+  top: auto;
+  bottom: 1px;
+  transform: translate(-50%, 0);
+  padding: 2px 3px;
+  border-radius: 9px;
+  background: rgba(255, 254, 251, .92);
+  box-shadow: 0 1px 3px rgba(120, 96, 84, .18);
+}
+.dstk-item.dtxt-item.ctrl-in .dstk-handle {
+  right: 0;
+  bottom: 0;
 }
 
 .months-foot { padding: 4px 16px 26px; text-align: center; }
@@ -2507,7 +2557,7 @@ body.is-locked .app { display: none !important; }
 .diary-layer { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
 .dstk-item {
   position: absolute;
-  z-index: 2;
+  z-index: 3;
   width: 11%;
   transform: translate(-50%, -50%);
   pointer-events: auto;
@@ -2712,7 +2762,6 @@ body.is-locked .app { display: none !important; }
 @media (max-width: 390px) {
   .tabs-4 .tab { font-size: 11px; gap: 2px; }
   .tabs-4 .tab-emoji { font-size: 11.5px; }
-  .dday .dtext { font-size: 8px; }
   .dmonth { padding: 8px 7px 9px; }
   .diary-bar { padding: 2px 12px 8px; }
   .year-select { height: 32px; padding: 0 26px 0 11px; font-size: 12px; background-position: right 10px center; }
