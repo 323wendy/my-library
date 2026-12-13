@@ -1,6 +1,6 @@
 {
-  "version": 9,
-  "updatedAt": "2026-12-11",
+  "version": 10,
+  "updatedAt": "2026-12-14",
   "source": "매일 영어 학습 (문장확장 Unit 1~3 + 주아쌤 소리튜닝 Day 1~)",
   "days": [
     {
@@ -1321,6 +1321,103 @@
           ],
           "point": "`bad idea`보다 훨씬 센 표현이에요. 같은 틀로 형용사·시제만 바꿔 `It's a good idea`, `That was a bad idea`처럼 늘려 말해 보세요.",
           "answer": "This is a terrible idea."
+        }
+      ]
+    },
+    {
+      "id": "day11",
+      "day": 11,
+      "unit": "소리튜닝 Day 8",
+      "date": "2026-12-14",
+      "videoUrl": "https://www.youtube.com/watch?v=QyFiyx0eVcA&list=PLJv1Fpdyo3rb1igDgMGZnSJUprVb9MtmU&index=10",
+      "videoTitle": "영어 소리튜닝 프로젝트 Day 8 (New Version)",
+      "videoDuration": "27:20",
+      "title": "소리튜닝 Day 8 · 스탑사운드 · gorgeous 2음절 · men's suit & believe it or not",
+      "goal": "내용어만 터뜨리고 기능어는 입 모양만 잡아 흘리며, gorgeous 2음절 처리·w 연음(show you a)·men's suit 겹소리·believe it or not 연음까지 네 문장을 원어민 리듬으로 말한다.",
+      "exercises": [
+        {
+          "id": "st-day8-1",
+          "no": "문장 1",
+          "ko": "그래서 너희들 거기 있었잖아.",
+          "hints": [
+            {
+              "label": "모음(So)",
+              "text": "`So`는 '쏘'가 아니라 입술을 모으며 '써우' 이중모음으로 내요. `you guys`의 `g`는 한국어 'ㄱ'보다 목 뒤에서 숨을 잠깐 멈췄다 터뜨려요."
+            },
+            {
+              "label": "기능어(were)",
+              "text": "`were`는 강하게 쏘지 말고 입술만 살짝 모은 채 혀를 안쪽으로 말아 흘려요."
+            },
+            {
+              "label": "스탑사운드(out there)",
+              "text": "`out`의 `t` 뒤에 자음 `th`가 오니까 `t`를 터뜨리지 말고 혀끝을 천장에 대고 살짝 끊었다가 `there`로 넘겨요."
+            }
+          ],
+          "point": "기능어(`so you guys were`)는 힘을 빼고 빠르게 흘리며 내용어 `out`과 `there`만 또렷하게 실어 줍니다. 슬로우로 조음 위치를 잡은 뒤 속도를 올리세요.",
+          "answer": "So you guys were out there."
+        },
+        {
+          "id": "st-day8-2",
+          "no": "문장 2",
+          "ko": "너 정말 멋진 옷을 입고 있었잖아.",
+          "hints": [
+            {
+              "label": "were vs wearing",
+              "text": "`were`와 `wearing` 둘 다 `w`로 시작하지만, 앞 `were`는 힘을 빼고 뒤 `wearing`에 무게를 실어 구분해요."
+            },
+            {
+              "label": "2음절(gorgeous)",
+              "text": "`gorgeous`는 '골지-어스'처럼 세 음절로 늘리지 말고 '고어-져스' 2음절로 처리해요. 앞 `r` 때문에 한국어 '오'처럼 편하게 내도 괜찮아요."
+            },
+            {
+              "label": "스탑사운드(outfit)",
+              "text": "`outfit`은 '아우' 이중모음을 크게 벌린 뒤 `t` 다음이 `f`라서 '아웃핏'이 아니라 '아우(멈춤)핏'처럼 살짝 끊어 줘요."
+            }
+          ],
+          "point": "내용어 `wearing`·`gorgeous`·`outfit` 세 곳에만 리듬을 싣고 `you were`·`a`는 낮게 깔아 흘려요.",
+          "answer": "You were wearing a gorgeous outfit."
+        },
+        {
+          "id": "st-day8-3",
+          "no": "문장 3",
+          "ko": "네가 입고 있던 그 옷 사진을 보여 주고 싶어.",
+          "hints": [
+            {
+              "label": "축약(wanna)",
+              "text": "`want to`는 `t`를 따로 내지 말고 '워너'로 바로 연결해요."
+            },
+            {
+              "label": "w 연음(show you a)",
+              "text": "`show`의 `sh`는 계속 나는 숨소리로 길게 내고, `you` 뒤에 모음 `a`가 오니 중간에 약한 `w`가 들어간다고 생각하고 '쇼유워'처럼 이어 주세요."
+            },
+            {
+              "label": "2음절(picture)",
+              "text": "`picture`는 '피-크-쳐' 3음절이 아니라 `c`를 멈춘 '픽쳐' 2음절이에요. 뒤의 `of that`은 '업댓'처럼 힘을 빼고, `that`의 `t`는 다음 `y` 앞에서 끊어 주세요."
+            }
+          ],
+          "point": "길어 보여도 `I wanna show you`가 한 덩어리, `a picture of that you were wearing`이 한 호흡이에요. `I wanna show you [대상]` 틀로 문장을 바꿔 연습해 보세요.",
+          "answer": "I wanna show you a picture of that you were wearing."
+        },
+        {
+          "id": "st-day8-4",
+          "no": "문장 4",
+          "ko": "믿기 힘들겠지만 이거 사실 남성복이야.",
+          "hints": [
+            {
+              "label": "발음 변형(actually)",
+              "text": "`actually`는 '액츄얼리' 외에도 빠르게 말할 때 '액셜리'·'액셔리'처럼 `t`·`w`가 약해져 들려요."
+            },
+            {
+              "label": "겹소리(men's suit)",
+              "text": "`men's`의 `/z/` 뒤에 `suit`의 `/s/`가 바로 붙으면 앞 소리를 따로 내지 않고 '맨스 수우트'처럼 하나로 합쳐요. `suit`는 '순'이 아니라 입술을 모아 '우'를 길게 굴려 주세요."
+            },
+            {
+              "label": "한 단어 연음(believe it or not)",
+              "text": "`believe it` → '블리븨', `it or` → `t`가 튕겨 '로', `not`은 스톱사운드로 멈춰 전체가 '블리븨로낫' 한 단어처럼 굴러가요."
+            }
+          ],
+          "point": "`believe it or not`은 '믿기 힘들겠지만 / 안 믿을지 모르겠지만' 뜻으로 회화에서 자주 쓰이는 덩어리예요. `It's true, believe it or not.`처럼 바로 응용해 보세요.",
+          "answer": "It's actually a men's suit, believe it or not."
         }
       ]
     }
