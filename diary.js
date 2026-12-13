@@ -19,6 +19,10 @@
   var CANVAS_H = 560;
   var EXPORT_W = 640;
   var EXPORT_H = 448;
+  /* 배경 사진은 보드 비율 그대로 잘라 담습니다(폰 사진 원본 그대로 넣으면
+     저장 공간·동기화 용량을 금방 넘기므로 긴 변 700px · WebP 0.8 로 줄입니다). */
+  var PHOTO_W = 700;
+  var PHOTO_H = 490;
   var MAX_MONTHS = 420;
   var MAX_UNDO = 15;
 
@@ -148,6 +152,8 @@
   var ed = {
     date: '',
     stickers: [],
+    photo: '',            /* 배경 사진(data URL) — 보드·달력 칸 모두 맨 아래에 깔립니다. */
+    photoBusy: false,
     tool: 'pen',          /* pen | eraser */
     color: '#3b3532',
     widthId: 'mid',
@@ -224,10 +230,12 @@
       };
     }).filter(Boolean) : [];
     var drawing = typeof raw.drawing === 'string' && /^data:image\//.test(raw.drawing) ? raw.drawing : '';
+    var photo = typeof raw.photo === 'string' && /^data:image\//.test(raw.photo) ? raw.photo : '';
     return {
       date: date,
       text: String(raw.text || ''),
       drawing: drawing,
+      photo: photo,
       stickers: stickers,
       updatedAt: String(raw.updatedAt || '')
     };
@@ -495,31 +503,53 @@
 
   function entryOf(date) { return st.entries[date] || null; }
 
+  function weekdayOf(y, m, d) { return new Date(y, m - 1, d).getDay(); }
+
+  /* 날짜 숫자 — 달력 칸과 확대 보드가 같은 클래스를 써서 위치·색·모양이 같습니다.
+     일요일은 빨강, 토요일은 파랑, 기록이 있으면 진한 색, 오늘이면 동그라미 배경. */
+  function dnumClass(y, m, d, hasEntry) {
+    var wd = weekdayOf(y, m, d);
+    var cls = 'dnum';
+    if (wd === 0) cls += ' sun';
+    else if (wd === 6) cls += ' sat';
+    if (hasEntry) cls += ' has';
+    if (dateKey(y, m, d) === todayKey()) cls += ' today';
+    return cls;
+  }
+
+  /* 달력 칸 = 확대 모달의 보드와 똑같은 카드 한 장.
+     날짜 숫자(좌상단) → 손글씨 그림 → 스티커(x·y 비율 그대로) 순서로 겹쳐
+     확대했을 때와 같은 그림이 되도록 그립니다. */
   function dayCellHTML(y, m, d) {
     var date = dateKey(y, m, d);
     var e = entryOf(date);
-    var hasText = !!(e && e.text);
-    var hasInk = !!(e && e.drawing);
-    var hasStk = !!(e && e.stickers && e.stickers.length);
     var cls = 'dday';
     if (e) cls += ' has';
     if (date === todayKey()) cls += ' today';
-    var text = '';
-    if (hasText) {
-      var one = String(e.text).replace(/\s+/g, ' ').trim();
-      text = '<span class="dtext">' + esc(one.slice(0, 26)) + '</span>';
+
+    var card = '<span class="' + dnumClass(y, m, d, !!e) + '">' + d + '</span>';
+    if (e && e.photo) {
+      card = '<img class="dphoto" src="' + e.photo + '" alt="" loading="lazy" decoding="async">' + card;
     }
-    var thumb = hasInk
-      ? '<span class="dthumb"><img src="' + e.drawing + '" alt="" loading="lazy"></span>'
-      : '';
-    var stks = hasStk
-      ? '<span class="dstk">' + e.stickers.slice(0, 3).map(function (s) { return stickerIcon(s.kind, 'mini'); }).join('') + (e.stickers.length > 3 ? '<i>+' + (e.stickers.length - 3) + '</i>' : '') + '</span>'
-      : '';
+    if (e && e.drawing) {
+      card += '<img class="ddraw" src="' + e.drawing + '" alt="" loading="lazy" decoding="async">';
+    }
+    if (e && e.stickers && e.stickers.length) {
+      card += e.stickers.map(function (s) {
+        return '<span class="dstk-item' + (stickerImage(s.kind) ? ' is-img' : '') + '"'
+          + ' style="left:' + (s.x * 100) + '%;top:' + (s.y * 100) + '%">'
+          + stickerIcon(s.kind) + '</span>';
+      }).join('');
+    }
+
+    var text = '';
+    if (e && e.text) {
+      var one = String(e.text).replace(/\s+/g, ' ').trim();
+      if (one) text = '<span class="dtext">' + esc(one) + '</span>';
+    }
     return '<button type="button" class="' + cls + '" data-date="' + date + '" aria-label="' + y + '년 ' + m + '월 ' + d + '일 열기">'
-      + '<span class="dnum">' + d + '</span>'
-      + stks
+      + '<span class="dcard">' + card + '</span>'
       + text
-      + thumb
       + '</button>';
   }
 
@@ -703,6 +733,86 @@
     return data;
   }
 
+  /* ---------------- 배경 사진 ----------------
+     고른 사진을 보드 비율(800:560)로 가운데를 남기고 잘라 긴 변 700px · WebP 0.8 로 줄입니다.
+     미리 잘라 두므로 확대 보드와 달력 칸 어디에 깔아도 같은 구도로 꽉 맞습니다. */
+
+  function resizePhoto(file) {
+    return new Promise(function (resolve, reject) {
+      var url = root.URL.createObjectURL(file);
+      var img = new Image();
+      img.onload = function () {
+        try {
+          var c = document.createElement('canvas');
+          c.width = PHOTO_W;
+          c.height = PHOTO_H;
+          var g = c.getContext('2d');
+          g.fillStyle = '#fffefb';
+          g.fillRect(0, 0, PHOTO_W, PHOTO_H);
+          var iw = img.naturalWidth || img.width;
+          var ih = img.naturalHeight || img.height;
+          if (!iw || !ih) { root.URL.revokeObjectURL(url); reject(new Error('사진 크기를 읽지 못했어요.')); return; }
+          var s = Math.max(PHOTO_W / iw, PHOTO_H / ih);
+          var sw = PHOTO_W / s;
+          var sh = PHOTO_H / s;
+          g.drawImage(img, (iw - sw) / 2, (ih - sh) / 2, sw, sh, 0, 0, PHOTO_W, PHOTO_H);
+          var data = '';
+          try { data = c.toDataURL('image/webp', 0.8); } catch (e) { data = ''; }
+          if (!data || data.indexOf('data:image/webp') !== 0) {
+            try { data = c.toDataURL('image/jpeg', 0.82); } catch (e2) { data = ''; }
+          }
+          root.URL.revokeObjectURL(url);
+          if (!data) { reject(new Error('사진을 담지 못했어요. 다른 사진으로 해 보세요.')); return; }
+          resolve(data);
+        } catch (err) {
+          root.URL.revokeObjectURL(url);
+          reject(err);
+        }
+      };
+      img.onerror = function () {
+        root.URL.revokeObjectURL(url);
+        reject(new Error('사진을 읽지 못했어요.'));
+      };
+      img.src = url;
+    });
+  }
+
+  function renderPhoto() {
+    if (els.boardPhoto) {
+      if (ed.photo) {
+        els.boardPhoto.src = ed.photo;
+        els.boardPhoto.hidden = false;
+      } else {
+        els.boardPhoto.removeAttribute('src');
+        els.boardPhoto.hidden = true;
+      }
+    }
+    if (els.photoClear) els.photoClear.hidden = !ed.photo;
+    if (els.photoBtn) els.photoBtn.classList.toggle('has-photo', !!ed.photo);
+  }
+
+  function onPhotoFile(file) {
+    if (!file || ed.photoBusy) return;
+    if (file.type && !/^image\//.test(file.type)) {
+      toast('사진 파일만 넣을 수 있어요.');
+      return;
+    }
+    ed.photoBusy = true;
+    if (els.photoBtn) els.photoBtn.disabled = true;
+    resizePhoto(file).then(function (data) {
+      ed.photoBusy = false;
+      if (els.photoBtn) els.photoBtn.disabled = false;
+      ed.photo = data;
+      ed.dirty = true;
+      renderPhoto();
+      toast('사진을 배경에 깔았어요. 위에 글씨도 쓸 수 있어요.');
+    }, function (err) {
+      ed.photoBusy = false;
+      if (els.photoBtn) els.photoBtn.disabled = false;
+      toast((err && err.message) || '사진을 넣지 못했어요.');
+    });
+  }
+
   function drawToolbar() {
     if (els.colors) {
       els.colors.innerHTML = COLORS.map(function (c) {
@@ -783,8 +893,16 @@
     ed.width = 5.5;
     ed.alpha = 1;
     if (els.heading) els.heading.textContent = Number(p[0]) + '년 ' + Number(p[1]) + '월 ' + Number(p[2]) + '일';
+    /* 확대한 보드에도 달력 칸과 똑같은 자리(좌상단)에 날짜 숫자를 깔아 둡니다. */
+    if (els.boardNum) {
+      els.boardNum.className = dnumClass(Number(p[0]), Number(p[1]), Number(p[2]), !!e) + ' dnum-board';
+      els.boardNum.textContent = String(Number(p[2]));
+    }
     if (els.text) els.text.value = e ? e.text : '';
     if (els.modalDay) els.modalDay.textContent = e && e.drawing ? '그림 있음' : '';
+    ed.photo = e && e.photo ? e.photo : '';
+    ed.photoBusy = false;
+    renderPhoto();
     resetPenStyle();
     clearCanvas();
     if (e && e.drawing) restoreDrawing(e.drawing);
@@ -813,6 +931,8 @@
     if (!silent) ed.dirty = false;
     ed.date = '';
     ed.stickers = [];
+    ed.photo = '';
+    ed.photoBusy = false;
     ed.undo = [];
     ed.drawing = false;
   }
@@ -823,7 +943,8 @@
     var text = els.text ? els.text.value.trim() : '';
     var drawing = hasInk() ? exportDrawing() : '';
     var stickers = ed.stickers.slice();
-    if (!text && !drawing && !stickers.length) {
+    var photo = ed.photo || '';
+    if (!text && !drawing && !stickers.length && !photo) {
       delete st.entries[date];
       saveLocalSoon();
       schedulePush();
@@ -837,6 +958,7 @@
       date: date,
       text: text,
       drawing: drawing || '',
+      photo: photo,
       stickers: stickers,
       updatedAt: new Date().toISOString(),
       /* 기존 값이 있으면 만든 시각을 남겨 둡니다. */
@@ -986,6 +1108,11 @@
       heading: $('diary-heading'),
       modalDay: $('diary-modal-day'),
       board: $('diary-board'),
+      boardNum: $('diary-board-num'),
+      boardPhoto: $('diary-photo'),
+      photoBtn: $('diary-photo-btn'),
+      photoInput: $('diary-photo-input'),
+      photoClear: $('diary-photo-clear'),
       canvas: $('diary-canvas'),
       layer: $('diary-layer'),
       colors: $('diary-colors'),
@@ -1048,6 +1175,22 @@
     if (els.stkBtn) {
       els.stkBtn.addEventListener('click', function () {
         setStickerPanel(els.stkPanel ? els.stkPanel.hidden : false);
+      });
+    }
+    if (els.photoBtn && els.photoInput) {
+      els.photoBtn.addEventListener('click', function () { els.photoInput.click(); });
+      els.photoInput.addEventListener('change', function () {
+        var f = els.photoInput.files && els.photoInput.files[0];
+        els.photoInput.value = '';
+        if (f) onPhotoFile(f);
+      });
+    }
+    if (els.photoClear) {
+      els.photoClear.addEventListener('click', function () {
+        ed.photo = '';
+        ed.dirty = true;
+        renderPhoto();
+        toast('배경 사진을 지웠어요. 저장을 눌러야 반영돼요.');
       });
     }
     if (els.stkGrid) {

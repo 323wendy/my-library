@@ -2253,63 +2253,106 @@ body.is-locked .app { display: none !important; }
 
 .dgrid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; }
 
+/* 달력 한 칸 = 확대 모달의 보드와 똑같은 카드(800 : 560).
+   그 칸이 그대로 커지고 작아지도록, 안쪽 카드는 언제나 같은 종횡비를 지킵니다. */
 .dday {
   position: relative;
   display: flex;
   flex-direction: column;
-  align-items: stretch;
-  min-height: 70px;
-  padding: 3px 3px 3px;
-  border: 1px solid #f5ece5;
-  border-radius: 10px;
-  background: #fdfaf8;
+  gap: 2px;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
   color: var(--ink);
   font-family: inherit;
   text-align: left;
-  overflow: hidden;
-  transition: transform .12s ease, background .15s ease;
+  transition: transform .12s ease;
 }
 .dday:active { transform: scale(.96); }
 .dday.blank { background: transparent; border-color: transparent; pointer-events: none; }
-.dday.has { background: #fff; border-color: var(--line); box-shadow: 0 1px 3px rgba(120, 96, 84, .08); }
-.dday.today { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
-.dday .dnum {
-  align-self: flex-start;
-  padding: 0 3px;
-  border-radius: 999px;
-  font-size: 10.5px;
-  font-weight: 800;
-  line-height: 1.35;
-  color: var(--ink-3);
+
+.dcard {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 800 / 560;
+  /* 테두리를 안쪽 그림자로 그려서, 보드와 마찬가지로 안쪽 좌표가 카드 전체 기준이 됩니다. */
+  border: 0;
+  border-radius: 4.5% / 6.43%;
+  overflow: hidden;
+  background-color: #fdfaf8;
+  box-shadow: inset 0 0 0 1px #f5ece5;
+  container-type: inline-size;
 }
-.dday.has .dnum { color: var(--accent-ink); }
-.dday.today .dnum { background: var(--accent); color: #fff; }
+.dday.has .dcard { background-color: #fff; box-shadow: inset 0 0 0 1px var(--line), 0 1px 3px rgba(120, 96, 84, .08); }
+.dday.today .dcard { box-shadow: inset 0 0 0 1px var(--accent), 0 0 0 2px var(--accent-soft); }
+
+/* 날짜 숫자 — 달력 칸과 확대 보드가 같은 규칙을 씁니다(좌상단, 보드 너비 4% 지점).
+   배경 사진이 깔려도 읽히도록 반투명 흰 배지를 바탕에 깖니다. */
+.dnum {
+  position: absolute;
+  left: 4%;
+  top: 3.2%;
+  z-index: 3;
+  padding: 0 .26em;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .84);
+  box-shadow: 0 1px 2px rgba(90, 72, 60, .12);
+  font-size: max(8.5px, 6.8cqw);
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: -.02em;
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.dnum.sun { color: #c98d84; }
+.dnum.sat { color: #8ba3bd; }
+.dnum.has { color: var(--accent-ink); }
+.dnum.today { background: var(--accent); box-shadow: 0 1px 2px rgba(90, 72, 60, .2); color: #fff; }
+
+/* 배경 사진 — 확대 보드·달력 칸 모두 맨 아래에서 가득 채집니다. */
+.dphoto {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.dphoto[hidden] { display: none; }
+
+/* 손글씨 그림 — 보드와 같은 비율로 꽉 채워 스티커의 상대 위치가 어긋나지 않습니다. */
+.dcard .ddraw {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+}
+/* 달력 칸의 스티커는 보기만 하므로 손가락을 받지 않습니다(위치·크기는 보드와 같은 규칙). */
+.dcard .dstk-item { pointer-events: none; cursor: default; }
+
 .dday .dtext {
-  margin-top: 1px;
+  display: block;
+  max-width: 100%;
   padding: 0 1px;
   font-size: 8.5px;
   font-weight: 600;
-  line-height: 1.3;
+  line-height: 1.25;
   color: var(--ink-2);
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
+  white-space: nowrap;
   overflow: hidden;
-  word-break: break-all;
+  text-overflow: ellipsis;
 }
-.dday .dthumb { display: block; margin-top: auto; border-radius: 5px; overflow: hidden; background: #fffefb; }
-.dday .dthumb img { display: block; width: 100%; height: 22px; object-fit: cover; object-position: center 30%; }
-.dday .dstk {
-  position: absolute;
-  top: 2px;
-  right: 2px;
-  display: flex;
-  align-items: center;
-  gap: 0;
-}
-.dday .dstk .stk { width: 11px; height: 11px; display: block; }
-.dday .dstk .stk-img { width: 12px; height: 12px; object-fit: contain; }
-.dday .dstk i { font-size: 8px; font-style: normal; font-weight: 800; color: var(--ink-3); }
 
 .months-foot { padding: 4px 16px 26px; text-align: center; }
 .diary-more {
@@ -2401,19 +2444,20 @@ body.is-locked .app { display: none !important; }
 .diary-board {
   position: relative;
   width: 100%;
-  border: 1px solid var(--line);
-  border-radius: 16px;
+  border: 0;
+  border-radius: 4.5% / 6.43%;
   overflow: hidden;
   background: #fffefb;
-  box-shadow: inset 0 0 0 1px #fff, 0 1px 3px rgba(120, 96, 84, .06);
+  box-shadow: inset 0 0 0 1px var(--line), 0 1px 3px rgba(120, 96, 84, .06);
   touch-action: none;
+  container-type: inline-size;
 }
 .diary-board::before {
   content: "";
   position: absolute;
   inset: 0;
   background-image: radial-gradient(#f3e7de 1px, transparent 1px);
-  background-size: 18px 18px;
+  background-size: 5% 7.1428%;
   opacity: .55;
   pointer-events: none;
 }
@@ -2430,16 +2474,15 @@ body.is-locked .app { display: none !important; }
 .diary-layer { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
 .dstk-item {
   position: absolute;
+  z-index: 2;
   width: 11%;
-  min-width: 34px;
-  max-width: 54px;
   transform: translate(-50%, -50%);
   pointer-events: auto;
   touch-action: none;
   cursor: grab;
   filter: drop-shadow(0 1px 2px rgba(120, 96, 84, .16));
 }
-.dstk-item.is-img { width: 13%; min-width: 38px; max-width: 62px; }
+.dstk-item.is-img { width: 13%; }
 .dstk-item svg { display: block; width: 100%; height: auto; }
 .dstk-item img { display: block; width: 100%; height: auto; }
 .stk.emo text { font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", "Segoe UI Symbol", sans-serif; }
@@ -2466,9 +2509,28 @@ body.is-locked .app { display: none !important; }
 .diary-stkbar {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 8px;
   padding: 10px 2px 0;
 }
+.diary-photo-clear {
+  height: 30px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  color: #9a8478;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: -.2px;
+}
+.diary-photo-clear:active { transform: scale(.96); }
+.diary-stk-btn.has-photo {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+}
+.diary-stk-btn:disabled { opacity: .5; }
 .diary-stk-btn {
   display: inline-flex;
   align-items: center;
@@ -2555,8 +2617,6 @@ body.is-locked .app { display: none !important; }
 @media (max-width: 390px) {
   .tabs-4 .tab { font-size: 11px; gap: 2px; }
   .tabs-4 .tab-emoji { font-size: 11.5px; }
-  .dday { min-height: 64px; padding: 2px; }
-  .dday .dthumb img { height: 18px; }
   .dday .dtext { font-size: 8px; }
   .dmonth { padding: 8px 7px 9px; }
   .diary-bar { padding: 2px 12px 8px; }

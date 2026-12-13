@@ -1442,11 +1442,16 @@
     </div>
     <div class="diary-scroll">
       <div class="diary-board" id="diary-board">
+        <img class="dphoto" id="diary-photo" alt="" hidden>
         <canvas id="diary-canvas" width="800" height="560"></canvas>
         <div class="diary-layer" id="diary-layer"></div>
+        <span class="dnum dnum-board" id="diary-board-num" aria-hidden="true"></span>
       </div>
       <div class="diary-stkbar">
         <button type="button" class="diary-stk-btn" id="diary-sticker-btn" aria-expanded="false" aria-controls="diary-sticker-panel">😊 스티커</button>
+        <button type="button" class="diary-stk-btn" id="diary-photo-btn">📷 사진</button>
+        <button type="button" class="diary-photo-clear" id="diary-photo-clear" hidden>사진 지우기</button>
+        <input type="file" id="diary-photo-input" accept="image/*" hidden>
       </div>
       <div class="diary-sticker-panel" id="diary-sticker-panel" hidden>
         <div class="dstk-grid" id="diary-sticker-grid" role="group" aria-label="스티커 고르기"></div>
