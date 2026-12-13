@@ -1395,7 +1395,8 @@
     var drawing = hasInk() ? exportDrawing() : '';
     var stickers = ed.stickers.slice();
     var photo = ed.photo || '';
-    if (!text && !drawing && !stickers.length && !photo) {      delete st.entries[date];
+    if (!text && !drawing && !stickers.length && !photo) {
+      delete st.entries[date];
       saveLocalSoon();
       schedulePush();
       closeEditor();
