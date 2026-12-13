@@ -3115,7 +3115,7 @@
     if (!('serviceWorker' in navigator)) return;
     if (location.protocol !== 'http:' && location.protocol !== 'https:') return;
     window.addEventListener('load', function () {
-      navigator.serviceWorker.register('sw.js').then(function (reg) {
+      navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(function (reg) {
         /* 새 코드가 올라왔는지 바로 확인합니다(브라우저가 스스로 확인하는 주기를 기다리지 않도록). */
         if (reg && typeof reg.update === 'function') reg.update().catch(function () {});
       }).catch(function () {});
