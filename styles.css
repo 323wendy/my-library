@@ -2429,9 +2429,9 @@ body.is-locked .app { display: none !important; }
 .diary-layer { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
 .dstk-item {
   position: absolute;
-  width: 13%;
-  min-width: 36px;
-  max-width: 62px;
+  width: 11%;
+  min-width: 34px;
+  max-width: 54px;
   transform: translate(-50%, -50%);
   pointer-events: auto;
   touch-action: none;
