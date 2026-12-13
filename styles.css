@@ -2568,3 +2568,12 @@ body.is-locked .app { display: none !important; }
   padding-bottom: calc(20px + var(--safe-bottom));
 }
 #view-english .app-foot { display: none; }
+
+/* 영어 탭에서는 탭 트레이도 영어 팔레트(라벤더)로 */
+.app[data-main="english"] {
+  --accent: #8a76c2;
+  --accent-ink: #6d5aa8;
+  --accent-soft: #f1ecfb;
+  --tray: #eae5f6;
+  --sticker: #e9e4f8;
+}
