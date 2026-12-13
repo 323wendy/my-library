@@ -203,7 +203,7 @@
     </section>
 
     <!-- 🗓️ 나의 하루 — 달력 -->
-    <section class="view" id="view-diary" role="tabpanel" aria-labelledby="tab-diary" hidden>
+    <section class="view" id="view-diary" role="tabpanel" aria-labelledby="tab-day" hidden>
       <div class="diary-bar">
         <div class="diary-titles">
           <h2 class="diary-title">🗓️ 나의 하루</h2>
@@ -1445,7 +1445,12 @@
         <canvas id="diary-canvas" width="800" height="560"></canvas>
         <div class="diary-layer" id="diary-layer"></div>
       </div>
-      <div class="diary-tray" id="diary-tray" role="group" aria-label="스티커 붙이기"></div>
+      <div class="diary-stkbar">
+        <button type="button" class="diary-stk-btn" id="diary-sticker-btn" aria-expanded="false" aria-controls="diary-sticker-panel">😊 스티커</button>
+      </div>
+      <div class="diary-sticker-panel" id="diary-sticker-panel" hidden>
+        <div class="dstk-grid" id="diary-sticker-grid" role="group" aria-label="스티커 고르기"></div>
+      </div>
       <label class="diary-textlabel" for="diary-text">자판 기록</label>
       <textarea class="input diary-textarea" id="diary-text" rows="3" placeholder="오늘은 어떤 하루였나요?"></textarea>
     </div>

@@ -3,7 +3,7 @@
 
    · 날짜 칸에 자판 글 · 손글씨/그림 · 스티커를 남깁니다.
    · S펜/터치로 캔버스에 그리고 색칠하고, 지우개·실행 취소·전체 지우기를 씁니다.
-   · 스티커 6종(헬스 · 필테 · 생리 · 감기 · 소화불량 · 모임)을 붙이고 옮기고 지웁니다.
+   · 스티커는 `😊 스티커` 버튼을 눌러 연 패널에서 고릅니다 — 이모지 55종과 손그림 6종(헬스 · 필테 · 생리 · 감기 · 소화불량 · 모임).
    · 기록은 금고 열쇠로 암호화해 diary.enc.json 에 저장합니다(공개 저장소여도 내용은 안 보임).
    ============================================================ */
 (function (root) {
@@ -27,7 +27,11 @@
   var LAST_YEAR = Math.max(2040, new Date().getFullYear() + 15);
   var FIRST_MONTH = { 2026: 12 };
 
-  var STICKERS = [
+  /* 스티커는 두 갈래입니다.
+     · 손으로 그린 6종(헬스·필테·생리·감기·소화불량·모임): id가 곧 kind라서
+       이미 저장된 기록과 그대로 이어집니다(호환 유지).
+     · 기본 이모지 스티커: id는 'e:' + 이모지. 캔버스에는 같은 그림의 SVG로 붙습니다. */
+  var BASE_STICKERS = [
     {
       id: '헬스', label: '헬스', tone: '#cfe3d2',
       svg: '<rect x="6.5" y="17" width="27" height="6" rx="3" fill="#cfe3d2" stroke="#77957e" stroke-width="1.5"/>'
@@ -66,6 +70,41 @@
         + '<path d="M21.4 30.6c0-3.6 2.8-5.6 6-5.6s6 2 6 5.6" fill="#f3e0ae" stroke="#b09355" stroke-width="1.5"/>'
     }
   ];
+
+  var EMOJI_GROUPS = [
+    { name: '기분·표정', items: [
+      ['😊', '웃는 얼굴'], ['😄', '활짝 웃음'], ['🥰', '하트 눈'], ['😍', '반한 얼굴'],
+      ['😎', '멋진 얼굴'], ['🥳', '축하 파티'], ['😴', '잘 자는 얼굴'], ['😭', '엉엉 울기'],
+      ['😡', '화남'], ['🤯', '머리 터짐'], ['🤒', '아픈 얼굴'], ['🤢', '속 울렁임']
+    ] },
+    { name: '건강·운동', items: [
+      ['💪', '알통'], ['🧘', '요가'], ['🏃', '달리기'], ['🚶', '걷기'], ['💊', '약'],
+      ['🩹', '반창고'], ['🩸', '피'], ['🏥', '병원'], ['🛁', '목욕']
+    ] },
+    { name: '일상·모임·음식', items: [
+      ['☕', '커피'], ['🍰', '케이크'], ['🍕', '피자'], ['🍺', '맥주'], ['🍷', '와인'],
+      ['🍽️', '식사'], ['🛒', '장보기'], ['🎁', '선물'], ['🎉', '축하'], ['✈️', '여행'],
+      ['🎬', '영화'], ['📚', '책'], ['✏️', '연필'], ['💻', '노트북'], ['🧹', '청소'], ['🐾', '발자국']
+    ] },
+    { name: '기호·날씨', items: [
+      ['❤️', '빨간 하트'], ['🧡', '주황 하트'], ['💛', '노란 하트'], ['💚', '초록 하트'],
+      ['💙', '파란 하트'], ['💜', '보라 하트'], ['⭐', '별'], ['✨', '반짝임'], ['🔥', '불꽃'],
+      ['💯', '백 점'], ['✅', '체크'], ['❌', '엑스'], ['☀️', '해'], ['☁️', '구름'],
+      ['🌧️', '비'], ['❄️', '눈'], ['🌸', '벚꽃'], ['🍀', '네잎클로버']
+    ] }
+  ];
+
+  var EMOJI_STICKERS = [];
+  EMOJI_GROUPS.forEach(function (g) {
+    g.items.forEach(function (it) {
+      EMOJI_STICKERS.push({ id: 'e:' + it[0], emoji: it[0], label: it[1] });
+    });
+  });
+
+  var STICKERS = BASE_STICKERS.concat(EMOJI_STICKERS);
+
+  var STICKER_MAP = {};
+  STICKERS.forEach(function (s) { STICKER_MAP[s.id] = s; });
 
   var COLORS = ['#3b3532', '#d98d83', '#e0a85c', '#88a86c', '#6f9bbf', '#8f7bb5', '#c9a0a8', '#ffffff'];
   var WIDTHS = [
@@ -412,11 +451,25 @@
   }
 
   function stickerInner(kind) {
-    for (var i = 0; i < STICKERS.length; i++) if (STICKERS[i].id === kind) return STICKERS[i].svg;
-    return '';
+    var s = STICKER_MAP[kind];
+    return s && s.svg ? s.svg : '';
   }
 
+  /* 이모지 스티커의 그림. 모르는 kind('e:' + 이모지)도 그대로 그려서
+     다른 기기가 먼저 붙인 스티커도 이 기기에서 보입니다. */
+  function stickerEmoji(kind) {
+    var s = STICKER_MAP[kind];
+    if (s && s.emoji) return s.emoji;
+    return String(kind || '').indexOf('e:') === 0 ? String(kind).slice(2) : '';
+  }
+
+  /* 캔버스·달력 칸 모두 같은 SVG 상자에 담아 크기·그림자·미리보기가 똑같이 동작합니다. */
   function stickerIcon(kind, cls) {
+    var em = stickerEmoji(kind);
+    if (em) {
+      return '<svg class="stk emo ' + (cls || '') + '" viewBox="0 0 40 40" aria-hidden="true" focusable="false">'
+        + '<text x="20" y="20" text-anchor="middle" dominant-baseline="central" font-size="31">' + esc(em) + '</text></svg>';
+    }
     return '<svg class="stk ' + (cls || '') + '" viewBox="0 0 40 40" aria-hidden="true" focusable="false">' + stickerInner(kind) + '</svg>';
   }
 
@@ -649,14 +702,25 @@
     if (els.undo) els.undo.disabled = ed.undo.length === 0;
   }
 
-  function drawTray() {
-    if (!els.tray) return;
-    els.tray.innerHTML = STICKERS.map(function (s) {
-      return '<button type="button" class="dtray" data-sticker="' + s.id + '" style="--tone:' + s.tone + '">'
-        + '<span class="dtray-icon">' + stickerIcon(s.id) + '</span>'
-        + '<span class="dtray-label">' + esc(s.label) + '</span>'
-        + '</button>';
+  /* 스티커 고르기 — 설명 글자 없이 이모지 그림만 격자로 늘어놓습니다. */
+  function drawStickerPanel() {
+    if (!els.stkGrid) return;
+    els.stkGrid.innerHTML = STICKERS.map(function (s) {
+      var inner = s.emoji
+        ? '<span class="dstk-em" aria-hidden="true">' + s.emoji + '</span>'
+        : '<span class="dstk-svg">' + stickerIcon(s.id, 'pick') + '</span>';
+      return '<button type="button" class="dstk-pick" data-sticker="' + esc(s.id) + '" aria-label="' + esc(s.label) + '" title="' + esc(s.label) + '">'
+        + inner + '</button>';
     }).join('');
+  }
+
+  function setStickerPanel(open) {
+    if (!els.stkPanel || !els.stkBtn) return;
+    var want = !!open;
+    els.stkPanel.hidden = !want;
+    els.stkBtn.classList.toggle('is-open', want);
+    els.stkBtn.setAttribute('aria-expanded', want ? 'true' : 'false');
+    if (want) drawStickerPanel();
   }
 
   function renderStickers() {
@@ -697,7 +761,8 @@
     clearCanvas();
     if (e && e.drawing) restoreDrawing(e.drawing);
     drawToolbar();
-    drawTray();
+    drawStickerPanel();
+    setStickerPanel(false);
     renderStickers();
     showModal(els.modal);
   }
@@ -715,6 +780,7 @@
   }
 
   function closeEditor(silent) {
+    setStickerPanel(false);
     hideModal(els.modal);
     if (!silent) ed.dirty = false;
     ed.date = '';
@@ -853,15 +919,15 @@
   }
 
   function addSticker(kind) {
-    /* 스티커가 서로 겹치지 않게 3칸 × 2줄 자리에 차례로 놓습니다. */
-    var i = ed.stickers.length % 6;
-    var col = i % 3;
-    var row = Math.floor(i / 3);
+    /* 붙인 스티커가 서로 겹치지 않게 5칸 × 4줄 자리에 차례로 놓습니다. */
+    var i = ed.stickers.length;
+    var col = i % 5;
+    var row = Math.floor(i / 5) % 4;
     ed.stickers.push({
       id: 's' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5),
       kind: kind,
-      x: 0.26 + col * 0.24 + (row ? 0.06 : 0),
-      y: 0.26 + row * 0.3
+      x: 0.16 + col * 0.17,
+      y: 0.16 + row * 0.22
     });
     ed.dirty = true;
     ed.selected = ed.stickers[ed.stickers.length - 1].id;
@@ -899,7 +965,9 @@
       eraser: $('diary-eraser'),
       undo: $('diary-undo'),
       clear: $('diary-clear'),
-      tray: $('diary-tray'),
+      stkBtn: $('diary-sticker-btn'),
+      stkPanel: $('diary-sticker-panel'),
+      stkGrid: $('diary-sticker-grid'),
       text: $('diary-text'),
       save: $('diary-save'),
       cancel: $('diary-cancel'),
@@ -949,13 +1017,26 @@
         }
       });
     }
-    if (els.tray) {
-      els.tray.addEventListener('click', function (e) {
+    if (els.stkBtn) {
+      els.stkBtn.addEventListener('click', function () {
+        setStickerPanel(els.stkPanel ? els.stkPanel.hidden : false);
+      });
+    }
+    if (els.stkGrid) {
+      els.stkGrid.addEventListener('click', function (e) {
         var b = e.target.closest('[data-sticker]');
         if (!b) return;
+        /* 고른 뒤에도 패널은 열어 둡니다 — 여러 개를 이어서 붙일 수 있게. */
         addSticker(b.getAttribute('data-sticker'));
       });
     }
+    /* 스티커 버튼·패널 바깥을 누르면 패널을 닫습니다. */
+    document.addEventListener('pointerdown', function (e) {
+      if (!els.stkPanel || els.stkPanel.hidden) return;
+      if (els.stkPanel.contains(e.target)) return;
+      if (els.stkBtn && els.stkBtn.contains(e.target)) return;
+      setStickerPanel(false);
+    }, true);
     if (els.colors) {
       els.colors.addEventListener('click', function (e) {
         var b = e.target.closest('[data-color]');
@@ -1005,7 +1086,9 @@
       });
     }
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && els.modal && !els.modal.hidden) closeEditor();
+      if (e.key !== 'Escape') return;
+      if (els.stkPanel && !els.stkPanel.hidden) { setStickerPanel(false); return; }
+      if (els.modal && !els.modal.hidden) closeEditor();
     });
     document.addEventListener('visibilitychange', function () {
       if (document.hidden) return;
