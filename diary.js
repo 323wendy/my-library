@@ -18,11 +18,13 @@
   var CANVAS_H = 560;
   var EXPORT_W = 640;
   var EXPORT_H = 448;
-  var MAX_MONTHS = 130;
+  var MAX_MONTHS = 420;
   var MAX_UNDO = 15;
 
-  /* 2026년은 12월부터, 그 뒤 해는 1월부터 시작합니다. */
-  var YEARS = [2026, 2027, 2028];
+  /* 2026년은 12월부터, 그 뒤 해는 1월부터 시작합니다.
+     2026년부터 2040년(그보다 미래면 올해+15년)까지 드롭다운에서 고를 수 있습니다. */
+  var FIRST_YEAR = 2026;
+  var LAST_YEAR = Math.max(2040, new Date().getFullYear() + 15);
   var FIRST_MONTH = { 2026: 12 };
 
   var STICKERS = [
@@ -337,7 +339,7 @@
         normalizeList(local.entries).forEach(function (e) { st.entries[e.date] = e; });
       }
       setStatus(st.token ? '확인 중…' : '이 기기에만 저장됨');
-      drawYearButtons();
+      drawYearSelect();
       renderMonths(true);
       return pull().then(function () {
         startPolling();
@@ -346,7 +348,7 @@
         return { ok: true };
       });
     }, function () {
-      drawYearButtons();
+      drawYearSelect();
       renderMonths(true);
       return { ok: true };
     });
@@ -373,13 +375,30 @@
     return FIRST_MONTH[year] || 1;
   }
 
-  function drawYearButtons() {
-    if (!els.years) return;
-    var list = YEARS.slice();
+  function yearOptions() {
+    var list = [];
+    for (var y = FIRST_YEAR; y <= LAST_YEAR; y++) list.push(y);
     if (list.indexOf(st.year) < 0) list.push(st.year);
-    els.years.innerHTML = list.sort(function (a, b) { return a - b; }).map(function (y) {
-      return '<button type="button" class="year-chip' + (y === st.year ? ' is-active' : '') + '" data-year="' + y + '" aria-pressed="' + (y === st.year) + '">' + y + '</button>';
-    }).join('');
+    return list.sort(function (a, b) { return a - b; });
+  }
+
+  /* 연도 선택: 화살표(▾)를 눌러 고르는 드롭다운 하나로 그립니다. */
+  function drawYearSelect() {
+    if (!els.years) return;
+    var sel = $('diary-year-select');
+    if (!sel) {
+      els.years.innerHTML = '<select id="diary-year-select" class="year-select" aria-label="연도 선택"></select>';
+      sel = $('diary-year-select');
+    }
+    var list = yearOptions();
+    var key = list.join(',');
+    if (sel.getAttribute('data-years') !== key) {
+      sel.innerHTML = list.map(function (y) {
+        return '<option value="' + y + '">' + y + '</option>';
+      }).join('');
+      sel.setAttribute('data-years', key);
+    }
+    if (sel.value !== String(st.year)) sel.value = String(st.year);
   }
 
   function resetMonths() {
@@ -498,8 +517,9 @@
   }
 
   function setYear(year) {
+    if (!year || isNaN(year)) return;
     st.year = year;
-    drawYearButtons();
+    drawYearSelect();
     renderMonths(true);
   }
 
@@ -507,7 +527,7 @@
     bindOnce();
     st.shown = true;
     if (!st.started) start();
-    else { drawYearButtons(); if (!els.months.children.length) renderMonths(true); }
+    else { drawYearSelect(); if (!els.months.children.length) renderMonths(true); }
     renderStatus();
     setTimeout(observeCheck, 120);
   }
@@ -888,10 +908,11 @@
     };
 
     if (els.years) {
-      els.years.addEventListener('click', function (e) {
-        var b = e.target.closest('[data-year]');
-        if (!b) return;
-        setYear(Number(b.getAttribute('data-year')));
+      /* 네이티브 드롭다운이라 'change'로 받습니다(마우스·터치 모두). */
+      els.years.addEventListener('change', function (e) {
+        var sel = e.target;
+        if (!sel || sel.id !== 'diary-year-select') return;
+        setYear(Number(sel.value));
       });
     }
     if (els.months) {
