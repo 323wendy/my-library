@@ -1762,6 +1762,7 @@ dayId, qid) { return 'review_' + dayId + '_' + qid; }
       sync: function () {
         var v = vault();
         if (!v || !v.isUnlocked()) return Promise.resolve({ ok: false, reason: 'locked' });
+        if (!state.started) return Promise.resolve({ ok: true, skipped: true });
         return v.readEnc(FILE).then(function (r) {
           if (r && r.sha) state.sha = r.sha;
           var missing = !r || r.missing || !r.data;
