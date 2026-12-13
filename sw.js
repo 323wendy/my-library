@@ -2,21 +2,23 @@
    앱 껍데기만 저장하고, 기록 데이터(books.json · videos.json · webtoons.json)는
    항상 새로 확인합니다. 비밀 보관함(secret-webtoons.json)은 앱이 GitHub API로
    직접 다루고(암호문), 이 캐시는 건드리지 않습니다. */
-const CACHE = 'shelf-v13';
+const CACHE = 'shelf-v14';
 const SHELL = [
   './',
   './index.html',
   './styles.css',
   './core.js',
+  './vault.js',
   './sync.js',
   './secret.js',
+  './diary.js',
   './app.js',
   './manifest.webmanifest',
   './icon.svg',
   './icons/icon-192.png',
   './icons/icon-512.png'
 ];
-const DATA_FILES = ['/books.json', '/videos.json', '/webtoons.json'];
+const DATA_FILES = ['/books.json', '/videos.json', '/webtoons.json', '/vault.enc.json'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(

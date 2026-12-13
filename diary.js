@@ -1,0 +1,1021 @@
+/* ============================================================
+   나만의 기록 — 🗓️ 나의 하루 (달력 탭)
+
+   · 날짜 칸에 자판 글 · 손글씨/그림 · 스티커를 남깁니다.
+   · S펜/터치로 캔버스에 그리고 색칠하고, 지우개·실행 취소·전체 지우기를 씁니다.
+   · 스티커 6종(헬스 · 필테 · 생리 · 감기 · 소화불량 · 모임)을 붙이고 옮기고 지웁니다.
+   · 기록은 금고 열쇠로 암호화해 diary.enc.json 에 저장합니다(공개 저장소여도 내용은 안 보임).
+   ============================================================ */
+(function (root) {
+  'use strict';
+
+  var C = root.Shelf;
+  var FILE = 'diary.enc.json';
+  var LS_NAME = 'diary';
+  var PUSH_DELAY = 900;
+  var POLL_MS = 45000;
+  var CANVAS_W = 800;
+  var CANVAS_H = 560;
+  var EXPORT_W = 640;
+  var EXPORT_H = 448;
+  var MAX_MONTHS = 130;
+  var MAX_UNDO = 15;
+
+  /* 2026년은 12월부터, 그 뒤 해는 1월부터 시작합니다. */
+  var YEARS = [2026, 2027, 2028];
+  var FIRST_MONTH = { 2026: 12 };
+
+  var STICKERS = [
+    {
+      id: '헬스', label: '헬스', tone: '#cfe3d2',
+      svg: '<rect x="6.5" y="17" width="27" height="6" rx="3" fill="#cfe3d2" stroke="#77957e" stroke-width="1.5"/>'
+        + '<rect x="9" y="10.5" width="5.4" height="19" rx="2.4" fill="#a9c9b0" stroke="#77957e" stroke-width="1.5"/>'
+        + '<rect x="25.6" y="10.5" width="5.4" height="19" rx="2.4" fill="#a9c9b0" stroke="#77957e" stroke-width="1.5"/>'
+    },
+    {
+      id: '필테', label: '필테', tone: '#e2dafa',
+      svg: '<circle cx="24.5" cy="11.5" r="4" fill="#f4eefc" stroke="#9b8ac4" stroke-width="1.5"/>'
+        + '<path d="M24 15.5c-3 3-6 6-9 7" fill="none" stroke="#9b8ac4" stroke-width="2.4" stroke-linecap="round"/>'
+        + '<path d="M8 26.5h24" stroke="#b9a9de" stroke-width="5" stroke-linecap="round"/>'
+        + '<path d="M8 26.5h24" stroke="#f7f2ff" stroke-width="1.6" stroke-linecap="round"/>'
+    },
+    {
+      id: '생리', label: '생리', tone: '#f6c8c5',
+      svg: '<path d="M20 6.5c4.4 6.2 8.4 10.3 8.4 14.6A8.4 8.4 0 0 1 11.6 21c0-4.3 4-8.4 8.4-14.6z" fill="#f4b6b3" stroke="#cf8480" stroke-width="1.6"/>'
+        + '<circle cx="17.2" cy="21.6" r="1.7" fill="#fff8f7"/>'
+    },
+    {
+      id: '감기', label: '감기', tone: '#cfe0ee',
+      svg: '<rect x="17.2" y="6.5" width="5.6" height="17" rx="2.8" fill="#fdfdff" stroke="#84a5bf" stroke-width="1.5"/>'
+        + '<circle cx="20" cy="27.5" r="5.2" fill="#f3a9a3" stroke="#84a5bf" stroke-width="1.5"/>'
+        + '<path d="M26.4 9.4c2.2 1 2.2 3.4 0 4.4M29.4 12.4c2 1 2 3 0 4" fill="none" stroke="#a8c3d8" stroke-width="1.5" stroke-linecap="round"/>'
+    },
+    {
+      id: '소화불량', label: '소화불량', tone: '#f8ddc6',
+      svg: '<circle cx="20" cy="20.5" r="11.4" fill="#f7d9c0" stroke="#c79a79" stroke-width="1.6"/>'
+        + '<path d="M14.6 17.4c2.4 4.6 7 4.6 10.2 1.2" fill="none" stroke="#b98b68" stroke-width="1.7" stroke-linecap="round"/>'
+        + '<path d="M15.8 24.4c3 2 6.4 2 8.6 0" fill="none" stroke="#b98b68" stroke-width="1.6" stroke-linecap="round"/>'
+    },
+    {
+      id: '모임', label: '모임', tone: '#f6e6bb',
+      svg: '<circle cx="14" cy="15.6" r="4.2" fill="#fbeec9" stroke="#b09355" stroke-width="1.5"/>'
+        + '<path d="M6.4 30.6c0-4.6 3.6-7.4 7.6-7.4s7.6 2.8 7.6 7.4" fill="#fbeec9" stroke="#b09355" stroke-width="1.5"/>'
+        + '<circle cx="27.4" cy="18.6" r="3.4" fill="#f3e0ae" stroke="#b09355" stroke-width="1.5"/>'
+        + '<path d="M21.4 30.6c0-3.6 2.8-5.6 6-5.6s6 2 6 5.6" fill="#f3e0ae" stroke="#b09355" stroke-width="1.5"/>'
+    }
+  ];
+
+  var COLORS = ['#3b3532', '#d98d83', '#e0a85c', '#88a86c', '#6f9bbf', '#8f7bb5', '#c9a0a8', '#ffffff'];
+  var WIDTHS = [
+    { id: 'thin', label: '가는 펜', w: 2.4 },
+    { id: 'mid', label: '중간 펜', w: 5.5 },
+    { id: 'bold', label: '굵은 색칠펜', w: 15, alpha: 0.45 }
+  ];
+
+  var hooks = {};
+  var els = {};
+  var st = {
+    entries: {},          /* date → entry */
+    sha: null,
+    token: '',
+    repo: '',
+    started: false,
+    loading: false,
+    dirty: false,
+    pushTimer: null,
+    pollTimer: null,
+    localTimer: null,
+    year: 2026,
+    months: [],           /* [{ y, m }] */
+    observer: null,
+    shown: false,
+    status: '이 기기에만 저장됨',
+    stamp: ''
+  };
+
+  var ed = {
+    date: '',
+    stickers: [],
+    tool: 'pen',          /* pen | eraser */
+    color: '#3b3532',
+    widthId: 'mid',
+    width: 5.5,
+    alpha: 1,
+    drawing: false,
+    pointerId: null,
+    undo: [],
+    dirty: false,
+    drag: null,
+    selected: null
+  };
+
+  /* ---------------- 도우미 ---------------- */
+
+  function $(id) { return document.getElementById(id); }
+
+  function esc(s) {
+    return String(s === null || s === undefined ? '' : s).replace(/[&<>"']/g, function (ch) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
+    });
+  }
+
+  function pad(n) { return n < 10 ? '0' + n : String(n); }
+
+  function dateKey(y, m, d) { return y + '-' + pad(m) + '-' + pad(d); }
+
+  function todayKey() {
+    var d = new Date();
+    return dateKey(d.getFullYear(), d.getMonth() + 1, d.getDate());
+  }
+
+  function daysInMonth(y, m) { return new Date(y, m, 0).getDate(); }
+
+  function firstWeekday(y, m) { return new Date(y, m - 1, 1).getDay(); }
+
+  function hm(iso) {
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return '';
+    var h = d.getHours();
+    var mm = ('0' + d.getMinutes()).slice(-2);
+    var ap = h < 12 ? '오전' : '오후';
+    var hh = h % 12; if (!hh) hh = 12;
+    return ap + ' ' + hh + ':' + mm;
+  }
+
+  function toast(msg) {
+    if (typeof hooks.toast === 'function') { try { hooks.toast(msg); } catch (e) { /* noop */ } }
+  }
+
+  function vault() { return root.ShelfVault; }
+
+  function readCfg() {
+    try {
+      var d = JSON.parse(root.localStorage.getItem('reading-app:sync') || 'null') || {};
+      st.token = typeof d.token === 'string' ? d.token : '';
+      st.repo = typeof d.repo === 'string' && d.repo ? d.repo : '';
+    } catch (e) { st.token = ''; }
+  }
+
+  /* ---------------- 자료 ---------------- */
+
+  function normalizeEntry(raw) {
+    if (!raw || typeof raw !== 'object') return null;
+    var date = String(raw.date || '').slice(0, 10);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return null;
+    var stickers = Array.isArray(raw.stickers) ? raw.stickers.map(function (s) {
+      if (!s || !s.kind) return null;
+      return {
+        id: String(s.id || ('s' + Math.random().toString(36).slice(2, 8))),
+        kind: String(s.kind),
+        x: Math.min(1, Math.max(0, Number(s.x) || 0.5)),
+        y: Math.min(1, Math.max(0, Number(s.y) || 0.5))
+      };
+    }).filter(Boolean) : [];
+    var drawing = typeof raw.drawing === 'string' && /^data:image\//.test(raw.drawing) ? raw.drawing : '';
+    return {
+      date: date,
+      text: String(raw.text || ''),
+      drawing: drawing,
+      stickers: stickers,
+      updatedAt: String(raw.updatedAt || '')
+    };
+  }
+
+  function normalizeList(list) {
+    var out = [];
+    (list || []).forEach(function (raw) {
+      var e = normalizeEntry(raw);
+      if (e) out.push(e);
+    });
+    return out;
+  }
+
+  function sortedEntries() {
+    return Object.keys(st.entries).sort().map(function (k) { return st.entries[k]; });
+  }
+
+  function mergeEntries(local, remote) {
+    var map = {};
+    (local || []).forEach(function (e) { if (e && e.date) map[e.date] = e; });
+    (remote || []).forEach(function (e) {
+      if (!e || !e.date) return;
+      var known = map[e.date];
+      var a = Date.parse(e.updatedAt || '') || 0;
+      var b = known ? (Date.parse(known.updatedAt || '') || 0) : -1;
+      if (!known || a > b) map[e.date] = e;
+    });
+    return map;
+  }
+
+  function payloadOf() {
+    var list = sortedEntries();
+    return {
+      app: '나만의 기록',
+      kind: 'diary',
+      version: 1,
+      updatedAt: new Date().toISOString(),
+      count: list.length,
+      entries: list
+    };
+  }
+
+  /* ---------------- 저장 ---------------- */
+
+  function setStatus(text, stamp) {
+    st.status = text;
+    if (stamp !== undefined) st.stamp = stamp;
+    renderStatus();
+  }
+
+  function renderStatus() {
+    if (!els.status) return;
+    var bits = [st.status];
+    if (st.stamp) bits.push(st.stamp);
+    els.status.textContent = bits.filter(Boolean).join(' · ');
+    els.status.setAttribute('data-tone', st.token ? '' : 'local');
+  }
+
+  function saveLocalSoon() {
+    clearTimeout(st.localTimer);
+    st.localTimer = setTimeout(function () {
+      st.localTimer = null;
+      var v = vault();
+      if (!v || !v.isUnlocked()) return;
+      v.localSet(LS_NAME, { entries: sortedEntries(), updatedAt: new Date().toISOString() });
+    }, 400);
+  }
+
+  function schedulePush(delay) {
+    readCfg();
+    if (!st.token) { st.dirty = true; setStatus('이 기기에만 저장됨'); return; }
+    clearTimeout(st.pushTimer);
+    st.pushTimer = setTimeout(function () {
+      st.pushTimer = null;
+      push();
+    }, typeof delay === 'number' ? delay : PUSH_DELAY);
+  }
+
+  function push() {
+    var v = vault();
+    readCfg();
+    if (!v || !v.isUnlocked()) return Promise.resolve({ ok: false });
+    if (!st.token) {
+      st.dirty = true;
+      setStatus('이 기기에만 저장됨');
+      return Promise.resolve({ ok: false, local: true });
+    }
+    setStatus('저장 중…');
+    return v.writeEnc(FILE, payloadOf(), st.sha, '나의 하루 기록 암호화 저장').then(function (r) {
+      st.sha = r.sha || st.sha;
+      st.dirty = false;
+      setStatus('저장됨', hm(new Date().toISOString()));
+      return { ok: true };
+    }, function (err) {
+      st.dirty = true;
+      setStatus((err && err.message) || '저장하지 못했어요');
+      return { ok: false, error: err };
+    });
+  }
+
+  /* 다른 기기 기록 받아 합치기 */
+  function pull() {
+    var v = vault();
+    readCfg();
+    if (!v || !v.isUnlocked() || !st.started) return Promise.resolve({ ok: false });
+    if (st.loading) return Promise.resolve({ ok: false });
+    st.loading = true;
+    return v.readEnc(FILE).then(function (r) {
+      st.loading = false;
+      if (!r || r.missing) { if (!st.token) setStatus('이 기기에만 저장됨'); return { ok: true, empty: true }; }
+      st.sha = r.sha || st.sha;
+      var remote = normalizeList((r.data && r.data.entries) || []);
+      var merged = mergeEntries(sortedEntries(), remote);
+      var changed = false;
+      Object.keys(merged).forEach(function (k) {
+        var before = st.entries[k];
+        if (!before || before.updatedAt !== merged[k].updatedAt) changed = true;
+        st.entries[k] = merged[k];
+      });
+      if (changed) {
+        saveLocalSoon();
+        renderMonths(false);
+      }
+      if (st.token) setStatus('저장됨', hm(new Date().toISOString()));
+      return { ok: true, changed: changed };
+    }, function (err) {
+      st.loading = false;
+      setStatus((err && err.message) || '기록을 확인하지 못했어요');
+      return { ok: false, error: err };
+    });
+  }
+
+  function startPolling() {
+    readCfg();
+    if (st.pollTimer || !st.token) return;
+    st.pollTimer = setInterval(function () {
+      if (document.hidden) return;
+      if (st.dirty) return;
+      pull();
+    }, POLL_MS);
+  }
+
+  function stopPolling() {
+    if (st.pollTimer) clearInterval(st.pollTimer);
+    st.pollTimer = null;
+  }
+
+  /* ---------------- 시작 / 잠금 ---------------- */
+
+  function start() {
+    bindOnce();
+    st.started = true;
+    readCfg();
+    var v = vault();
+    if (!v || !v.isUnlocked()) return Promise.resolve({ ok: false });
+    return v.localGet(LS_NAME).then(function (local) {
+      if (local && Array.isArray(local.entries)) {
+        normalizeList(local.entries).forEach(function (e) { st.entries[e.date] = e; });
+      }
+      setStatus(st.token ? '확인 중…' : '이 기기에만 저장됨');
+      drawYearButtons();
+      renderMonths(true);
+      return pull().then(function () {
+        startPolling();
+        st.dirtyPrev = st.dirty;
+        if (st.dirty && st.token) schedulePush(1200);
+        return { ok: true };
+      });
+    }, function () {
+      drawYearButtons();
+      renderMonths(true);
+      return { ok: true };
+    });
+  }
+
+  function lock() {
+    clearTimeout(st.pushTimer);
+    clearTimeout(st.localTimer);
+    stopPolling();
+    st.entries = {};
+    st.sha = null;
+    st.started = false;
+    st.months = [];
+    st.dirty = false;
+    if (els.months) els.months.innerHTML = '';
+    if (els.modal && !els.modal.hidden) closeEditor(true);
+  }
+
+  function count() { return Object.keys(st.entries).length; }
+
+  /* ---------------- 달력 그리기 ---------------- */
+
+  function startMonthOf(year) {
+    return FIRST_MONTH[year] || 1;
+  }
+
+  function drawYearButtons() {
+    if (!els.years) return;
+    var list = YEARS.slice();
+    if (list.indexOf(st.year) < 0) list.push(st.year);
+    els.years.innerHTML = list.sort(function (a, b) { return a - b; }).map(function (y) {
+      return '<button type="button" class="year-chip' + (y === st.year ? ' is-active' : '') + '" data-year="' + y + '" aria-pressed="' + (y === st.year) + '">' + y + '</button>';
+    }).join('');
+  }
+
+  function resetMonths() {
+    st.months = [{ y: st.year, m: startMonthOf(st.year) }];
+  }
+
+  function nextMonthOf(m) {
+    var y = m.y, mo = m.m + 1;
+    if (mo > 12) { y += 1; mo = 1; }
+    return { y: y, m: mo };
+  }
+
+  function stickerInner(kind) {
+    for (var i = 0; i < STICKERS.length; i++) if (STICKERS[i].id === kind) return STICKERS[i].svg;
+    return '';
+  }
+
+  function stickerIcon(kind, cls) {
+    return '<svg class="stk ' + (cls || '') + '" viewBox="0 0 40 40" aria-hidden="true" focusable="false">' + stickerInner(kind) + '</svg>';
+  }
+
+  function entryOf(date) { return st.entries[date] || null; }
+
+  function dayCellHTML(y, m, d) {
+    var date = dateKey(y, m, d);
+    var e = entryOf(date);
+    var hasText = !!(e && e.text);
+    var hasInk = !!(e && e.drawing);
+    var hasStk = !!(e && e.stickers && e.stickers.length);
+    var cls = 'dday';
+    if (e) cls += ' has';
+    if (date === todayKey()) cls += ' today';
+    var text = '';
+    if (hasText) {
+      var one = String(e.text).replace(/\s+/g, ' ').trim();
+      text = '<span class="dtext">' + esc(one.slice(0, 26)) + '</span>';
+    }
+    var thumb = hasInk
+      ? '<span class="dthumb"><img src="' + e.drawing + '" alt="" loading="lazy"></span>'
+      : '';
+    var stks = hasStk
+      ? '<span class="dstk">' + e.stickers.slice(0, 3).map(function (s) { return stickerIcon(s.kind, 'mini'); }).join('') + (e.stickers.length > 3 ? '<i>+' + (e.stickers.length - 3) + '</i>' : '') + '</span>'
+      : '';
+    return '<button type="button" class="' + cls + '" data-date="' + date + '" aria-label="' + y + '년 ' + m + '월 ' + d + '일 열기">'
+      + '<span class="dnum">' + d + '</span>'
+      + stks
+      + text
+      + thumb
+      + '</button>';
+  }
+
+  function monthHTML(y, m) {
+    var blanks = firstWeekday(y, m);
+    var total = daysInMonth(y, m);
+    var cells = '';
+    for (var i = 0; i < blanks; i++) cells += '<span class="dday blank" aria-hidden="true"></span>';
+    for (var d = 1; d <= total; d++) cells += dayCellHTML(y, m, d);
+    var tail = (blanks + total) % 7;
+    if (tail) for (var k = 0; k < 7 - tail; k++) cells += '<span class="dday blank" aria-hidden="true"></span>';
+    var label = y + '년 ' + m + '월';
+    var n = 0;
+    for (var dd = 1; dd <= total; dd++) if (entryOf(dateKey(y, m, dd))) n++;
+    return '<section class="dmonth" data-month="' + y + '-' + pad(m) + '">'
+      + '<header class="dmonth-head"><span class="dmonth-title">' + label + '</span>'
+      + (n ? '<span class="dmonth-count">' + n + '일 기록</span>' : '')
+      + '</header>'
+      + '<div class="dweek" aria-hidden="true"><span class="sun">일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span class="sat">토</span></div>'
+      + '<div class="dgrid">' + cells + '</div>'
+      + '</section>';
+  }
+
+  function renderMonths(reset) {
+    if (!els.months) return;
+    if (reset) resetMonths();
+    if (!st.months.length) resetMonths();
+    var html = st.months.map(function (mm) { return monthHTML(mm.y, mm.m); }).join('');
+    els.months.innerHTML = html;
+    if (reset) window.scrollTo(0, 0);
+    observeSentinel();
+  }
+
+  /* 스크롤을 내리면 다음 달을 이어 붙입니다. */
+  function appendMonth() {
+    if (!st.months.length || st.months.length >= MAX_MONTHS) return false;
+    var last = st.months[st.months.length - 1];
+    st.months.push(nextMonthOf(last));
+    var mm = st.months[st.months.length - 1];
+    if (!els.months) return false;
+    els.months.insertAdjacentHTML('beforeend', monthHTML(mm.y, mm.m));
+    return true;
+  }
+
+  function observeSentinel() {
+    if (!els.sentinel) return;
+    if (!('IntersectionObserver' in root)) return;
+    if (st.observer) return;
+    st.observer = new root.IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        if (appendMonth()) {
+          /* 한 번에 너무 많이 붙지 않게 잠깐 미룹니다. */
+          setTimeout(function () { observeCheck(); }, 80);
+        }
+      });
+    }, { rootMargin: '600px 0px' });
+    st.observer.observe(els.sentinel);
+  }
+
+  /* 새로 붙인 달로 화면이 아직 짧으면 한 번 더 붙입니다. */
+  function observeCheck() {
+    if (!els.sentinel || !els.months) return;
+    var rect = els.sentinel.getBoundingClientRect();
+    if (rect.top < (root.innerHeight || 800) + 600) {
+      if (appendMonth()) setTimeout(observeCheck, 60);
+    }
+  }
+
+  function setYear(year) {
+    st.year = year;
+    drawYearButtons();
+    renderMonths(true);
+  }
+
+  function show() {
+    bindOnce();
+    st.shown = true;
+    if (!st.started) start();
+    else { drawYearButtons(); if (!els.months.children.length) renderMonths(true); }
+    renderStatus();
+    setTimeout(observeCheck, 120);
+  }
+
+  function hide() { st.shown = false; }
+
+  /* ---------------- 날짜 확대 편집 ---------------- */
+
+  function canvas() { return els.canvas; }
+
+  function ctx() {
+    var c = canvas();
+    return c ? c.getContext('2d') : null;
+  }
+
+  function clearCanvas() {
+    var g = ctx();
+    if (!g) return;
+    g.save();
+    g.globalCompositeOperation = 'source-over';
+    g.clearRect(0, 0, CANVAS_W, CANVAS_H);
+    g.restore();
+  }
+
+  function resetPenStyle() {
+    var g = ctx();
+    if (!g) return;
+    g.globalCompositeOperation = ed.tool === 'eraser' ? 'destination-out' : 'source-over';
+    g.globalAlpha = ed.tool === 'eraser' ? 1 : ed.alpha;
+    g.strokeStyle = ed.color;
+    g.lineWidth = ed.tool === 'eraser' ? 26 : ed.width;
+    g.lineCap = 'round';
+    g.lineJoin = 'round';
+  }
+
+  function pointAt(ev) {
+    var c = canvas();
+    var rect = c.getBoundingClientRect();
+    return {
+      x: (ev.clientX - rect.left) / rect.width * CANVAS_W,
+      y: (ev.clientY - rect.top) / rect.height * CANVAS_H
+    };
+  }
+
+  function pushUndo() {
+    var c = canvas();
+    if (!c) return;
+    try {
+      ed.undo.push(c.toDataURL('image/webp', 0.7));
+      if (ed.undo.length > MAX_UNDO) ed.undo.shift();
+    } catch (e) { /* noop */ }
+    if (els.undo) els.undo.disabled = false;
+  }
+
+  function restoreDrawing(data) {
+    var c = canvas();
+    var g = ctx();
+    if (!c || !g) return;
+    clearCanvas();
+    if (!data) return;
+    var img = new Image();
+    img.onload = function () { g.drawImage(img, 0, 0, CANVAS_W, CANVAS_H); };
+    img.src = data;
+  }
+
+  function undo() {
+    if (!ed.undo.length) { toast('되돌릴 것이 없어요.'); return; }
+    var data = ed.undo.pop();
+    if (els.undo) els.undo.disabled = ed.undo.length === 0;
+    restoreDrawing(data === '__empty__' ? '' : data);
+    ed.dirty = true;
+  }
+
+  function hasInk() {
+    var c = canvas();
+    if (!c) return false;
+    var g = c.getContext('2d');
+    try {
+      var data = g.getImageData(0, 0, c.width, c.height).data;
+      for (var i = 3; i < data.length; i += 4) {
+        if (data[i] > 6) return true;
+      }
+    } catch (e) { return true; }
+    return false;
+  }
+
+  function exportDrawing() {
+    var c = canvas();
+    if (!c) return '';
+    var out = document.createElement('canvas');
+    out.width = EXPORT_W;
+    out.height = EXPORT_H;
+    var g = out.getContext('2d');
+    g.drawImage(c, 0, 0, EXPORT_W, EXPORT_H);
+    var data;
+    try { data = out.toDataURL('image/webp', 0.86); } catch (e) { data = ''; }
+    if (!data || data.indexOf('data:image/png') === 0) {
+      try { data = out.toDataURL('image/png'); } catch (e2) { data = ''; }
+    }
+    return data;
+  }
+
+  function drawToolbar() {
+    if (els.colors) {
+      els.colors.innerHTML = COLORS.map(function (c) {
+        return '<button type="button" class="dcol' + (c === ed.color ? ' is-active' : '') + '" data-color="' + c + '" aria-label="색 ' + c + '" style="--c:' + c + '"></button>';
+      }).join('');
+    }
+    if (els.widths) {
+      els.widths.innerHTML = WIDTHS.map(function (w) {
+        var dot = Math.min(22, 6 + w.w);
+        return '<button type="button" class="dwidth' + (w.id === ed.widthId ? ' is-active' : '') + '" data-width="' + w.id + '" aria-label="' + w.label + '"><i style="width:' + dot + 'px;height:' + dot + 'px"></i></button>';
+      }).join('');
+    }
+    if (els.eraser) {
+      els.eraser.classList.toggle('is-active', ed.tool === 'eraser');
+      els.eraser.setAttribute('aria-pressed', ed.tool === 'eraser' ? 'true' : 'false');
+    }
+    if (els.undo) els.undo.disabled = ed.undo.length === 0;
+  }
+
+  function drawTray() {
+    if (!els.tray) return;
+    els.tray.innerHTML = STICKERS.map(function (s) {
+      return '<button type="button" class="dtray" data-sticker="' + s.id + '" style="--tone:' + s.tone + '">'
+        + '<span class="dtray-icon">' + stickerIcon(s.id) + '</span>'
+        + '<span class="dtray-label">' + esc(s.label) + '</span>'
+        + '</button>';
+    }).join('');
+  }
+
+  function renderStickers() {
+    if (!els.layer) return;
+    var html = ed.stickers.map(function (s) {
+      return '<div class="dstk-item' + (ed.selected === s.id ? ' is-selected' : '') + '" data-stk-id="' + s.id + '" style="left:' + (s.x * 100) + '%;top:' + (s.y * 100) + '%">'
+        + stickerIcon(s.kind)
+        + '<button type="button" class="dstk-del" data-stk-del="' + s.id + '" aria-label="스티커 지우기">×</button>'
+        + '</div>';
+    }).join('');
+    els.layer.innerHTML = html;
+  }
+
+  function stickersOfEntry(e) {
+    return (e && Array.isArray(e.stickers) ? e.stickers : []).map(function (s) {
+      return { id: s.id, kind: s.kind, x: s.x, y: s.y };
+    });
+  }
+
+  function openEditor(date) {
+    if (!els.modal) return;
+    var e = entryOf(date);
+    var p = date.split('-');
+    ed.date = date;
+    ed.stickers = stickersOfEntry(e);
+    ed.undo = [];
+    ed.dirty = false;
+    ed.selected = null;
+    ed.tool = 'pen';
+    ed.color = COLORS[0];
+    ed.widthId = 'mid';
+    ed.width = 5.5;
+    ed.alpha = 1;
+    if (els.heading) els.heading.textContent = Number(p[0]) + '년 ' + Number(p[1]) + '월 ' + Number(p[2]) + '일';
+    if (els.text) els.text.value = e ? e.text : '';
+    if (els.modalDay) els.modalDay.textContent = e && e.drawing ? '그림 있음' : '';
+    resetPenStyle();
+    clearCanvas();
+    if (e && e.drawing) restoreDrawing(e.drawing);
+    drawToolbar();
+    drawTray();
+    renderStickers();
+    showModal(els.modal);
+  }
+
+  function showModal(node) {
+    if (!node || !node.hidden) return;
+    node.hidden = false;
+    document.body.classList.add('modal-open');
+  }
+
+  function hideModal(node) {
+    if (!node) return;
+    node.hidden = true;
+    if (!document.querySelector('.modal:not([hidden])')) document.body.classList.remove('modal-open');
+  }
+
+  function closeEditor(silent) {
+    hideModal(els.modal);
+    if (!silent) ed.dirty = false;
+    ed.date = '';
+    ed.stickers = [];
+    ed.undo = [];
+    ed.drawing = false;
+  }
+
+  function saveEditor() {
+    if (!ed.date) return;
+    var date = ed.date;
+    var text = els.text ? els.text.value.trim() : '';
+    var drawing = hasInk() ? exportDrawing() : '';
+    var stickers = ed.stickers.slice();
+    if (!text && !drawing && !stickers.length) {
+      delete st.entries[date];
+      saveLocalSoon();
+      schedulePush();
+      closeEditor();
+      renderMonths(false);
+      toast('기록을 비웠어요.');
+      return;
+    }
+    var prev = st.entries[date] || {};
+    st.entries[date] = {
+      date: date,
+      text: text,
+      drawing: drawing || '',
+      stickers: stickers,
+      updatedAt: new Date().toISOString(),
+      /* 기존 값이 있으면 만든 시각을 남겨 둡니다. */
+      createdAt: prev.createdAt || new Date().toISOString()
+    };
+    saveLocalSoon();
+    schedulePush();
+    closeEditor();
+    renderMonths(false);
+    toast(text || drawing || stickers.length ? '하루 기록을 저장했어요.' : '저장했어요.');
+  }
+
+  /* ---------------- 캔버스 이벤트 ---------------- */
+
+  function onPointerDown(e) {
+    pushUndo();
+    var g = ctx();
+    if (!g) return;
+    if (canvas().setPointerCapture) {
+      try { canvas().setPointerCapture(e.pointerId); } catch (err) { /* noop */ }
+    }
+    ed.drawing = true;
+    ed.pointerId = e.pointerId;
+    ed.dirty = true;
+    resetPenStyle();
+    var p = pointAt(e);
+    g.beginPath();
+    g.moveTo(p.x, p.y);
+    g.lineTo(p.x + 0.01, p.y + 0.01);
+    g.stroke();
+    e.preventDefault();
+  }
+
+  function onPointerMove(e) {
+    if (!ed.drawing) return;
+    if (ed.pointerId !== null && e.pointerId !== ed.pointerId) return;
+    var g = ctx();
+    if (!g) return;
+    var p = pointAt(e);
+    g.lineTo(p.x, p.y);
+    g.stroke();
+    e.preventDefault();
+  }
+
+  function onPointerUp(e) {
+    if (!ed.drawing) return;
+    ed.drawing = false;
+    ed.pointerId = null;
+    var g = ctx();
+    if (g) {
+      g.closePath();
+      g.globalAlpha = 1;
+      g.globalCompositeOperation = 'source-over';
+    }
+  }
+
+  /* 스티커 옮기기 — 스티커 하나를 집어 보드 안에서 움직입니다. */
+  function onLayerPointerDown(e) {
+    var item = e.target.closest ? e.target.closest('.dstk-item') : null;
+    if (!item) return;
+    if (e.target.closest('[data-stk-del]')) return;
+    var id = item.getAttribute('data-stk-id');
+    var s = null;
+    for (var i = 0; i < ed.stickers.length; i++) if (ed.stickers[i].id === id) s = ed.stickers[i];
+    if (!s) return;
+    ed.selected = id;
+    /* 다시 그리면 방금 누른 요소가 사라져 드래그가 끊깁니다. 그래서 자리 표시만 바꿉니다. */
+    Array.prototype.forEach.call(els.layer.querySelectorAll('.dstk-item'), function (n) {
+      n.classList.toggle('is-selected', n.getAttribute('data-stk-id') === id);
+    });
+    if (item.setPointerCapture) {
+      try { item.setPointerCapture(e.pointerId); } catch (err) { /* noop */ }
+    }
+    ed.drag = { id: id, pointerId: e.pointerId, moved: false, el: item };
+    e.preventDefault();
+  }
+
+  function onLayerPointerMove(e) {
+    if (!ed.drag || e.pointerId !== ed.drag.pointerId) return;
+    var board = els.board;
+    if (!board) return;
+    var rect = board.getBoundingClientRect();
+    var x = (e.clientX - rect.left) / rect.width;
+    var y = (e.clientY - rect.top) / rect.height;
+    x = Math.min(1, Math.max(0, x));
+    y = Math.min(1, Math.max(0, y));
+    for (var i = 0; i < ed.stickers.length; i++) {
+      if (ed.stickers[i].id === ed.drag.id) {
+        ed.stickers[i].x = x;
+        ed.stickers[i].y = y;
+        break;
+      }
+    }
+    ed.drag.moved = true;
+    ed.dirty = true;
+    var node = els.layer.querySelector('.dstk-item[data-stk-id="' + ed.drag.id + '"]');
+    if (node) {
+      node.style.left = (x * 100) + '%';
+      node.style.top = (y * 100) + '%';
+    }
+    e.preventDefault();
+  }
+
+  function onLayerPointerUp(e) {
+    if (!ed.drag || (e.pointerId !== undefined && e.pointerId !== ed.drag.pointerId)) return;
+    ed.drag = null;
+    renderStickers();
+  }
+
+  function addSticker(kind) {
+    /* 스티커가 서로 겹치지 않게 3칸 × 2줄 자리에 차례로 놓습니다. */
+    var i = ed.stickers.length % 6;
+    var col = i % 3;
+    var row = Math.floor(i / 3);
+    ed.stickers.push({
+      id: 's' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5),
+      kind: kind,
+      x: 0.26 + col * 0.24 + (row ? 0.06 : 0),
+      y: 0.26 + row * 0.3
+    });
+    ed.dirty = true;
+    ed.selected = ed.stickers[ed.stickers.length - 1].id;
+    renderStickers();
+  }
+
+  function deleteSticker(id) {
+    ed.stickers = ed.stickers.filter(function (s) { return s.id !== id; });
+    if (ed.selected === id) ed.selected = null;
+    ed.dirty = true;
+    renderStickers();
+  }
+
+  /* ---------------- 이벤트 묶기 ---------------- */
+
+  var bound = false;
+
+  function bindOnce() {
+    if (bound) return;
+    bound = true;
+    els = {
+      months: $('diary-months'),
+      years: $('diary-years'),
+      sentinel: $('diary-sentinel'),
+      more: $('diary-more'),
+      status: $('diary-status'),
+      modal: $('diary-modal'),
+      heading: $('diary-heading'),
+      modalDay: $('diary-modal-day'),
+      board: $('diary-board'),
+      canvas: $('diary-canvas'),
+      layer: $('diary-layer'),
+      colors: $('diary-colors'),
+      widths: $('diary-widths'),
+      eraser: $('diary-eraser'),
+      undo: $('diary-undo'),
+      clear: $('diary-clear'),
+      tray: $('diary-tray'),
+      text: $('diary-text'),
+      save: $('diary-save'),
+      cancel: $('diary-cancel'),
+      close: $('diary-close'),
+      hint: $('diary-hint')
+    };
+
+    if (els.years) {
+      els.years.addEventListener('click', function (e) {
+        var b = e.target.closest('[data-year]');
+        if (!b) return;
+        setYear(Number(b.getAttribute('data-year')));
+      });
+    }
+    if (els.months) {
+      els.months.addEventListener('click', function (e) {
+        var cell = e.target.closest('[data-date]');
+        if (!cell) return;
+        openEditor(cell.getAttribute('data-date'));
+      });
+    }
+    if (els.more) els.more.addEventListener('click', function () { appendMonth(); });
+    if (els.sentinel && !('IntersectionObserver' in root)) {
+      /* 아주 옛 브라우저: 버튼으로만 이어 붙입니다. */
+    }
+
+    var c = canvas();
+    if (c) {
+      c.addEventListener('pointerdown', onPointerDown);
+      c.addEventListener('pointermove', onPointerMove);
+      c.addEventListener('pointerup', onPointerUp);
+      c.addEventListener('pointercancel', onPointerUp);
+      c.addEventListener('pointerleave', onPointerUp);
+      c.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+    }
+    if (els.layer) {
+      els.layer.addEventListener('pointerdown', onLayerPointerDown);
+      els.layer.addEventListener('pointermove', onLayerPointerMove);
+      els.layer.addEventListener('pointerup', onLayerPointerUp);
+      els.layer.addEventListener('pointercancel', onLayerPointerUp);
+      els.layer.addEventListener('click', function (e) {
+        var del = e.target.closest('[data-stk-del]');
+        if (del) {
+          e.stopPropagation();
+          deleteSticker(del.getAttribute('data-stk-del'));
+        }
+      });
+    }
+    if (els.tray) {
+      els.tray.addEventListener('click', function (e) {
+        var b = e.target.closest('[data-sticker]');
+        if (!b) return;
+        addSticker(b.getAttribute('data-sticker'));
+      });
+    }
+    if (els.colors) {
+      els.colors.addEventListener('click', function (e) {
+        var b = e.target.closest('[data-color]');
+        if (!b) return;
+        ed.color = b.getAttribute('data-color');
+        ed.tool = 'pen';
+        drawToolbar();
+      });
+    }
+    if (els.widths) {
+      els.widths.addEventListener('click', function (e) {
+        var b = e.target.closest('[data-width]');
+        if (!b) return;
+        for (var i = 0; i < WIDTHS.length; i++) {
+          if (WIDTHS[i].id === b.getAttribute('data-width')) {
+            ed.widthId = WIDTHS[i].id;
+            ed.width = WIDTHS[i].w;
+            ed.alpha = WIDTHS[i].alpha || 1;
+          }
+        }
+        ed.tool = 'pen';
+        drawToolbar();
+      });
+    }
+    if (els.eraser) {
+      els.eraser.addEventListener('click', function () {
+        ed.tool = ed.tool === 'eraser' ? 'pen' : 'eraser';
+        drawToolbar();
+      });
+    }
+    if (els.undo) els.undo.addEventListener('click', undo);
+    if (els.clear) {
+      els.clear.addEventListener('click', function () {
+        if (!hasInk()) { clearCanvas(); return; }
+        pushUndo();
+        clearCanvas();
+        ed.dirty = true;
+        toast('그림을 모두 지웠어요. 실행 취소로 되돌릴 수 있어요.');
+      });
+    }
+    if (els.save) els.save.addEventListener('click', saveEditor);
+    if (els.cancel) els.cancel.addEventListener('click', function () { closeEditor(); });
+    if (els.close) els.close.addEventListener('click', function () { closeEditor(); });
+    if (els.modal) {
+      els.modal.addEventListener('click', function (e) {
+        if (e.target === els.modal) closeEditor();
+      });
+    }
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && els.modal && !els.modal.hidden) closeEditor();
+    });
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) return;
+      if (!st.started || !st.token || st.dirty) return;
+      pull();
+    });
+    root.addEventListener('online', function () {
+      if (!st.started || !st.token) return;
+      pull();
+    });
+  }
+
+  root.ShelfDiary = {
+    init: function (h) { hooks = h || {}; bindOnce(); },
+    start: start,
+    lock: lock,
+    show: show,
+    hide: hide,
+    count: count,
+    setYear: setYear,
+    open: openEditor,
+    STICKERS: STICKERS,
+    /* 검증용 */
+    _state: function () {
+      return {
+        year: st.year,
+        months: st.months.slice(),
+        entries: Object.keys(st.entries).length,
+        status: st.status,
+        sha: st.sha
+      };
+    }
+  };
+})(typeof globalThis !== 'undefined' ? globalThis : this);

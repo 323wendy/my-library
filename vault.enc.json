@@ -1,0 +1,14 @@
+{
+  "v": 1,
+  "app": "나만의 기록",
+  "kind": "vault",
+  "alg": "AES-GCM",
+  "kdf": "PBKDF2-SHA256",
+  "iter": 210000,
+  "salt": "YrcFq0EvJYnqEYffgS9Kcw==",
+  "check": {
+    "iv": "647eFqmoRpRaWb9/",
+    "data": "1/rO37mK36sqd3Ew5V9LiWY5LIbvWouTTz0/YUVeKpgqSFWU+2mt"
+  },
+  "updatedAt": "2026-12-13T13:22:02+09:00"
+}

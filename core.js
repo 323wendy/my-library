@@ -675,17 +675,22 @@
   /* 예전 이름(책만 있던 시절)도 그대로 동작하게 둡니다. */
   function booksFingerprint(books) { return itemsFingerprint(books, COLLECTIONS[0]); }
 
-  function payloadFor(coll, items) {
+  function payloadObjectFor(coll, items) {
     coll = typeof coll === 'string' ? collection(coll) : (coll || COLLECTIONS[0]);
     var list = sortItems(items || [], coll).map(function (b) { return serializeForRepo(b, coll); });
     var data = {
       app: '나만의 기록',
+      kind: coll.id,
       version: coll.listKey === 'books' ? 3 : 1,
       updatedAt: new Date().toISOString(),
       count: list.length
     };
     data[coll.listKey] = list;
-    return JSON.stringify(data, null, 2) + '\n';
+    return data;
+  }
+
+  function payloadFor(coll, items) {
+    return JSON.stringify(payloadObjectFor(coll, items), null, 2) + '\n';
   }
 
   function repoPayload(books) { return payloadFor(COLLECTIONS[0], books); }
@@ -755,6 +760,7 @@
     itemsFingerprint: itemsFingerprint,
     booksFingerprint: booksFingerprint,
     payloadFor: payloadFor,
+    payloadObjectFor: payloadObjectFor,
     repoPayload: repoPayload,
     utf8ToBase64: utf8ToBase64,
     base64ToUtf8: base64ToUtf8,

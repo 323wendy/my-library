@@ -74,8 +74,21 @@
   }
 
   function loadStores() {
-    var raw = null;
-    try { raw = JSON.parse(localStorage.getItem(LS_KEY) || 'null'); } catch (e) { raw = null; }
+    /* 이 기기 저장소는 금고 열쇠로 암호화해서만 남깁니다(reading-app:vault:store).
+       예전 평문(reading-app:v1)이 남아 있으면 한 번 옮겨 담은 뒤 지웁니다. */
+    var v = window.ShelfVault;
+    if (!v) return Promise.resolve(buildStores(readRawStores()));
+    return v.localGet('store').then(function (data) {
+      if (data) return buildStores(data);
+      return migratePlainStores(v);
+    }, function () { return buildStores(null); });
+  }
+
+  function readRawStores() {
+    try { return JSON.parse(localStorage.getItem(LS_KEY) || 'null'); } catch (e) { return null; }
+  }
+
+  function buildStores(raw) {
     /* 예전(책만 있던) 저장소는 books 자리로 옮겨 읽습니다. */
     var legacy = raw && (raw.edits || raw.added || raw.deleted) ? raw : null;
     var out = {};
@@ -88,10 +101,57 @@
     return out;
   }
 
-  function saveStores() {
+  function plainStores(stores) {
+    var out = {};
+    COLLECTIONS.forEach(function (c) { if (!c.secret) out[c.id] = stores[c.id]; });
+    return out;
+  }
+
+  function migratePlainStores(v) {
+    var raw = readRawStores();
+    var stores = buildStores(raw);
+    var snapKeys = [];
     try {
-      var keep = {};
-      COLLECTIONS.forEach(function (c) { if (!c.secret) keep[c.id] = state.store[c.id]; });
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (k && k.indexOf(SNAP_PREFIX) === 0) snapKeys.push(k);
+      }
+    } catch (e) { /* noop */ }
+    var jobs = [v.localSet('store', plainStores(stores))];
+    snapKeys.forEach(function (k) {
+      try {
+        var d = JSON.parse(localStorage.getItem(k) || 'null');
+        if (d) jobs.push(v.localSet('snap' + k.slice(SNAP_PREFIX.length), d));
+      } catch (e) { /* noop */ }
+    });
+    return Promise.all(jobs).then(function (results) {
+      /* 암호문이 잘 쓰인 것을 확인한 뒤에야 평문을 지웁니다. */
+      if (results && results[0]) {
+        try { localStorage.removeItem(LS_KEY); } catch (e) { /* noop */ }
+        snapKeys.forEach(function (k) { try { localStorage.removeItem(k); } catch (e) { /* noop */ } });
+      }
+      return stores;
+    }, function () { return stores; });
+  }
+
+  var storeTimer = null;
+
+  function saveStores() {
+    clearTimeout(storeTimer);
+    storeTimer = setTimeout(flushStores, 180);
+  }
+
+  function flushStores() {
+    storeTimer = null;
+    var keep = plainStores(state.store);
+    var v = window.ShelfVault;
+    if (v && v.isUnlocked()) {
+      v.localSet('store', keep).then(function (ok) {
+        if (!ok) toast('이 브라우저에는 저장이 안 돼요. 통계 탭에서 데이터를 복사해 두세요.');
+      });
+      return;
+    }
+    try {
       localStorage.setItem(LS_KEY, JSON.stringify(keep));
     } catch (e) {
       toast('이 브라우저에는 저장이 안 돼요. 통계 탭에서 데이터를 복사해 두세요.');
@@ -110,34 +170,48 @@
     if (window.ShelfSync) window.ShelfSync.notifyLocalChange(id);
   }
 
-  /* 마지막으로 보던 기록을 하나 더 남겨 둡니다(인터넷이 끊겨도 비어 보이지 않게). */
+  var snapTimer = null;
+
+  /* 마지막으로 보던 기록을 하나 더 남겨 둡니다(인터넷이 끊겨도 비어 보이지 않게).
+     스냅샷도 금고 열쇠로 암호화해서만 남깁니다. */
   function saveSnapshot() {
-    COLLECTIONS.forEach(function (c) {
-      if (c.secret) return;   /* 비밀 보관함은 암호화 파일에만 남깁니다. */
-      try {
-        localStorage.setItem(SNAP_PREFIX + ':' + c.id, JSON.stringify({
-          savedAt: new Date().toISOString(),
-          items: state.items[c.id] || []
-        }));
-      } catch (e) { /* noop */ }
-    });
+    clearTimeout(snapTimer);
+    snapTimer = setTimeout(function () {
+      snapTimer = null;
+      var v = window.ShelfVault;
+      if (!v || !v.isUnlocked()) return;
+      COLLECTIONS.forEach(function (c) {
+        if (c.secret) return;
+        try {
+          v.localSet('snap:' + c.id, {
+            savedAt: new Date().toISOString(),
+            items: state.items[c.id] || []
+          });
+        } catch (e) { /* noop */ }
+      });
+    }, 600);
   }
 
   function loadSnapshot(id) {
-    if (id === 'secret') return null;
-    var keys = [SNAP_PREFIX + ':' + id];
-    if (id === 'books') keys.push(SNAP_PREFIX);   /* 예전 한 개짜리 스냅샷 */
-    for (var i = 0; i < keys.length; i++) {
-      try {
-        var d = JSON.parse(localStorage.getItem(keys[i]) || 'null');
-        if (!d) continue;
+    if (id === 'secret') return Promise.resolve(null);
+    var v = window.ShelfVault;
+    if (!v || !v.isUnlocked()) return Promise.resolve(null);
+    var names = ['snap:' + id];
+    if (id === 'books') names.push('snap:');   /* 예전 한 개짜리 스냅샷 */
+    var i = 0;
+    function next() {
+      if (i >= names.length) return Promise.resolve(null);
+      var name = names[i++];
+      return v.localGet(name).then(function (d) {
+        if (!d) return next();
         var list = d.items || d.books;
-        if (!Array.isArray(list)) continue;
+        if (!Array.isArray(list)) return next();
         var items = list.map(function (b) { return C.normalizeItem(b, coll(id)); }).filter(Boolean);
         if (items.length) return items;
-      } catch (e) { /* noop */ }
+        return next();
+      }, function () { return next(); });
     }
-    return null;
+    return next();
   }
 
   /* ---------------- 도우미 ---------------- */
@@ -253,6 +327,7 @@
   /* ---------------- 렌더 ---------------- */
 
   function renderSummary() {
+    if (state.current === 'diary') { renderDiarySummary(); return; }
     var c = current();
     var list = itemsOf();
     var starred = 0;
@@ -533,6 +608,8 @@
   /* ---------------- 화면 전환 ---------------- */
 
   function setView(view) {
+    /* '나의 하루' 달력이 열려 있으면 목록·통계 화면으로 바뀌지 않습니다. */
+    if (state.current === 'diary') return;
     state.view = view;
     var isList = view === 'list';
     el.viewList.hidden = !isList;
@@ -544,10 +621,56 @@
     window.scrollTo(0, 0);
   }
 
+  /* ---------------- 🗓️ 나의 하루 (달력 탭) ---------------- */
+
+  function renderDiarySummary() {
+    var d = window.ShelfDiary;
+    var n = d && typeof d.count === 'function' ? d.count() : 0;
+    el.summary.innerHTML = '<span class="sum-part">' + esc('🗓️ 나의 하루 · ' + n + '일 기록') + '</span>';
+  }
+
+  function openDiary() {
+    if (state.current === 'secret') lockSecret({ silent: true });
+    state.current = 'diary';
+    state.query = '';
+    state.filter = 'all';
+    state.statusFilter = 'all';
+    el.search.value = '';
+    el.searchClear.hidden = true;
+
+    Array.prototype.forEach.call(el.collectionTabs.querySelectorAll('[data-collection]'), function (btn) {
+      var on = btn.getAttribute('data-collection') === 'diary';
+      btn.classList.toggle('is-active', on);
+      btn.setAttribute('aria-selected', String(on));
+    });
+    el.app.setAttribute('data-collection', 'diary');
+    el.collectionTabs.hidden = false;
+    el.secretBar.hidden = true;
+    el.viewList.hidden = true;
+    el.viewStats.hidden = true;
+    if (el.viewDiary) el.viewDiary.hidden = false;
+    el.searchBox.hidden = true;
+    el.btnView.hidden = true;
+    el.btnAdd.hidden = true;
+    renderDiarySummary();
+    window.scrollTo(0, 0);
+    if (window.ShelfDiary) window.ShelfDiary.show();
+  }
+
+  function leaveDiary() {
+    if (el.viewDiary) el.viewDiary.hidden = true;
+    el.btnView.hidden = false;
+    el.btnAdd.hidden = false;
+    el.searchBox.hidden = false;
+    if (window.ShelfDiary) window.ShelfDiary.hide();
+  }
+
   function setCollection(id, internal) {
+    if (id === 'diary') { openDiary(); return; }
     if (!id || !C.collection(id)) return;
     /* 비밀 보관함에서 다른 탭으로 옮기면 바로 잠깁니다. */
     if (!internal && state.current === 'secret' && id !== 'secret') { lockSecret(); return; }
+    if (state.current === 'diary') leaveDiary();
     state.current = id;
     state.query = '';
     state.filter = 'all';
@@ -2730,6 +2853,27 @@
 
   function loadFromFile(id) {
     var c = coll(id);
+    var v = window.ShelfVault;
+    /* 암호문 파일(books.enc.json)을 먼저 읽고, 없으면 예전 평문 파일을 읽습니다. */
+    if (v && v.isUnlocked()) {
+      return v.readEnc(v.encName(c.file)).then(function (r) {
+        if (r && !r.missing && r.data) return r.data;
+        return v.readPlain(c.file).then(function (legacy) {
+          return legacy && !legacy.missing ? legacy.data : null;
+        });
+      }).then(function (payload) {
+        if (!payload) throw new Error('no-file');
+        var list = C.normalizeList(C.listFromPayload(payload, c), c);
+        if (c.id === 'books') list = list.filter(function (b) { return keepInCollection(b, c); });
+        state.remote[c.id] = list;
+        state.remoteLoaded[c.id] = true;
+      }).catch(function () {
+        return loadSnapshot(c.id).then(function (snap) {
+          state.remote[c.id] = snap || state.remote[c.id] || [];
+          state.remoteLoaded[c.id] = true;
+        });
+      });
+    }
     return fetch(c.file + '?t=' + Date.now(), { cache: 'no-store' })
       .then(function (res) {
         if (!res.ok) throw new Error('HTTP ' + res.status);
@@ -2742,9 +2886,10 @@
         state.remoteLoaded[c.id] = true;
       })
       .catch(function () {
-        var snap = loadSnapshot(c.id);
-        state.remote[c.id] = snap || state.remote[c.id] || [];
-        state.remoteLoaded[c.id] = true;
+        return loadSnapshot(c.id).then(function (snap) {
+          state.remote[c.id] = snap || state.remote[c.id] || [];
+          state.remoteLoaded[c.id] = true;
+        });
       });
   }
 
@@ -2766,10 +2911,17 @@
 
   var fileTimer = null;
 
+  function stopFilePolling() {
+    if (fileTimer) clearInterval(fileTimer);
+    fileTimer = null;
+  }
+
   function startFilePolling() {
     if (fileTimer) return;
     fileTimer = setInterval(function () {
       if (document.hidden) return;
+      var v = window.ShelfVault;
+      if (!v || !v.isUnlocked()) return;
       if (window.ShelfSync && window.ShelfSync.getStatus().connected) return;
       Promise.all(COLLECTIONS.filter(function (c) { return !c.secret; }).map(function (c) { return loadFromFile(c.id); })).then(function () {
         mergeAll();
@@ -2933,6 +3085,11 @@
   function bindEvents() {
     el.btnAdd.addEventListener('click', function () { openForm(null); });
     el.btnView.addEventListener('click', function () { setView(state.view === 'list' ? 'stats' : 'list'); });
+    if (el.btnLock) {
+      el.btnLock.addEventListener('click', function () {
+        if (window.ShelfVault) window.ShelfVault.lock();
+      });
+    }
     el.btnSync.addEventListener('click', openSyncModal);
     el.syncClose.addEventListener('click', function () { closeModal(el.syncModal); });
     el.syncConnect.addEventListener('click', connectSync);
@@ -3188,15 +3345,19 @@
 
   /* ---------------- 시작 ---------------- */
 
+  var appStarted = false;
+
   function init() {
     el = {
       app: $('app'),
       summary: $('summary'),
       btnAdd: $('btn-add'),
       btnView: $('btn-view'),
+      btnLock: $('btn-lock'),
       btnSync: $('btn-sync'),
       syncLabel: $('sync-label'),
       collectionTabs: $('collection-tabs'),
+      viewDiary: $('view-diary'),
       searchBox: $('search-box'),
       search: $('search'),
       searchClear: $('search-clear'),
@@ -3304,40 +3465,104 @@
       toast: $('toast')
     };
 
-    state.store = loadStores();
+    state.store = {};
     state.remote = {};
-    COLLECTIONS.forEach(function (c) {
-      state.remote[c.id] = loadSnapshot(c.id) || [];
-      state.remoteLoaded[c.id] = false;
-    });
+    COLLECTIONS.forEach(function (c) { state.remote[c.id] = []; state.remoteLoaded[c.id] = false; });
 
     bindEvents();
-    el.app.setAttribute('data-collection', state.current);
-    el.search.placeholder = current().searchPlaceholder;
-    setCollection(state.current);
-    refresh();
 
-    if (window.ShelfSync) {
-      window.ShelfSync.init({
-        getLocal: syncLocal,
-        applyItems: applySyncItems,
-        onStatus: function (s) {
-          renderSyncBadge(s);
-          renderSyncModal(s);
-        }
+    /* 첫 화면 잠금: 비밀번호를 넣어야 기록을 읽고 그리기 시작합니다. */
+    if (window.ShelfVault) {
+      window.ShelfVault.init({
+        onUnlock: startApp,
+        onLock: onLocked
       });
+    } else {
+      startApp();
     }
-    loadRemote();
-    registerSW();
+  }
 
-    if (window.ShelfSecret) {
-      window.ShelfSecret.init({
-        onUnlocked: enterSecret,
-        onRemoteItems: applySecretItems,
-        onStatus: renderSecretStatus,
-        toast: toast
-      });
-    }
+  /* 금고를 연 뒤에만 기록을 읽어 화면에 보여 줍니다. */
+  function startApp() {
+    if (appStarted) return Promise.resolve();
+    appStarted = true;
+    return loadStores().then(function (stores) {
+      state.store = stores;
+      return Promise.all(COLLECTIONS.filter(function (c) { return !c.secret; }).map(function (c) {
+        return loadSnapshot(c.id).then(function (snap) { state.remote[c.id] = snap || []; });
+      }));
+    }).then(function () {
+      el.app.hidden = false;
+      document.body.classList.remove('is-locked');
+      if (el.btnLock) el.btnLock.hidden = false;
+      el.search.placeholder = current().searchPlaceholder;
+      el.search.setAttribute('aria-label', current().searchPlaceholder);
+      setCollection(current().id);
+      refresh();
+
+      if (window.ShelfSync) {
+        window.ShelfSync.init({
+          getLocal: syncLocal,
+          applyItems: applySyncItems,
+          onStatus: function (s) {
+            renderSyncBadge(s);
+            renderSyncModal(s);
+          }
+        });
+      }
+      loadRemote();
+      registerSW();
+
+      if (window.ShelfDiary) {
+        window.ShelfDiary.init({
+          toast: toast,
+          onChange: function () { renderDiarySummary(); }
+        });
+        window.ShelfDiary.start();
+      }
+
+      if (window.ShelfSecret) {
+        window.ShelfSecret.init({
+          onUnlocked: enterSecret,
+          onRemoteItems: applySecretItems,
+          onStatus: renderSecretStatus,
+          toast: toast
+        });
+      }
+      return { ok: true };
+    }, function () { return { ok: false }; });
+  }
+
+  /* 다시 잠글 때: 메모리와 화면에서 기록을 모두 지웁니다. */
+  function onLocked() {
+    appStarted = false;
+    stopFilePolling();
+    state.store = {};
+    state.items = {};
+    state.remote = {};
+    state.remoteLoaded = {};
+    state.detailId = null;
+    state.detailColl = null;
+    state.editingId = null;
+    state.query = '';
+    state.filter = 'all';
+    state.statusFilter = 'all';
+    state.view = 'list';
+    openStack.slice().forEach(function (node) { closeModal(node); });
+    if (el.grid) el.grid.innerHTML = '';
+    if (el.chips) el.chips.innerHTML = '';
+    if (el.statusChips) el.statusChips.innerHTML = '';
+    if (el.summary) el.summary.textContent = '';
+    if (el.sampleNote) el.sampleNote.hidden = true;
+    if (el.viewList) el.viewList.hidden = true;
+    if (el.viewStats) el.viewStats.hidden = true;
+    if (el.viewDiary) el.viewDiary.hidden = true;
+    if (el.empty) el.empty.hidden = true;
+    if (el.search) el.search.value = '';
+    if (el.searchClear) el.searchClear.hidden = true;
+    if (window.ShelfSync) window.ShelfSync.stopPolling();
+    if (window.ShelfDiary) window.ShelfDiary.lock();
+    if (window.ShelfSecret && window.ShelfSecret.isUnlocked()) window.ShelfSecret.lock();
   }
 
   if (document.readyState === 'loading') {

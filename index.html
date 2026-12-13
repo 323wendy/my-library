@@ -17,7 +17,31 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body class="is-locked">
+
+<!-- 첫 화면 잠금: 비밀번호를 넣어야 기록이 열립니다. -->
+<div class="lock-screen" id="lock-screen" hidden>
+  <div class="lock-card" id="lock-card">
+    <div class="lock-emoji" id="lock-emoji" aria-hidden="true">🗂️</div>
+    <h1 class="lock-title" id="lock-title">나만의 기록</h1>
+    <p class="lock-lead" id="lock-lead">비밀번호를 넣으면 기록이 열려요.</p>
+    <form class="lock-form" id="lock-form" novalidate>
+      <div class="lock-field">
+        <input class="lock-input" id="lock-input" type="password" placeholder="비밀번호"
+          autocomplete="current-password" autocapitalize="off" spellcheck="false" enterkeyhint="go" aria-label="비밀번호">
+        <button class="lock-show" id="lock-show" type="button" aria-pressed="false">보기</button>
+      </div>
+      <div class="lock-field" id="lock-confirm-wrap" hidden>
+        <input class="lock-input" id="lock-confirm" type="password" placeholder="비밀번호 한 번 더"
+          autocomplete="new-password" aria-label="비밀번호 확인">
+      </div>
+      <p class="lock-msg" id="lock-msg" role="status" aria-live="polite" hidden></p>
+      <button class="lock-submit" id="lock-submit" type="submit">열기</button>
+    </form>
+    <p class="lock-note" id="lock-note"></p>
+    <p class="lock-hint" id="lock-hint">🔐 기록은 비밀번호로 암호화되어 저장돼요.</p>
+  </div>
+</div>
 
 <svg class="sprite" aria-hidden="true" focusable="false">
   <symbol id="i-star" viewBox="0 0 24 24">
@@ -58,12 +82,13 @@
 
     <div class="header-tools">
       <button type="button" class="tool-pill" id="btn-view" aria-pressed="false">📊 통계</button>
+      <button type="button" class="tool-pill lock-pill" id="btn-lock" hidden title="지금 잠그기">🔒 잠금</button>
       <button type="button" class="sync-pill" id="btn-sync" data-state="off" aria-label="동기화 설정 열기">
         <span class="sync-pill-label" id="sync-label">☁️ 동기화 미연결</span>
       </button>
     </div>
 
-    <nav class="tabs tabs-3" id="collection-tabs" role="tablist" aria-label="기록 종류">
+    <nav class="tabs tabs-4" id="collection-tabs" role="tablist" aria-label="기록 종류">
       <button type="button" class="tab is-active" role="tab" id="tab-books" aria-selected="true" data-collection="books">
         <span class="tab-emoji" aria-hidden="true">📚</span><span class="tab-text">독서</span>
       </button>
@@ -72,6 +97,9 @@
       </button>
       <button type="button" class="tab" role="tab" id="tab-webtoons" aria-selected="false" data-collection="webtoons">
         <span class="tab-emoji" aria-hidden="true">🖍️</span><span class="tab-text">웹툰·웹소설</span>
+      </button>
+      <button type="button" class="tab" role="tab" id="tab-diary" aria-selected="false" data-collection="diary">
+        <span class="tab-emoji" aria-hidden="true">🗓️</span><span class="tab-text">나의 하루</span>
       </button>
     </nav>
 
@@ -153,6 +181,22 @@
           <button type="button" class="btn-soft" id="btn-import">📥 데이터 불러오기</button>
         </div>
       </section>
+    </section>
+
+    <!-- 🗓️ 나의 하루 — 달력 -->
+    <section class="view" id="view-diary" role="tabpanel" aria-labelledby="tab-diary" hidden>
+      <div class="diary-bar">
+        <div class="diary-titles">
+          <h2 class="diary-title">🗓️ 나의 하루</h2>
+          <p class="diary-status" id="diary-status"></p>
+        </div>
+        <div class="year-tabs" id="diary-years" role="group" aria-label="연도 선택"></div>
+      </div>
+      <p class="diary-hint" id="diary-hint">날짜 칸을 누르면 크게 열려 펜으로 쓰거나 색칠하고, 스티커도 붙일 수 있어요.</p>
+      <div class="months" id="diary-months"></div>
+      <div class="months-foot" id="diary-sentinel">
+        <button type="button" class="diary-more" id="diary-more">다음 달 더 보기 ⌄</button>
+      </div>
     </section>
   </main>
 </div>
@@ -315,7 +359,7 @@
       <button type="button" class="icon-btn" id="sync-close" aria-label="닫기">×</button>
     </div>
     <div class="form-body sync-body">
-      <p class="sync-lead">폰과 PC에서 같은 기록을 함께 써요. 기록을 더하거나 고치면 GitHub 저장소의 <b>books.json</b> · <b>videos.json</b> · <b>webtoons.json</b>에 바로 저장되고, 다른 기기에서도 그대로 보여요.</p>
+      <p class="sync-lead">폰과 PC에서 같은 기록을 함께 써요. 기록을 더하거나 고치면 GitHub 저장소의 <b>books.enc.json</b> · <b>videos.enc.json</b> · <b>webtoons.enc.json</b>에 암호화해서 바로 저장되고, 다른 기기에서도 금고 비밀번호를 넣으면 그대로 보여요.</p>
 
       <div class="sync-status" id="sync-status-card">
         <span class="sync-dot" id="sync-dot" data-state="off" aria-hidden="true"></span>
@@ -348,8 +392,8 @@
           <li>다른 기기에서도 한 번만 같은 방법으로 연결하면, 그때부터는 양쪽이 자동으로 맞춰져요.</li>
         </ol>
         <p>토큰을 끊고 싶으면 <b>연결 해제</b>를 누르면 돼요. 기록은 이 기기에 그대로 남아요.</p>
-        <p>이 저장소는 공개 저장소라, 올린 기록(제목·한 줄 평·문구)은 누구나 볼 수 있어요. 공개하고 싶지 않으면 비공개 저장소를 하나 만들어 위 <b>저장소</b> 칸에 그 이름을 적으면 돼요.</p>
-        <p>🔐 비밀 보관함(웹툰·웹소설 탭의 작은 장식으로 들어가요)은 같은 저장소의 <b>secret-webtoons.json</b>에 비밀번호로 암호화해서 따로 저장해요. 공개 저장소여도 보관함 내용은 알아볼 수 없어요.</p>
+        <p>기록은 전부 금고 비밀번호로 암호화해서 올라가요. 저장소가 공개여도 제목·감상·문구를 알아볼 수 없어요. 처음 연결할 때는 예전 평문 파일(books.json 등)을 읽어 와서 암호문으로 한 번 옮겨 담습니다.</p>
+        <p>🔐 비밀 보관함(웹툰·웹소설 탭의 작은 장식으로 들어가요)은 같은 저장소의 <b>secret-webtoons.json</b>에 4자리 비밀번호로 한 번 더 암호화해 따로 저장해요.</p>
       </details>
     </div>
     <div class="sheet-actions sync-actions">
@@ -415,9 +459,43 @@
   </div>
 </div>
 
+<!-- 🗓️ 나의 하루 — 날짜 확대 편집 -->
+<div class="modal" id="diary-modal" hidden>
+  <div class="sheet full diary-sheet" role="dialog" aria-modal="true" aria-labelledby="diary-heading">
+    <div class="sheet-head diary-head">
+      <h2 id="diary-heading">오늘</h2>
+      <button type="button" class="icon-btn" id="diary-close" aria-label="닫기">×</button>
+    </div>
+    <div class="diary-tools">
+      <div class="diary-colors" id="diary-colors" role="group" aria-label="펜 색"></div>
+      <div class="diary-toolrow">
+        <div class="diary-widths" id="diary-widths" role="group" aria-label="펜 굵기"></div>
+        <button type="button" class="diary-tool" id="diary-eraser" aria-pressed="false">🧽 지우개</button>
+        <button type="button" class="diary-tool" id="diary-undo">↩︎ 되돌리기</button>
+        <button type="button" class="diary-tool icon" id="diary-clear" aria-label="그림 전체 지우기" title="그림 전체 지우기">🗑</button>
+      </div>
+    </div>
+    <div class="diary-scroll">
+      <div class="diary-board" id="diary-board">
+        <canvas id="diary-canvas" width="800" height="560"></canvas>
+        <div class="diary-layer" id="diary-layer"></div>
+      </div>
+      <div class="diary-tray" id="diary-tray" role="group" aria-label="스티커 붙이기"></div>
+      <label class="diary-textlabel" for="diary-text">자판 기록</label>
+      <textarea class="input diary-textarea" id="diary-text" rows="3" placeholder="오늘은 어떤 하루였나요?"></textarea>
+    </div>
+    <div class="sheet-actions">
+      <button type="button" class="btn-soft" id="diary-cancel">취소</button>
+      <button type="button" class="btn-primary wide" id="diary-save">저장</button>
+    </div>
+  </div>
+</div>
+
 <script src="core.js"></script>
+<script src="vault.js"></script>
 <script src="sync.js"></script>
 <script src="secret.js"></script>
+<script src="diary.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

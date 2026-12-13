@@ -186,38 +186,41 @@
     });
   }
 
-  /* 저장소의 JSON 파일을 읽어 옵니다. 파일이 없으면 sha 없이 돌려줍니다. */
+  /* 저장소에는 암호문 파일(books.enc.json …)만 올립니다.
+     열쇠는 메모리에만 있고, 내용은 금고(ShelfVault)가 암호화/복호화합니다. */
+  function vault() { return root.ShelfVault; }
+
+  function encFile(c) {
+    var v = vault();
+    return v && typeof v.encName === 'function' ? v.encName(c.file) : c.file;
+  }
+
+  /* 저장소의 암호문 파일을 받아 이 기기 열쇠로 풀어 옵니다.
+     아직 암호문이 없으면 예전 평문 파일을 읽어 와 처음 암호화로 옮길 수 있게 합니다. */
   function getRemote(id) {
     var c = coll(id);
-    var url = filePath(c.file) + '?ref=' + encodeURIComponent(st.branch) + '&_=' + Date.now();
-    return request('GET', url).then(function (data) {
-      var text = '';
-      if (data && data.content) {
-        try { text = C.base64ToUtf8(data.content); } catch (e) { text = ''; }
+    var v = vault();
+    if (!v || !v.isUnlocked()) return Promise.reject(new Error('금고 잠금을 먼저 풀어 주세요.'));
+    return v.readEnc(encFile(c)).then(function (r) {
+      if (r && !r.missing && r.data) {
+        var items = C.normalizeList(C.listFromPayload(r.data, c), c);
+        return { items: items, books: items, sha: r.sha || null, text: '' };
       }
-      var items = [];
-      if (text) {
-        try {
-          var parsed = JSON.parse(text);
-          items = C.normalizeList(C.listFromPayload(parsed, c), c);
-        } catch (e) { items = []; }
-      }
-      return { items: items, books: items, sha: (data && data.sha) || null, text: text };
-    }, function (err) {
-      if (err.status === 404) return { items: [], books: [], sha: null, text: '', missing: true };
-      throw err;
+      return v.readPlain(c.file).then(function (legacy) {
+        if (!legacy || legacy.missing || !legacy.data) {
+          return { items: [], books: [], sha: null, text: '' };
+        }
+        var items = C.normalizeList(C.listFromPayload(legacy.data, c), c);
+        return { items: items, books: items, sha: null, text: '', legacy: true };
+      });
     });
   }
 
-  function putRemote(id, text, sha, message) {
+  function putRemote(id, payload, sha, message) {
     var c = coll(id);
-    var body = {
-      message: message,
-      content: C.utf8ToBase64(text),
-      branch: st.branch
-    };
-    if (sha) body.sha = sha;
-    return request('PUT', filePath(c.file), body);
+    var v = vault();
+    if (!v || !v.isUnlocked()) return Promise.reject(new Error('금고 잠금을 먼저 풀어 주세요.'));
+    return v.writeEnc(encFile(c), payload, sha, message);
   }
 
   function commitMessage(id, count, reason) {
@@ -314,8 +317,8 @@
 
   function upload(id, items, sha, retries, deleted, reason) {
     var fs = fileState(id);
-    var text = C.payloadFor(coll(id), items);
-    return putRemote(id, text, sha, commitMessage(id, items.length, reason)).then(function (res) {
+    var payload = C.payloadObjectFor(coll(id), items);
+    return putRemote(id, payload, sha, commitMessage(id, items.length, reason)).then(function (res) {
       fs.sha = (res && res.content && res.content.sha) || fs.sha;
       fs.fingerprint = C.itemsFingerprint(items, id);
       st.lastPullAt = Date.now();
@@ -373,6 +376,11 @@
     if (!st.token) {
       setPhase('off', '');
       return Promise.resolve({ ok: false, reason: 'no-token' });
+    }
+    var v = vault();
+    if (!v || !v.isUnlocked()) {
+      setPhase('off', '');
+      return Promise.resolve({ ok: false, reason: 'locked' });
     }
     if (st.syncing) return st.syncing;
     setPhase('syncing', '최신 기록을 확인하고 있어요.');
@@ -453,6 +461,11 @@
         var err = new Error('이 토큰으로는 저장소에 쓸 수 없어요. 토큰 권한(repo)을 확인해 주세요.');
         err.status = 403;
         throw err;
+      }
+      /* 금고 머리말(vault.enc.json)이 저장소에 없으면 올려 둡니다(다른 기기가 같은 비밀번호를 쓸 수 있게). */
+      var v = vault();
+      if (v && typeof v.ensureRemoteHeader === 'function') {
+        return v.ensureRemoteHeader().then(function () { return syncAll('connect'); });
       }
       return syncAll('connect');
     }).then(function (r) {
