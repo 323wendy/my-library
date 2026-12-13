@@ -1751,6 +1751,7 @@ dayId, qid) { return 'review_' + dayId + '_' + qid; }
     s.registerExtra('english', {
       label: '영어',
       count: function () {
+        if (!state.started) return null;
         var n = 0;
         Object.keys(state.doc.done).forEach(function (k) {
           if (state.doc.done[k] && state.doc.done[k].done) n++;
@@ -2016,6 +2017,7 @@ dayId, qid) { return 'review_' + dayId + '_' + qid; }
 
   root.ShelfEnglish = {
     init: function (h) { hooks = h || {}; },
+    registerSync: registerSync,
     start: start,
     show: show,
     hide: hide,

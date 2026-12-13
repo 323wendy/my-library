@@ -3569,6 +3569,7 @@
             }
           }
         });
+        if (typeof window.ShelfEnglish.registerSync === 'function') window.ShelfEnglish.registerSync();
       }
 
       if (window.ShelfSecret) {
