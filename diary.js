@@ -920,8 +920,8 @@
         + '<button type="button" class="dstk-step" data-stk-step="-1" aria-label="스티커 작게" title="작게">−</button>'
         + '<span class="dstk-pct" aria-hidden="true">' + scaleLabel(sc) + '</span>'
         + '<button type="button" class="dstk-step" data-stk-step="1" aria-label="스티커 크게" title="크게">+</button>'
-        + '<button type="button" class="dstk-handle" data-stk-handle="1" aria-label="끌어서 스티커 크기 조절" title="끌어서 크기 조절">↘</button>'
         + '</span>'
+        + '<button type="button" class="dstk-handle" data-stk-handle="1" aria-label="끌어서 스티커 크기 조절" title="끌어서 크기 조절">↘</button>'
         + '</div>';
     }).join('');
     els.layer.innerHTML = html;

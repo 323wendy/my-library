@@ -2506,12 +2506,14 @@ body.is-locked .app { display: none !important; }
 }
 .dstk-item.is-selected .dstk-del { display: grid; }
 
-/* 스티커 크기 — 선택하면 오른쪽 아래 모서리에 ↘ 손잡이와 −/%/+ 가 나옵니다.
+/* 스티커 크기 — 선택하면 오른쪽 아래 모서리에 ↘ 손잡이,
+   그 아래에는 −/%/+ 가 나옵니다(스티커 그림을 가리지 않게).
    손가락·S펜으로도 누르기 쉽게 −/+는 24px, 손잡이는 28px 터치 영역입니다. */
 .dstk-size {
   position: absolute;
-  right: -14px;
-  bottom: -14px;
+  left: 50%;
+  top: 100%;
+  transform: translate(-50%, 6px);
   display: none;
   align-items: center;
   gap: 3px;
@@ -2546,7 +2548,10 @@ body.is-locked .app { display: none !important; }
   pointer-events: none;
 }
 .dstk-handle {
-  display: grid;
+  position: absolute;
+  right: -14px;
+  bottom: -14px;
+  display: none;
   place-items: center;
   width: 28px;
   height: 28px;
@@ -2561,6 +2566,7 @@ body.is-locked .app { display: none !important; }
   touch-action: none;
   box-shadow: 0 1px 3px rgba(120, 96, 84, .28);
 }
+.dstk-item.is-selected .dstk-handle { display: grid; }
 
 /* 스티커 버튼 하나 + 눌렀을 때 열리는 고르기 패널 */
 .diary-stkbar {
