@@ -1183,16 +1183,30 @@
     renderStickers();
   }
 
+  /* 새 스티커 자리 — 날짜 숫자(좌상단)를 가리지 않도록 보드 가운데부터 놓고,
+     9개를 넘으면 예전처럼 5칸 × 4줄로 이어 붙입니다. */
+  var STK_SPOTS = [
+    [0.5, 0.5], [0.3, 0.4], [0.7, 0.4], [0.3, 0.68], [0.7, 0.68],
+    [0.5, 0.26], [0.5, 0.74], [0.18, 0.54], [0.82, 0.54]
+  ];
+
   function addSticker(kind) {
-    /* 붙인 스티커가 서로 겹치지 않게 5칸 × 4줄 자리에 차례로 놓습니다. */
+    /* 붙인 스티커가 서로 겹치지 않게 차례로 놓습니다. */
     var i = ed.stickers.length;
-    var col = i % 5;
-    var row = Math.floor(i / 5) % 4;
+    var x, y;
+    if (i < STK_SPOTS.length) {
+      x = STK_SPOTS[i][0];
+      y = STK_SPOTS[i][1];
+    } else {
+      var j = i - STK_SPOTS.length;
+      x = 0.16 + (j % 5) * 0.17;
+      y = 0.16 + (Math.floor(j / 5) % 4) * 0.22;
+    }
     ed.stickers.push({
       id: 's' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5),
       kind: kind,
-      x: 0.16 + col * 0.17,
-      y: 0.16 + row * 0.22,
+      x: x,
+      y: y,
       scale: 1
     });
     ed.dirty = true;
