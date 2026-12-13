@@ -2758,7 +2758,7 @@
 
   function cacheEls() {
     var map = {
-      app: 'app', summary: 'summary', btnSettings: 'btn-settings', accountChips: 'account-chips', tabs: 'tabs',
+      app: 'app', summary: 'summary', status: 'status', btnSettings: 'btn-settings', accountChips: 'account-chips', tabs: 'tabs',
       viewAssets: 'view-assets', viewTrades: 'view-trades', viewCash: 'view-cash', viewExchange: 'view-exchange', viewPnl: 'view-pnl',
       viewDividend: 'view-dividend',
       heroCard: 'hero-card', heroAsOf: 'hero-asof', heroTotal: 'hero-total', heroDeposit: 'hero-deposit',
