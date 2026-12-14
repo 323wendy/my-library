@@ -1,6 +1,6 @@
 {
-  "version": 10,
-  "updatedAt": "2026-12-14",
+  "version": 11,
+  "updatedAt": "2026-12-15",
   "source": "매일 영어 학습 (문장확장 Unit 1~3 + 주아쌤 소리튜닝 Day 1~)",
   "days": [
     {
@@ -1418,6 +1418,104 @@
           ],
           "point": "`believe it or not`은 '믿기 힘들겠지만 / 안 믿을지 모르겠지만' 뜻으로 회화에서 자주 쓰이는 덩어리예요. `It's true, believe it or not.`처럼 바로 응용해 보세요.",
           "answer": "It's actually a men's suit, believe it or not."
+        }
+      ]
+    },
+    {
+      "id": "day12",
+      "day": 12,
+      "unit": "소리튜닝 Day 9",
+      "date": "2026-12-15",
+      "videoUrl": "https://www.youtube.com/watch?v=mwMVioImAGQ&list=PLJv1Fpdyo3rb1igDgMGZnSJUprVb9MtmU&index=11",
+      "videoTitle": "영어 소리튜닝 프로젝트 Day 9 (New Version)",
+      "videoDuration": "17:54",
+      "title": "소리튜닝 Day 9 · 기능어 립싱크 · get through 연음 · handle 강세",
+      "goal": "기능어는 처음에 립싱크처럼 힘을 빼고 내용어만 터뜨리며, get through의 목구멍 끊기와 handle 강세 리듬으로 다섯 문장을 원어민처럼 연결한다.",
+      "exercises": [
+        {
+          "id": "st-day9-1",
+          "no": "문장 1",
+          "ko": "그건 10점이야(최고 수치야).",
+          "hints": [
+            {
+              "label": "돼지꼬리 소리(That's)",
+              "text": "`th`는 혀끝을 윗니·아랫니 사이에 살짝 내밀어 목울림으로 내고, `a`는 크게 내지 말고 흘려요."
+            },
+            {
+              "label": "강세(ten)",
+              "text": "`ten`의 `t`는 숨을 모아 촛불 끄듯 강하게 터뜨리고, 뒤의 `n`까지 또렷하게 마무리해요."
+            }
+          ],
+          "point": "`That's a`는 힘을 빼서 한 덩어리로 흘리고, 핵심 정보인 숫자 `ten`만 제대로 터뜨려 줍니다.",
+          "answer": "That's a ten."
+        },
+        {
+          "id": "st-day9-2",
+          "no": "문장 2",
+          "ko": "그건 1점이야.",
+          "hints": [
+            {
+              "label": "모음 연결(That's a)",
+              "text": "앞의 `s`와 `a`가 붙어 '대처'처럼 자연스럽게 넘겨요."
+            },
+            {
+              "label": "W 발성(one)",
+              "text": "`one`은 한국어 '원'이 아니라 입술을 동그랗게 오므렸다 펴며 `w` 소리를 확실히 살려 '우언'으로 내요."
+            }
+          ],
+          "point": "기능어 `That's a`는 최소한의 입 모양만 남기고, `one`에 리듬과 강세를 실어 대비를 줘요.",
+          "answer": "That's a one."
+        },
+        {
+          "id": "st-day9-3",
+          "no": "문장 3",
+          "ko": "응, 너 그거 이겨 낼 수 있어.",
+          "hints": [
+            {
+              "label": "기능어(you can)",
+              "text": "`you can`은 '유 캔'으로 또렷이 읽지 말고 둘 다 슈아(/ə/)로 힘을 빼 '여큰'처럼 빠르게 흘려요."
+            },
+            {
+              "label": "끊기와 연음(get through it)",
+              "text": "`get`의 `t`는 목구멍에서 호흡을 잠깐 멈춰 끊어 주고 바로 `th`로 넘겨 '게-쓰루'로 잇고, `through it`은 입술 모양을 유지한 채 `w`가 스치듯 '쓰루잇'으로 연결해요."
+            }
+          ],
+          "point": "`get through`는 '힘든 상황을 처음부터 끝까지 통과해 이겨 내다·극복하다'라는 미드 최빈출 표현이에요. `I'm gonna get through this`처럼 응용해 보세요.",
+          "answer": "Yeah, you can get through it."
+        },
+        {
+          "id": "st-day9-4",
+          "no": "문장 4",
+          "ko": "넌 그 정도는 감당할 수 있어.",
+          "hints": [
+            {
+              "label": "기능어(You can)",
+              "text": "처음 연습할 땐 `You can`을 립싱크하듯 거의 소리 없이 넘기고 `handle`에 에너지를 모아요."
+            },
+            {
+              "label": "강세와 끝소리(handle that one)",
+              "text": "`handle` 첫 음절(`han`)에 강세를 주고, `that`의 `t`는 스톱사운드로 끊은 뒤 `one`을 '우언'으로 또렷하게 받아요."
+            }
+          ],
+          "point": "`handle`은 '감당하다·처리하다' 뜻으로 회화에서 정말 자주 써요. 기능어를 뭉갤수록 `handle`과 `one`이 살아납니다.",
+          "answer": "You can handle that one."
+        },
+        {
+          "id": "st-day9-5",
+          "no": "문장 5",
+          "ko": "나 그건 감당할 수 있어.",
+          "hints": [
+            {
+              "label": "리듬(I can handle)",
+              "text": "`I can`을 짧고 낮게 흘리고 `handle`에서 바로 박자를 타며 터뜨려요."
+            },
+            {
+              "label": "마무리(that)",
+              "text": "`th`로 혀를 살짝 내민 뒤 `that`의 `t`는 굳이 터뜨리지 않고 멈춤으로 끝내도 자연스러워요."
+            }
+          ],
+          "point": "슬로우 속도로 입 모양과 끊기 위치를 잡은 뒤, 조금씩 속도를 올려 한 호흡으로 연결해 보세요.",
+          "answer": "I can handle that."
         }
       ]
     }
