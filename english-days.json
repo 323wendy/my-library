@@ -1,6 +1,6 @@
 {
-  "version": 12,
-  "updatedAt": "2026-12-15",
+  "version": 13,
+  "updatedAt": "2026-12-16",
   "source": "매일 영어 학습 (문장확장 Unit 1~3 + 주아쌤 소리튜닝 Day 1~)",
   "days": [
     {
@@ -1565,6 +1565,106 @@
           "point": "슬로우 속도로 입 모양과 끊기 위치를 잡은 뒤, 조금씩 속도를 올려 한 호흡으로 연결해 보세요.",
           "grammar": "조동사 `can` 뒤에 동사원형 `handle`을 써서 '나는 ~을 감당할 수 있다'라는 뜻을 만들어요. `that`은 이미 나온 일을 가리키는 지시대명사로 목적어 자리에 와요. 주어가 바뀌어도 `can`과 동사원형 모양은 그대로예요.",
           "answer": "I can handle that."
+        }
+      ]
+    },
+    {
+      "id": "day13",
+      "day": 13,
+      "unit": "소리튜닝 Day 10",
+      "date": "2026-12-16",
+      "title": "소리튜닝 Day 10 · in a way · h 탈락 · thought I'd 축약",
+      "goal": "감정에 따라 기능어(you)도 뱉어 리듬을 타고, h 탈락(bringing him in here)과 thought I'd 연음·스톱사운드를 살려 다섯 문장을 원어민 호흡으로 말한다.",
+      "videoUrl": "https://www.youtube.com/watch?v=BW7nD6aewaQ&list=PLJv1Fpdyo3rb1igDgMGZnSJUprVb9MtmU&index=12",
+      "videoTitle": "영어 소리튜닝 프로젝트 Day 10 (New Version)",
+      "videoDuration": "19:15",
+      "exercises": [
+        {
+          "id": "st-day10-1",
+          "no": "문장 1",
+          "ko": "네가 어떤 면에서는 날 배신한 것 같은 기분이 들어.",
+          "hints": [
+            {
+              "label": "리듬과 강세(feel · you · betrayed · way)",
+              "text": "`feel`, `you`(원망·강조 감정!), `betrayed`, `way` 네 박자 내용어만 툭툭 뱉고 앞뒤 기능어(`I`, `like`, `me in a`)는 한 호흡으로 이어 주세요."
+            },
+            {
+              "label": "발음 포인트(y · tr · d 스톱사운드)",
+              "text": "`you`는 스마일 상태에서 혀끝으로 아랫니 안쪽을 꾹 눌러 탁하고 탄력 있는 `y` 소리를 내고, `betrayed`는 `tr`을 '츄'처럼 내며 끝 `d`는 터뜨리지 않고 스톱사운드로 멈춘 뒤 `me in a way`를 한 덩어리로 흘려요."
+            }
+          ],
+          "point": "`in a way`는 '어떤 면에서는', `in the way`는 '가는 길을 방해하는', `on the way`는 '가는 길에'로 관사·전치사 하나에 뜻이 완전히 갈려요.",
+          "grammar": "`feel like + 주어 + 동사`는 '마치 ~인 것 같은 기분이 들다'라는 뜻으로, 사실이 아니라 내 느낌을 전할 때 써요. `betrayed`는 과거형 타동사로 목적어 `me`를 바로 받고, 뒤에 부사구 `in a way`('어떤 면에서는')가 덧붙어요.",
+          "answer": "I feel like you betrayed me in a way."
+        },
+        {
+          "id": "st-day10-2",
+          "no": "문장 2",
+          "ko": "그를 여기로 데리고 오다니.",
+          "hints": [
+            {
+              "label": "h 탈락(him in here)",
+              "text": "빨리 말할 때는 `him`의 `h`가 힘 빠져 떨어지고 앞 `bringing`의 `ng`와 이어져 '브링잉임인히어'처럼 뭉개져 들려요."
+            },
+            {
+              "label": "핵심 강세(bringing · here)",
+              "text": "가운데 기능어 뭉침에 당황하지 말고 `bringing`과 마지막 `here` 두 군데에만 무게를 실어 한 호흡으로 넘겨요."
+            }
+          ],
+          "point": "`him`·`her`·`them`처럼 문장 중간의 대명사는 첫소리 `h/th`가 자주 탈락해 앞 단어와 붙어 버립니다. 입에서 먼저 뭉개 보면 귀에도 바로 들리기 시작해요.",
+          "grammar": "`bring + 사람 + in here`는 '누군가를 이 안으로 데리고 오다'라는 뜻이에요. 앞 문장에 이어 분사(`Bringing ~`)만으로 '~을 데려오다니'처럼 앞선 행동에 대한 어이없음·감정을 이어 말할 수 있어요.",
+          "answer": "Bringing him in here."
+        },
+        {
+          "id": "st-day10-3",
+          "no": "그건 전혀 공평하지 않아(말도 안 돼).",
+          "hints": [
+            {
+              "label": "끊기와 스톱사운드(It's not fair)",
+              "text": "`not`의 `t`는 뒤에 자음 `f`가 오므로 터뜨리지 않고 입천장에서 멈춘 뒤, `fair`의 `f` 바람을 살짝 빼 주세요."
+            },
+            {
+              "label": "연음(fair at all)",
+              "text": "`fair`의 `r` 소리가 뒤 모음 `at all`로 자연스럽게 넘어가 '훼어래롤'처럼 한 번에 이어져요."
+            }
+          ],
+          "point": "`not ~ at all`은 '전혀 ~이 아니다'라는 강조 표현으로, 일상에서 '완전 말도 안 돼!' 할 때 아주 자주 쓰여요.",
+          "grammar": "`It's not fair`('공평하지 않다') 끝에 `at all`을 붙이면 부정문을 '전혀 ~하지 않다'로 강하게 강조해 줘요. `It's`는 `It is`의 축약형이고 `fair`는 보어 자리의 형용사예요.",
+          "answer": "It's not fair at all."
+        },
+        {
+          "id": "st-day10-4",
+          "no": "난 그냥 애들을 데려왔을 거라고 생각했지.",
+          "hints": [
+            {
+              "label": "플랩 연음(thought I'd)",
+              "text": "`thought`의 끝 `t`가 뒤 모음 `I'd`와 만나 가볍게 튕겨 '쏘라읻'처럼 짧게 넘어가고, `I'd`의 `d`는 뒤 `b`(`bring`) 앞에서 스톱사운드로 살짝 끊어져요."
+            },
+            {
+              "label": "리듬과 끝소리(kids)",
+              "text": "`I'd`는 `I would`의 축약형이에요. `kids`는 `d`+`s`를 세게 끊지 말고 입천장 쪽에서 뭉개듯 '키즈'로 부드럽게 마무리해요."
+            }
+          ],
+          "point": "과거 시점에서 '~할 거라고 생각했어'라고 말할 때 `I thought I'd ~` 덩어리를 입에 붙여 두면 회화 속도가 확 빨라져요.",
+          "grammar": "`thought` 뒤에 접속사 `that`이 생략되고, `I'd(= I would) + 동사원형`이 이어져 과거 시점에서 본 미래 예측('~할 거라고 생각했다')을 나타내요. `just`는 '그냥'이라는 느낌을 살짝 더해 주는 부사예요.",
+          "answer": "I just, I thought I'd bring the kids."
+        },
+        {
+          "id": "st-day10-5",
+          "no": "응, 좋아, 그럼 정말 좋겠네.",
+          "hints": [
+            {
+              "label": "이중모음과 Y 반자음(Yeah · okay)",
+              "text": "`Yeah`는 혀끝을 아랫니에 대고 '예아'로, `okay`는 '오'보다 끝의 '에이' 이중모음을 살려 넘겨요."
+            },
+            {
+              "label": "조동사 축약과 끊기(that would be nice)",
+              "text": "`that` 끝에서 한 번 툭 끊어 준 뒤 `would`의 `w` 입모양만 살짝 살려 '대-우비 나이스'처럼 뭉개서 연결해요."
+            }
+          ],
+          "point": "상대 제안이나 말에 가볍게 맞장구칠 때 `That would be nice`를 한 단어처럼 굴리는 리듬을 연습해 보세요.",
+          "grammar": "`That would be nice.`는 상대의 제안이나 앞으로 일어날 일을 가정하며 '그럼 좋겠다'라고 호응하는 표현이에요. `would`는 '그렇게 된다면 ~할 것이다'라는 가정·완곡한 어감을 줍니다.",
+          "answer": "Yeah, okay, that would be nice."
         }
       ]
     }
