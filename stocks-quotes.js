@@ -402,8 +402,9 @@
       krCount: kr.length,
       usCount: us.length,
       extra: Object.keys(fetching).filter(function (k) { return !wanted[k]; }),
-      maCount: maCount({ prices: prices })
+      maCount: 0
     };
+    quote.maCount = maCount(quote);
     save(quote);
     return quote;
   }
