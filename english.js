@@ -889,7 +889,7 @@ dayId, qid) { return 'review_' + dayId + '_' + qid; }
   }
 
   /* 정답을 펼쳤을 때: 내 답과 모범 답안에서 서로 다른 낱말을 짚어 주고,
-     그 문항의 포인트(q.point)를 아래에 붙여요. 판정·평가 문구는 넣지 않습니다. */
+     그 문항의 포인트(q.point)와 문법 설명(q.grammar)을 아래에 붙여요. 판정·평가 문구는 넣지 않습니다. */
   function compareAnswer(text, cmp, answer, q) {
     var mine = String(text || '').trim();
     var box = cmp.parentNode;
@@ -897,21 +897,29 @@ dayId, qid) { return 'review_' + dayId + '_' + qid; }
     /* 비교 줄이 뜨면 위쪽 모범 답안 한 줄은 겹치므로 숨겨요(cmp-only). */
     if (box && box.classList) box.classList.remove('cmp-only');
     var point = (q && q.point) ? String(q.point) : '';
+    var grammar = (q && q.grammar) ? String(q.grammar) : '';
     if (!answer) {
-      cmp.hidden = true;
+      if (grammar) {
+        cmp.className = 'cmp';
+        cmp.hidden = false;
+        appendGrammar(cmp, grammar);
+      } else {
+        cmp.hidden = true;
+      }
       return;
     }
     if (!mine) {
-      /* 내 답이 비어 있으면 비교 없이 위 모범 답안 + 포인트만 보여 줘요. */
+      /* 내 답이 비어 있으면 비교 없이 위 모범 답안 + 포인트 + 문법 설명만 보여 줘요. */
       cmp.className = 'cmp';
       if (point) appendPoint(cmp, point);
-      else cmp.hidden = true;
+      if (grammar) appendGrammar(cmp, grammar);
+      if (!point && !grammar) cmp.hidden = true;
       return;
     }
     var d = tokenDiff(mine, answer);
     var same = d.keepMine.every(Boolean) && d.keepModel.every(Boolean);
 
-    if (same && !point) {
+    if (same && !point && !grammar) {
       cmp.hidden = true;
       return;
     }
@@ -934,6 +942,7 @@ dayId, qid) { return 'review_' + dayId + '_' + qid; }
     }
 
     appendPoint(cmp, point);
+    appendGrammar(cmp, grammar);
   }
 
   /* 비교 영역 아래에 그 문항의 포인트를 붙여요. 포인트가 없으면 아무것도 넣지 않아요. */
@@ -944,6 +953,18 @@ dayId, qid) { return 'review_' + dayId + '_' + qid; }
     cmp.appendChild(note);
     note.appendChild(el('b', '', '포인트 '));
     note.appendChild(rich(point));
+  }
+
+  /* 모범 답안 아래에 그 문장의 문법 설명을 붙여요. 설명이 없으면 아무것도 넣지 않아요. */
+  function appendGrammar(cmp, grammar) {
+    if (!grammar) return;
+    cmp.hidden = false;
+    var box = el('div', 'cmp-grammar');
+    box.appendChild(el('b', 'grammar-label', '📖 문법 설명'));
+    var body = el('p', 'grammar-text');
+    body.appendChild(rich(grammar));
+    box.appendChild(body);
+    cmp.appendChild(box);
   }
 
   function buildQuestion(day, q, kind) {

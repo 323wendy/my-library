@@ -1116,6 +1116,45 @@
   font-weight: 700;
   overflow-wrap: anywhere;
 }
+/* 문법 설명 — 모범 답안·비교 아래에 붙는 별도 박스 (포인트와 색을 달리해 구분) */
+#view-english .cmp-grammar {
+  margin: 7px 0 0;
+  padding: 6px 8px 7px;
+  border-radius: 8px;
+  border: 1px solid #e8e2f4;
+  background: #f8f5ff;
+  animation: answer-in .18s ease;
+}
+#view-english .cmp-grammar:first-child { margin-top: 0; }
+#view-english .cmp-grammar .grammar-label {
+  display: block;
+  margin: 0 0 3px;
+  font-size: 9.6px;
+  font-weight: 900;
+  letter-spacing: .2px;
+  line-height: 1.4;
+  color: var(--accent-ink);
+}
+#view-english .cmp-grammar .grammar-text {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.62;
+  letter-spacing: -.1px;
+  color: #3d3757;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+#view-english .cmp-grammar .grammar-text code {
+  padding: 1px 4px;
+  border-radius: 5px;
+  background: #efe9fb;
+  color: #584a8f;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: .93em;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
 #view-english .finish-card {
   display: flex;
   align-items: center;
