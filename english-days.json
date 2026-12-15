@@ -83,7 +83,7 @@
             }
           ],
           "point": "3인칭 단수 주어(she) → 일반동사에 -s. 목적 덩어리는 문장 맨 끝에.",
-          "grammar": "주어가 3인칭 단수(`she`)라서 동사에 `-s`를 붙여 `reads`로 써요. 목적어(`books`) 뒤에 장소 `at the cafe` → 빈도 `every weekend` → 목적 `to relieve stress` 순으로 붙여 '무엇을 → 어디서 → 언제 → 왜' 순서를 만들어요. `to + 동사원형`은 '~하려고'라는 목적을 나타내요.",
+          "grammar": "뼈대는 `주어 + 동사 + 목적어`(`She reads books`)이고, 뒤에 장소 → 빈도 → 목적을 차례로 붙여요. `to + 동사원형`은 '~하려고'라는 목적을 나타내는 덩어리로, 문장 끝에 두면 '무엇을 하려고'가 분명해져요. 영어는 '누가 무엇을 → 어디서 → 언제 → 왜' 순으로 덩어리를 늘어놓는 편이에요.",
           "answer": "She reads books at the cafe every weekend to relieve stress."
         },
         {
@@ -111,7 +111,7 @@
             }
           ],
           "point": "have의 3인칭 단수는 has. `no matter how + 형용사 + 주어 + be동사` 구조는 문장 끝이나 문장 앞에 올 수 있어요.",
-          "grammar": "주어 `he`가 3인칭 단수라 `have` 대신 `has`를 써요. 빈도부사 `always`는 일반동사 앞에 들어가요. `no matter how busy he is`는 '아무리 ~해도'라는 양보 덩어리로, `how` 뒤에 형용사 → 주어 → 동사 순서를 지켜요.",
+          "grammar": "뼈대는 `He always has lunch on time`이고, 뒤에 양보절 `no matter how busy he is`를 붙였어요. 양보절은 `how` 뒤에 형용사 → 주어 → 동사 순서를 지키고, 이 절을 지워도 앞 문장은 온전해요. 이렇게 덧붙이는 절은 문장 끝에 두면 본말이 앞에 남아 읽기 쉬워요.",
           "answer": "He always has lunch on time no matter how busy he is."
         },
         {
@@ -149,7 +149,7 @@
             }
           ],
           "point": "오늘 배운 덩어리 4개를 한 문장에 모두 붙여 보기. 목적 뒤에 양보절을 붙여요.",
-          "grammar": "`I drink`로 뼈대를 세우고 목적어 · 장소 · 시간을 차례로 붙인 뒤, 맨 끝에 목적(`to wake up`)과 양보(`no matter how tired I am`)를 이어요. `wake up`처럼 동사 + 부사로 된 구동사는 목적어 없이도 한 덩어리로 써요. 양보절 안의 `be동사`는 주어에 맞춰 `I am`, `he is`처럼 바꿔요.",
+          "grammar": "긴 문장이지만 뼈대는 `I drink coffee` 하나이고, 목적어 뒤에 장소 → 시간 → 목적 → 양보를 차례로 붙인 구조예요. `wake up`처럼 동사 + 부사로 된 구동사는 목적어 없이 한 덩어리로 써요. 양보절 안의 be동사는 주어에 맞춰 `I am`, `he is`처럼 바꿔요.",
           "answer": "I drink coffee at the table every morning to wake up no matter how tired I am."
         }
       ],
@@ -294,7 +294,7 @@
             }
           ],
           "point": "have의 과거형은 had, finish의 과거형은 finished. after + 주어 + 동사 형태로 시간절을 이어 줘요.",
-          "grammar": "과거 일이라 동사를 모두 과거형(`had`, `finished`)으로 맞춰요. `after` 뒤에는 `주어 + 동사`가 통째로 와서 '~한 후에'라는 시간절을 만들어요. `near home`처럼 `home`은 관사 없이 전치사 뒤에 바로 붙여 '집 근처'라고 말해요.",
+          "grammar": "뼈대는 `She had dinner`라는 과거 문장이고, `after`로 시작하는 시간절이 뒤에 붙어 순서를 밝혀요. `after` 뒤에는 `주어 + 동사`(`she finished`)가 통째로 와서 '~한 뒤에'라는 뜻을 만들어요. `near home`처럼 `home`은 관사 없이 전치사 뒤에 붙여 '집 근처'라고 말해요.",
           "answer": "She had dinner at a restaurant near home after she finished work."
         },
         {
@@ -322,7 +322,7 @@
             }
           ],
           "point": "order는 규칙동사(-ed), sit은 불규칙동사(sat). before 뒤에도 주어 + 과거동사를 써요.",
-          "grammar": "`order`는 규칙동사라 `-ed`를 붙여 `ordered`, `sit`은 불규칙동사로 `sat`이 돼요. `before` 뒤에도 `주어 + 과거동사`가 와서 '~하기 전에'라는 시간절을 이뤄요. 형용사 `hot`은 관사와 명사 사이(`a hot latte`)에 넣어요.",
+          "grammar": "뼈대는 `I ordered a hot latte at the counter`이고, `before` 절이 뒤에 붙어 무엇을 먼저 했는지 알려 줘요. `before` 뒤에도 `주어 + 과거동사`(`I sat down`)가 와서 '~하기 전에'라는 시간절이 돼요. 형용사 `hot`은 관사와 명사 사이(`a hot latte`)에 넣어요.",
           "answer": "I ordered a hot latte at the counter before I sat down."
         },
         {
@@ -351,7 +351,7 @@
             }
           ],
           "point": "시간절(when ~)과 이유(because ~) 두 덩어리를 함께 붙일 때, 둘 다 과거 시제(got, was)로 통일해요.",
-          "grammar": "한 문장 안에 시간절(`when I got home`)과 이유절(`because it was so cold`)이 함께 올 수 있어요. 각 절은 주어와 동사를 갖추고, 과거 일이므로 모두 과거형(`drank`, `got`, `was`)으로 통일해요. `last night` 같은 시간 표현은 문장 끝에 두는 게 자연스러워요.",
+          "grammar": "뼈대는 `I drank warm tea last night`이고, 앞뒤로 시간절(`when ~`)과 이유절(`because ~`)을 붙였어요. 절이 셋이라도 각 절은 주어 + 동사를 갖추고 과거형(`drank`, `got`, `was`)으로 시제를 통일해요. `because` 절은 문장 끝에 두면 이유가 자연스럽게 덧붙어요.",
           "answer": "I drank warm tea when I got home last night because it was so cold."
         }
       ],
@@ -493,7 +493,7 @@
             }
           ],
           "point": "지금 하고 있는 일은 `be동사 + -ing`. 동반 `with`는 목적어 뒤, 장소·시간은 그 뒤에 차례로 둬요.",
-          "grammar": "지금 하고 있는 일은 `be동사 + -ing`(현재진행형)로 말해요. `have a meeting`처럼 `have + 명사`는 '회의를 하다'라는 동작이 돼서 진행형으로 쓸 수 있어요. `with + 사람`(함께하는 대상) → `at + 장소` → `now` 순으로 붙여요.",
+          "grammar": "뼈대는 `He is having a meeting`, 즉 `be동사 + -ing`(현재진행형)예요. `have a meeting`처럼 `have + 명사`는 '회의를 하다'라는 동작이 돼서 진행형으로 쓸 수 있어요. 뒤에 `with + 사람` → `at + 장소` → `now`를 붙여 '누구와 → 어디서 → 지금' 순으로 알려 줘요.",
           "answer": "He's having a meeting with his colleagues at the office now."
         },
         {
@@ -521,7 +521,7 @@
             }
           ],
           "point": "말하는 순간 정한 일·의지는 `will`. `take A to B`(A를 B로 데려다주다)는 사람이 먼저, 장소가 뒤예요.",
-          "grammar": "말하는 순간 정한 일은 조동사 `will`을 주어 뒤에 두고(`I'll`) 뒤에는 동사원형 `take`를 써요. `take A to B`는 A(사람)를 먼저, B(장소)를 뒤에 두는 어순이에요. 수단은 `by + 교통수단`(`by bus`)으로 쓰고, 이때 관사는 붙이지 않아요.",
+          "grammar": "뼈대는 `I'll take you to the station`으로, `will + 동사원형`은 그 자리에서 정한 일을 나타내요. `take A to B`는 A(사람)를 먼저, B(장소)를 뒤에 두는 동사 틀이에요. 수단은 `by + 교통수단`(`by bus`)으로 쓰고, 이때 관사는 붙이지 않아요.",
           "answer": "I'll take you to the station by bus tomorrow morning."
         },
         {
@@ -550,7 +550,7 @@
             }
           ],
           "point": "지금 하는 일(현재진행형)과 앞으로 할 계획(be going to)을 `and`로 이어요. 접속사 앞뒤로 각각 주어 + 동사를 갖춰요.",
-          "grammar": "현재진행형(`I'm studying`)과 계획(`be going to + 동사원형`)을 `and`로 이어 한 문장에 담았어요. 접속사 `and` 앞뒤에는 각각 주어 + 동사가 있는 절이 와요. `go home`은 `home`이 부사라 `to`를 붙이지 않아요.",
+          "grammar": "`and`로 두 문장을 이어 한 문장에 담았어요. 앞은 지금 하는 일(`I'm studying`), 뒤는 앞으로의 계획(`I'm going to go`)이라서 서로 다른 표현을 써요. 접속사 앞뒤에는 각각 주어 + 동사가 있는 절이 와요.",
           "answer": "I'm studying at a cafe with my friend now, and I'm going to go home by bus later."
         }
       ]
