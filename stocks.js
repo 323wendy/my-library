@@ -54,7 +54,8 @@
     quoteBusy: false,
     quoteDone: 0,
     quoteTotal: 0,
-    quoteError: ''
+    quoteError: '',
+    maBuffer: 0
   };
 
   var form = {
@@ -485,7 +486,7 @@
       el.quoteState.textContent = '시세를 불러오는 중';
       el.quoteState.className = '';
       var done = state.quoteTotal ? ' (' + Math.min(state.quoteDone, state.quoteTotal) + '/' + state.quoteTotal + ')' : '';
-      el.quoteDetail.textContent = '네이버·야후에서 최신 시세와 환율을 받아오고 있어요' + done;
+      el.quoteDetail.textContent = '네이버·야후에서 최신 시세와 5주선을 받아오고 있어요' + done;
       return;
     }
 
@@ -502,7 +503,9 @@
     var bits = [stampText(q.fetchedAt) + ' 조회'];
     if (q.fx) bits.push('1달러 ' + C.fmtRate(q.fx) + '원');
     var total = q.requested || (Q.count(q) + ((q.missing && q.missing.length) || 0));
-    bits.push(Q.count(q) + '/' + total + '종목 반영');
+    bits.push(Q.pricedCount(q) + '/' + total + '종목 반영');
+    var maN = Q.maCount(q);
+    if (maN && maN < Q.pricedCount(q)) bits.push('5주선 ' + maN + '종목');
     var text = bits.join(' · ');
     if (q.missing && q.missing.length) {
       text += ' · ' + q.missing.slice(0, 2).join(', ') + (q.missing.length > 2 ? ' 외' : '') + '는 매수금액 기준';
@@ -538,7 +541,7 @@
         }
       });
       state.quotes = q;
-      var n = Q.count(q);
+      var n = Q.pricedCount(q);
       if (!n) {
         state.quoteError = '지금은 시세를 못 받았어요. 잠시 뒤 다시 눌러 주세요.';
         if (manual) toast('시세를 못 불러왔어요. 잠시 뒤 다시 눌러 주세요.');
@@ -594,11 +597,205 @@
     return (d.getMonth() + 1) + '/' + d.getDate() + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
   }
 
+  /* ---------------- 5주선 (주봉 종가 5개 평균) ---------------- */
+
+  var MA5_KEY = 'my-library:stocks:ma5buf';
+
+  function readMa5Buf() {
+    try {
+      var v = Number(root.localStorage.getItem(MA5_KEY));
+      return v === 1 || v === 2 ? v : 0;
+    } catch (e) { return 0; }
+  }
+
+  function saveMa5Buf(v) {
+    try { root.localStorage.setItem(MA5_KEY, String(v)); } catch (e) { /* noop */ }
+  }
+
+  function ma5Of(price) {
+    var ma = price ? Number(price.ma) : 0;
+    return ma > 0 ? ma : null;
+  }
+
+  /* 현재가가 5주선에서 얼마나 떨어져 있는지(%) */
+  function ma5Dev(price, ma) {
+    if (!price || !(ma > 0)) return 0;
+    return ((Number(price.p) - ma) / ma) * 100;
+  }
+
+  /* 이격도 표시용 — 0.05% 미만은 '-0%' 대신 '0%'로 */
+  function ma5Pct(dev) {
+    return C.fmtPct(Math.abs(dev) < 0.05 ? 0 : dev);
+  }
+
+  /* 판정: up(5주선 위) / down(아래) / flat(필터 안쪽 = 횡보 관망) */
+  function ma5Verdict(price, buffer) {
+    var ma = ma5Of(price);
+    if (!ma) return null;
+    var dev = ma5Dev(price, ma);
+    var b = Math.abs(Number(buffer) || 0);
+    if (b > 0 && Math.abs(dev) < b) return { state: 'flat', dev: dev, ma: ma };
+    return { state: dev >= 0 ? 'up' : 'down', dev: dev, ma: ma };
+  }
+
+  function ma5Word(state, label) {
+    var mid = label ? label + ' ' : '';
+    if (state === 'up') return '▲ ' + mid + '5주선 위';
+    if (state === 'down') return '▼ ' + mid + '5주선 아래';
+    return '◆ ' + mid + '횡보 관망';
+  }
+
+  /* 한 종목의 5주선 정보 — 레버리지 ETF는 기초지수로 판정 */
+  function ma5Info(h, q) {
+    if (!q) return null;
+    var sym = h.symbol || h.name;
+    var buf = state.maBuffer;
+    var und = Q.underlyingOf(sym);
+    if (und) {
+      var undPrice = C.quotePrice(q, und);
+      var uv = ma5Verdict(undPrice, buf);
+      if (uv) {
+        return {
+          und: und, v: uv, kind: /^\d/.test(und) ? 'KRW' : 'USD',
+          own: ma5Verdict(C.quotePrice(q, sym), buf)
+        };
+      }
+    }
+    var v = ma5Verdict(C.quotePrice(q, sym), buf);
+    if (!v) return null;
+    return { und: '', v: v, kind: h.currency, own: null };
+  }
+
+  function ma5Badge(h, q) {
+    var info = ma5Info(h, q);
+    if (!info) return '';
+    var v = info.v;
+    var tip;
+    if (info.und) {
+      var up = C.quotePrice(q, info.und);
+      tip = info.und + ' 5주선 ' + C.fmtPrice(v.ma, info.kind)
+        + ' · ' + info.und + ' 현재가 ' + C.fmtPrice(up.p, info.kind)
+        + ' · 레버리지 ETF는 기초지수 기준';
+    } else {
+      tip = '5주선 ' + C.fmtPrice(v.ma, info.kind) + ' · 주봉 종가 5개 평균(이번 주 포함)';
+    }
+    return '<i class="ma5 ' + v.state + '" title="' + esc(tip) + '">'
+      + ma5Word(v.state, info.und) + '<em>' + esc(ma5Pct(v.dev)) + '</em></i>';
+  }
+
+  /* 배지 옆 작은 글씨 — 기초지수 기준이면 본종목 이격도, 아니면 5주선 값 */
+  function ma5Note(h, q) {
+    var info = ma5Info(h, q);
+    if (!info) return '';
+    if (info.und) {
+      if (!info.own) return '';
+      return '<small>' + esc((h.symbol || h.name)) + ' 자체 ' + esc(ma5Pct(info.own.dev)) + '</small>';
+    }
+    return '<small>5주선 ' + esc(C.fmtPrice(info.v.ma, info.kind)) + '</small>';
+  }
+
+  function ma5FilterHint() {
+    if (!state.maBuffer) return '5주선과의 이격도 그대로 위·아래를 나눠요';
+    return '5주선에서 ±' + state.maBuffer + '% 안쪽은 횡보로 보고 관망으로 표시해요';
+  }
+
+  function renderMa5Filter() {
+    if (!el.ma5Filter) return;
+    Array.prototype.forEach.call(el.ma5Filter.querySelectorAll('.ma5-fbtn'), function (b) {
+      var on = Number(b.getAttribute('data-buf')) === state.maBuffer;
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    if (el.ma5Hint) el.ma5Hint.textContent = ma5FilterHint();
+  }
+
+  function bindMa5Filter() {
+    if (!el.ma5Filter) return;
+    el.ma5Filter.addEventListener('click', function (e) {
+      var btn = e.target && e.target.closest ? e.target.closest('.ma5-fbtn') : null;
+      if (!btn) return;
+      var v = Number(btn.getAttribute('data-buf'));
+      state.maBuffer = (v === 1 || v === 2) ? v : 0;
+      saveMa5Buf(state.maBuffer);
+      renderMa5Filter();
+      renderMa5();
+      renderHoldings();
+    });
+  }
+
+  /* 자산 탭 — 보유 종목이 5주선 위인지 아래인지 한눈에 */
+  function renderMa5() {
+    if (!el.ma5Card) return;
+    var list = C.holdings(state.data, state.account);
+    if (!list.length) { el.ma5Card.hidden = true; return; }
+    el.ma5Card.hidden = false;
+
+    var q = liveQuotes();
+    var seen = {};
+    var rows = [];
+    list.forEach(function (h) {
+      var sym = h.symbol || h.name;
+      var key = Q.symKey(sym);
+      if (seen[key]) return;
+      seen[key] = true;
+      rows.push({ sym: sym, h: h, info: q ? ma5Info(h, q) : null });
+    });
+
+    var known = rows.filter(function (r) { return !!r.info; });
+
+    if (!q) {
+      el.ma5Sub.textContent = '주봉 종가 5개 평균보다 현재가가 위인지 아래인지';
+      el.ma5Sum.innerHTML = '';
+      el.ma5List.innerHTML = '<p class="empty-mini"><b>아직 5주선을 못 봤어요</b>위쪽 🔄 현재가 새로고침을 누르면 5주선 위·아래가 나와요.</p>';
+      return;
+    }
+
+    el.ma5Sub.textContent = '5주선(주봉 종가 5개 평균) 기준'
+      + (state.maBuffer ? ' · ±' + state.maBuffer + '% 안쪽은 횡보' : '')
+      + ' · ' + stampText(q.fetchedAt) + ' 조회';
+
+    if (!known.length) {
+      el.ma5Sum.innerHTML = '';
+      el.ma5List.innerHTML = '<p class="empty-mini"><b>5주선 값을 못 받았어요</b>잠시 뒤 🔄 현재가 새로고침을 다시 눌러 주세요.</p>';
+      return;
+    }
+
+    var counts = { up: 0, down: 0, flat: 0 };
+    known.forEach(function (r) { counts[r.info.v.state] += 1; });
+    var sumHtml = '<span class="ma5-count up">▲ 5주선 위 <b>' + counts.up + '</b></span>'
+      + '<span class="ma5-count down">▼ 5주선 아래 <b>' + counts.down + '</b></span>';
+    if (counts.flat) {
+      sumHtml += '<span class="ma5-count flat">◆ 횡보 관망 <b>' + counts.flat + '</b></span>';
+    }
+    sumHtml += '<span class="ma5-total">' + known.length + '종목 확인'
+      + (known.length < rows.length ? ' · ' + (rows.length - known.length) + '종목은 값 없음' : '') + '</span>';
+    el.ma5Sum.innerHTML = sumHtml;
+
+    var order = { up: 0, flat: 1, down: 2 };
+    known.sort(function (a, b) {
+      if (a.info.v.state !== b.info.v.state) return order[a.info.v.state] - order[b.info.v.state];
+      return b.info.v.dev - a.info.v.dev;
+    });
+    el.ma5List.innerHTML = known.map(function (r) {
+      var v = r.info.v;
+      var arrow = v.state === 'up' ? '▲' : (v.state === 'down' ? '▼' : '◆');
+      var tip = r.sym + (r.info.und ? ' → ' + r.info.und : '')
+        + ' · 5주선 ' + C.fmtPrice(v.ma, r.info.kind) + ' · 이격도 ' + ma5Pct(v.dev);
+      return '<span class="ma5-item ' + v.state + '" title="' + esc(tip) + '">'
+        + '<i class="arw" aria-hidden="true">' + arrow + '</i>'
+        + '<b>' + esc(r.sym) + '</b>'
+        + (r.info.und ? '<small>' + esc(r.info.und) + '</small>' : '')
+        + '<em>' + esc(ma5Pct(v.dev)) + '</em></span>';
+    }).join('');
+  }
+
   function renderAssets() {
     var q = liveQuotes();
     if (q) renderHeroLive(q);
     else renderHeroSnapshot();
 
+    renderMa5();
+    renderMa5Filter();
     renderChart();
     renderSectors();
     renderSnapTable();
@@ -1017,6 +1214,7 @@
       var title = h.symbol || h.name;
       var full = (h.symbol && h.name && h.name !== h.symbol) ? '<div class="holding-full">' + esc(h.name) + '</div>' : '';
       var row2 = '';
+      var maRow = '';
       if (q) {
         var price = C.quotePrice(q, title);
         var val = C.holdingValue(h, q, state.data);
@@ -1025,6 +1223,10 @@
         var chg = (price && price.pct !== null && price.pct !== undefined)
           ? '<small class="chg ' + (price.pct > 0 ? 'up' : (price.pct < 0 ? 'down' : '')) + '">' + esc(C.fmtPct(price.pct)) + '</small>'
           : '';
+        var badge = ma5Badge(h, q);
+        if (badge) {
+          maRow = '<div class="holding-ma">' + badge + ma5Note(h, q) + '</div>';
+        }
         row2 = '<div class="holding-grid is-live">'
           + '<div><span>현재가</span>'
           + (price
@@ -1053,7 +1255,7 @@
         + '<div><span>수량</span><b>' + C.fmtQty(h.qty) + '</b></div>'
         + '<div><span>평균 매수단가</span><b>' + C.fmtPrice(h.avgNative, h.currency) + '</b></div>'
         + '<div><span>매수금액</span><b title="' + C.fmtWon(h.costKRW) + '">' + C.fmtCompactWon(h.costKRW) + '</b></div>'
-        + '</div>' + row2 + '</div>';
+        + '</div>' + row2 + maRow + '</div>';
     }).join('');
   }
 
@@ -2777,6 +2979,8 @@
       quoteBar: 'quote-bar', quoteState: 'quote-state', quoteDetail: 'quote-detail',
       btnQuote: 'btn-quote', quoteBtnText: 'quote-btn-text',
       sectorSub: 'sector-sub', sectorChart: 'sector-chart',
+      ma5Card: 'ma5-card', ma5Sub: 'ma5-sub', ma5Sum: 'ma5-sum', ma5List: 'ma5-list',
+      ma5Filter: 'ma5-filter', ma5Hint: 'ma5-fhint',
       sectorModal: 'sector-modal', sectorNote: 'sector-note', sectorSelect: 'sector-select',
       sectorError: 'sector-error', sectorCancel: 'sector-cancel', sectorSave: 'sector-save',
       tradeSub: 'trade-sub', btnTrade: 'btn-trade', tradeList: 'trade-list',
@@ -2835,7 +3039,9 @@
   function cacheAndBind() {
     cacheEls();
     state.quotes = Q.read();
+    state.maBuffer = readMa5Buf();
     bindForms();
+    bindMa5Filter();
     registerSync();
   }
 
@@ -2874,7 +3080,7 @@
     clearTimeout(state.saveTimer);
     state.saveTimer = null;
     ['accountChips', 'holdings', 'tradeList', 'cashList', 'xList', 'dvList', 'pnlTable', 'snapTable',
-      'sectorChart', 'legend', 'pnlCards', 'pnlBars', 'dvBars', 'cashBars', 'chart'].forEach(function (k) {
+      'sectorChart', 'legend', 'pnlCards', 'pnlBars', 'dvBars', 'cashBars', 'chart', 'ma5Sum', 'ma5List'].forEach(function (k) {
       if (el[k]) el[k].innerHTML = '';
     });
     if (el.summary) el.summary.textContent = '—';

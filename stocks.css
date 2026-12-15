@@ -858,6 +858,138 @@
 #view-stocks .holding-grid b.muted { color: var(--ink-3); font-weight: 600; }
 #view-stocks .holding-grid b.up { color: var(--up); }
 #view-stocks .holding-grid b.down { color: var(--down); }
+
+/* 5주선 표시 — 보유 종목 줄과 자산 탭 카드 */
+#view-stocks .ma5 {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 3px;
+  padding: 1px 6px;
+  border-radius: 7px;
+  border: 1px solid transparent;
+  font-size: 10px;
+  font-weight: 800;
+  font-style: normal;
+  letter-spacing: -.2px;
+  line-height: 1.5;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+#view-stocks .ma5 em { font-style: normal; font-weight: 700; margin-left: 3px; opacity: .85; }
+#view-stocks .ma5.up { color: var(--up); background: var(--mint); border-color: #cfe8dc; }
+#view-stocks .ma5.down { color: var(--down); background: var(--rose); border-color: #f5d7d3; }
+#view-stocks .ma5.flat { color: var(--butter-ink); background: var(--butter); border-color: #f0e2b4; }
+
+/* 5주선 횡보 필터 (0% / ±1% / ±2%) */
+#view-stocks .ma5-filter-bar {
+  margin: 8px 0 0;
+  padding: 0 16px;
+}
+#view-stocks .ma5-filter {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface-2);
+}
+#view-stocks .ma5-fbtn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  min-width: 0;
+  padding: 5px 4px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--ink-2);
+  font-size: 11.5px;
+  line-height: 1.25;
+}
+#view-stocks .ma5-fbtn b { font-weight: 800; letter-spacing: -.3px; white-space: nowrap; }
+#view-stocks .ma5-fbtn small { font-size: 10px; font-weight: 700; color: var(--ink-3); }
+#view-stocks .ma5-fbtn.is-on {
+  background: #fff;
+  border-color: #dfe7f0;
+  color: var(--ink);
+  box-shadow: 0 1px 3px rgba(30, 44, 62, .08);
+}
+#view-stocks .ma5-fbtn.is-on small { color: var(--sky-ink); }
+#view-stocks .ma5-fhint {
+  margin: 5px 2px 0;
+  font-size: 10.5px;
+  color: var(--ink-3);
+  font-weight: 600;
+}
+#view-stocks .holding-ma {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+#view-stocks .holding-ma small {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+#view-stocks .ma5-sum {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+#view-stocks .ma5-count {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  padding: 4px 9px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 700;
+}
+#view-stocks .ma5-count b { font-size: 13.5px; font-weight: 800; font-variant-numeric: tabular-nums; }
+#view-stocks .ma5-count.up { color: var(--up); background: var(--mint); }
+#view-stocks .ma5-count.down { color: var(--down); background: var(--rose); }
+#view-stocks .ma5-count.flat { color: var(--butter-ink); background: var(--butter); }
+#view-stocks .ma5-total { font-size: 11px; font-weight: 600; color: var(--ink-3); }
+#view-stocks .ma5-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+#view-stocks .ma5-item {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  max-width: 100%;
+  padding: 4px 8px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--surface-2);
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+}
+#view-stocks .ma5-item b { font-weight: 800; color: var(--ink); overflow: hidden; text-overflow: ellipsis; }
+#view-stocks .ma5-item .arw { font-style: normal; font-size: 10px; font-weight: 800; line-height: 1; }
+#view-stocks .ma5-item small {
+  font-size: 9.5px;
+  font-weight: 700;
+  color: var(--ink-3);
+  padding: 0 3px;
+  border-radius: 5px;
+  background: #edf1f7;
+}
+#view-stocks .ma5-item em { font-style: normal; font-size: 10.5px; font-weight: 700; margin-left: 1px; }
+#view-stocks .ma5-item.up .arw, #view-stocks .ma5-item.up em { color: var(--up); }
+#view-stocks .ma5-item.down .arw, #view-stocks .ma5-item.down em { color: var(--down); }
+#view-stocks .ma5-item.flat .arw, #view-stocks .ma5-item.flat em { color: var(--butter-ink); }
+#view-stocks .ma5-item.flat { background: #fdf9ec; border-color: #f0e6c8; }
 #view-stocks .stat b small {
   font-size: 11.5px;
   font-weight: 700;

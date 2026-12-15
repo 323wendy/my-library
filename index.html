@@ -15,9 +15,9 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<link rel="stylesheet" href="styles.css?v=36">
-<link rel="stylesheet" href="english.css?v=36">
-<link rel="stylesheet" href="stocks.css?v=36">
+<link rel="stylesheet" href="styles.css?v=37">
+<link rel="stylesheet" href="english.css?v=37">
+<link rel="stylesheet" href="stocks.css?v=37">
 </head>
 <body class="is-locked">
 
@@ -448,6 +448,15 @@
           <span id="stk-quote-btn-text">현재가 새로고침</span>
         </button>
       </div>
+
+      <div class="ma5-filter-bar">
+        <div class="ma5-filter" id="stk-ma5-filter" role="group" aria-label="5주선 횡보 필터">
+          <button type="button" class="ma5-fbtn is-on" data-buf="0" aria-pressed="true"><b>원칙대로</b><small>0%</small></button>
+          <button type="button" class="ma5-fbtn" data-buf="1" aria-pressed="false"><b>횡보 필터</b><small>±1%</small></button>
+          <button type="button" class="ma5-fbtn" data-buf="2" aria-pressed="false"><b>보수 필터</b><small>±2%</small></button>
+        </div>
+        <p class="ma5-fhint" id="stk-ma5-fhint">5주선과의 이격도 그대로 위·아래를 나눠요</p>
+      </div>
     </header>
 
     <main class="app-main">
@@ -471,6 +480,17 @@
             </div>
           </div>
           <p class="hero-note" id="stk-hero-note"></p>
+        </div>
+
+        <div class="card" id="stk-ma5-card">
+          <div class="card-head">
+            <div>
+              <h2>5주선 위·아래</h2>
+              <p class="card-sub" id="stk-ma5-sub">주봉 종가 5개 평균보다 현재가가 위인지 아래인지</p>
+            </div>
+          </div>
+          <div class="ma5-sum" id="stk-ma5-sum"></div>
+          <div class="ma5-list" id="stk-ma5-list"></div>
         </div>
 
         <div class="card">
@@ -1466,15 +1486,15 @@
   </div>
 </div>
 
-<script src="core.js?v=36"></script>
-<script src="vault.js?v=36"></script>
-<script src="sync.js?v=36"></script>
-<script src="secret.js?v=36"></script>
-<script src="diary.js?v=36"></script>
-<script src="english.js?v=36"></script>
-<script src="stocks-core.js?v=36"></script>
-<script src="stocks-quotes.js?v=36"></script>
-<script src="stocks.js?v=36"></script>
-<script src="app.js?v=36"></script>
+<script src="core.js?v=37"></script>
+<script src="vault.js?v=37"></script>
+<script src="sync.js?v=37"></script>
+<script src="secret.js?v=37"></script>
+<script src="diary.js?v=37"></script>
+<script src="english.js?v=37"></script>
+<script src="stocks-core.js?v=37"></script>
+<script src="stocks-quotes.js?v=37"></script>
+<script src="stocks.js?v=37"></script>
+<script src="app.js?v=37"></script>
 </body>
 </html>
