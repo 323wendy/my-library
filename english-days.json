@@ -1,6 +1,6 @@
 {
-  "version": 13,
-  "updatedAt": "2026-12-16",
+  "version": 14,
+  "updatedAt": "2026-12-17",
   "source": "매일 영어 학습 (문장확장 Unit 1~3 + 주아쌤 소리튜닝 Day 1~)",
   "days": [
     {
@@ -1665,6 +1665,109 @@
           "point": "상대 제안이나 말에 가볍게 맞장구칠 때 `That would be nice`를 한 단어처럼 굴리는 리듬을 연습해 보세요.",
           "grammar": "`That would be nice.`는 상대의 제안이나 앞으로 일어날 일을 가정하며 '그럼 좋겠다'라고 호응하는 표현이에요. `would`는 '그렇게 된다면 ~할 것이다'라는 가정·완곡한 어감을 줍니다.",
           "answer": "Yeah, okay, that would be nice."
+        }
+      ]
+    },
+    {
+      "id": "day14",
+      "day": 14,
+      "unit": "소리튜닝 Day 11",
+      "date": "2026-12-17",
+      "title": "소리튜닝 Day 11 · 한숨 호흡 · think of 연음 · that's what I wanna do",
+      "goal": "한숨을 내뱉듯 호흡을 빼고 think of 연음과 th 번데기(thought)·돼지꼬리(that) 발음을 살려 다섯 문장을 원어민 리듬으로 말한다.",
+      "videoUrl": "https://www.youtube.com/watch?v=goOgckzawQI&list=PLJv1Fpdyo3rb1igDgMGZnSJUprVb9MtmU&index=14",
+      "videoTitle": "영어 소리튜닝 프로젝트 Day 11 (New Version)",
+      "videoDuration": "22:07",
+      "exercises": [
+        {
+          "id": "st-day11-1",
+          "no": "문장 1",
+          "ko": "근데 있잖아요, 저는 영화를 그런 식으로 생각해 본 적이 없었어요.",
+          "hints": [
+            {
+              "label": "호흡과 연음(But · think of)",
+              "text": "`But`은 숨을 마셨다 한숨 내뱉듯 힘 빼고 뱉고, `think of`는 `k`와 `of`가 자석처럼 붙어 '띵꺼(브)'처럼 한 단어로 이어져요."
+            },
+            {
+              "label": "입술 수렴과 끝소리(movies · that way)",
+              "text": "`movies`는 끝까지 입술을 동그랗게 모아 `/uː/`를 살리고 끝 `s`는 유성음 뒤라 `/z/`로 내요. `that`은 뉘앙스에 따라 기능어로 흘리거나 강세로 뱉을 수 있어요."
+            }
+          ],
+          "point": "`think of A B`는 'A를 B처럼 생각하다'라는 뜻이고, `that way`는 '그런 식으로'라는 자연스러운 회화 덩어리예요.",
+          "grammar": "부정 과거 `didn't` 뒤에 동사원형 `think of`가 와서 '그렇게 생각하지 않았다'라는 과거 경험을 말해요. 앞의 `But, you know`는 말을 꺼내며 숨을 고르는 회화 도입부이고, `that way`는 '그 방식으로'라는 부사구 역할을 해요.",
+          "answer": "But, you know, I didn't think of movies that way."
+        },
+        {
+          "id": "st-day11-2",
+          "no": "문장 2",
+          "ko": "그리고 처음으로 이런 생각이 들었어요.",
+          "hints": [
+            {
+              "label": "기능어 흘리기(And for the)",
+              "text": "`And for the`는 힘을 빼서 거의 립싱크하듯 흘리고, 내용어 `first`·`thought`에만 숨을 실어 뱉어요."
+            },
+            {
+              "label": "번데기 발음(thought)",
+              "text": "`th`는 혀끝을 윗니·아랫니 사이에 살짝 대고 바람을 빼는 번데기 소리(`/θ/`)를 낸 뒤, 턱을 툭 내려 `/ɔː/`로 이어 주세요."
+            }
+          ],
+          "point": "`for the first time`은 '난생처음으로'라는 뜻의 아주 자주 쓰는 시간 표현이에요.",
+          "grammar": "`for the first time`이 부사구로 문장 앞에 와서 '처음으로'라는 시점을 잡아 주고, 뒤에 주어 `I` + 과거동사 `thought`('생각했다')가 이어져 다음 말을 이끄는 도입부가 돼요.",
+          "answer": "And for the first time, I thought,"
+        },
+        {
+          "id": "st-day11-3",
+          "no": "문장 3",
+          "ko": "저 영화는 누가 만든 거지?",
+          "hints": [
+            {
+              "label": "h 발성(Who)",
+              "text": "`who`의 `h`는 한국어 '후'처럼 목에 힘주지 말고, 한숨을 내뱉듯 바람을 빼면서 부드럽게 시작해요."
+            },
+            {
+              "label": "돼지꼬리 발음(that)",
+              "text": "`that`의 `th`는 목이 울리는 돼지꼬리 소리(`/ð/`)예요. 혀와 이 사이 진동을 느끼며 `made`에서 `movie`로 자연스럽게 이어 주세요."
+            }
+          ],
+          "point": "`Who`와 `movie` 중 어디에 더 무게를 싣느냐에 따라 '누가 만들었는지' 혹은 '저 영화'에 대한 강조 뉘앙스가 달라져요.",
+          "grammar": "의문사 `Who`가 주어 역할을 겸해 일반동사 과거형 `made`가 바로 뒤따라요(별도 `did` 불필요). `that movie`는 '저 영화'를 가리키는 목적어예요.",
+          "answer": "Who made that movie?"
+        },
+        {
+          "id": "st-day11-4",
+          "no": "문장 4",
+          "ko": "그리고 내가 하고 싶은 일이 바로 저거라고 생각했어요.",
+          "hints": [
+            {
+              "label": "유성 th와 연음(that's what)",
+              "text": "`that's`도 혀끝에 진동을 주는 유성 `th`(`/ð/`)로 시작하고, `t`와 `s`가 합쳐져 치찰음으로 자연스럽게 넘어가요."
+            },
+            {
+              "label": "축약(wanna)",
+              "text": "`wanna`는 `want to`의 구어체 축약이에요. `what`은 너무 세게 끊지 말고 `I wanna do`까지 한 호흡으로 굴려요."
+            }
+          ],
+          "point": "`That's what I wanna + 동사`는 '그게 내가 ~하고 싶은 거야'라는 오늘의 핵심 만능 패턴이에요.",
+          "grammar": "`thought` 뒤에 명사절이 이어지며 `That's what I wanna do`는 '그것이 내가 하고 싶은 것이다'라는 `S + V + 관계대명사 what절` 구조예요. `what`은 '~하는 것'이라는 선행사를 포함한 관계대명사이고 `wanna`는 `want to`의 구어체 축약형이에요.",
+          "answer": "And I thought, that's what I wanna do."
+        },
+        {
+          "id": "st-day11-5",
+          "no": "문장 5",
+          "ko": "그게 네가 하고 싶은 말이야?",
+          "hints": [
+            {
+              "label": "끝 억양 올리기",
+              "text": "평서문과 어순이 같아서 문장 끝 `say?`를 살짝 올려 말해야 '그게 네가 하고 싶은 말이야?'라는 질문이 돼요."
+            },
+            {
+              "label": "문장 확장 응용",
+              "text": "`I` 대신 `you`를, `do` 대신 `say`·`hear`·`know`를 넣으면 '듣고 싶은 것', '알고 싶은 것'으로 바로 확장할 수 있어요."
+            }
+          ],
+          "point": "구어체에서는 `Is that what you wanna say?`처럼 `Is`를 빼고 평서문 끝만 올려서 놀람이나 확인의 의문문을 아주 자주 만들어요.",
+          "grammar": "`That's what + 주어 + wanna + 동사` 패턴에서 주어를 `you`로, 동사를 `say`로 바꾼 확장 문장이에요. 정식 의문문은 `Is that what you wanna say?`지만, 일상 회화에서는 확인·반문할 때 평서문 어순 그대로 끝 억양만 올려 질문처럼 쓰기도 해요.",
+          "answer": "That's what you wanna say?"
         }
       ]
     }
