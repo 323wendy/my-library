@@ -5,7 +5,7 @@
    english-days.json · *.enc.json)는 항상 새로 확인합니다.
    비밀 보관함(secret-webtoons.json)은 앱이 GitHub API로 직접 다루고(암호문),
    이 캐시는 건드리지 않습니다. */
-const CACHE = 'shelf-v39';
+const CACHE = 'shelf-v40';
 const SHELL = [
   './',
   './index.html',
@@ -29,9 +29,10 @@ const SHELL = [
 ];
 /* 캐릭터 스티커 25개(오프라인에서도 붙일 수 있게 함께 저장) */
 for (let i = 1; i <= 25; i++) SHELL.push('./stickers/char-' + (i < 10 ? '0' + i : i) + '.webp');
-/* 필테·요가 사진 스티커 */
+/* 필테·요가·조퇴 사진 스티커 */
 SHELL.push('./stickers/pilates.webp');
 SHELL.push('./stickers/yoga.webp');
+SHELL.push('./stickers/early-leave.webp');
 const DATA_FILES = ['/books.json', '/videos.json', '/webtoons.json', '/vault.enc.json',
   '/diary.enc.json', '/english-days.json', '/english-answers.enc.json', '/stocks.enc.json'];
 

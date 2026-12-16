@@ -74,6 +74,11 @@
       img: 'stickers/yoga.webp'
     },
     {
+      /* 조퇴 — 이불 덮고 누운 고양이 '조퇴🤎집👍🏻' 말풍선(배경 투명 WebP 300px) */
+      id: '조퇴', label: '조퇴', tone: '#dbe6f0',
+      img: 'stickers/early-leave.webp'
+    },
+    {
       id: '생리', label: '생리', tone: '#f6c8c5',
       svg: '<path d="M20 6.5c4.4 6.2 8.4 10.3 8.4 14.6A8.4 8.4 0 0 1 11.6 21c0-4.3 4-8.4 8.4-14.6z" fill="#f4b6b3" stroke="#cf8480" stroke-width="1.6"/>'
         + '<circle cx="17.2" cy="21.6" r="1.7" fill="#fff8f7"/>'
