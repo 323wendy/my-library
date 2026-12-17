@@ -1,1775 +1,1822 @@
 {
-  "version": 14,
-  "updatedAt": "2026-12-17",
-  "source": "매일 영어 학습 (문장확장 Unit 1~3 + 주아쌤 소리튜닝 Day 1~)",
-  "days": [
+ "version": 15,
+ "updatedAt": "2026-12-17",
+ "source": "매일 영어 학습 (문장확장 Unit 1~3 + 주아쌤 소리튜닝 Day 1~)",
+ "days": [
+  {
+   "id": "day1",
+   "day": 1,
+   "unit": "Unit 1",
+   "date": "2026-11-30",
+   "title": "현재시제 뼈대 + 장소 · 시간 + 목적 · 양보",
+   "goal": "현재시제로 내 일상을 말하고, 장소 → 시간 → 목적(양보) 순서로 덩어리를 붙여 문장을 늘린다.",
+   "pattern": {
+    "ko": "나는 잠을 깨려고 매일 아침 식탁에서 커피를 마십니다.",
+    "parts": [
+     "나는 마십니다",
+     "커피를",
+     "식탁에서",
+     "매일 아침",
+     "잠을 깨려고"
+    ],
+    "answer": "I drink coffee at the table every morning to wake up.",
+    "steps": [
+     {
+      "n": 1,
+      "label": "뼈대",
+      "ko": "나는 커피를 마십니다",
+      "hint": "`drink coffee` — 주어 + 동사 + 대상",
+      "answer": "I drink coffee."
+     },
+     {
+      "n": 2,
+      "label": "+ 장소",
+      "ko": "식탁에서",
+      "hint": "`at the table` — 장소는 동사 뒤, 시간보다 앞",
+      "answer": "I drink coffee at the table."
+     },
+     {
+      "n": 3,
+      "label": "+ 시간",
+      "ko": "매일 아침",
+      "hint": "`every morning` — 빈도·시간은 보통 문장 끝 (장소 → 시간 순서)",
+      "answer": "I drink coffee at the table every morning."
+     },
+     {
+      "n": 4,
+      "label": "+ 목적",
+      "ko": "잠을 깨려고",
+      "hint": "`to wake up` — 목적은 `to + 동사원형`",
+      "answer": "I drink coffee at the table every morning to wake up."
+     }
+    ],
+    "tip": "양보를 더하려면 문장 끝에 `no matter how tired I am`(아무리 내가 피곤해도)을 붙여요. 순서는 [뼈대] → [장소] → [시간] → [목적] → [양보]."
+   },
+   "exercises": [
     {
-      "id": "day1",
-      "day": 1,
-      "unit": "Unit 1",
-      "date": "2026-11-30",
-      "title": "현재시제 뼈대 + 장소 · 시간 + 목적 · 양보",
-      "goal": "현재시제로 내 일상을 말하고, 장소 → 시간 → 목적(양보) 순서로 덩어리를 붙여 문장을 늘린다.",
-      "pattern": {
-        "ko": "나는 잠을 깨려고 매일 아침 식탁에서 커피를 마십니다.",
-        "parts": [
-          "나는 마십니다",
-          "커피를",
-          "식탁에서",
-          "매일 아침",
-          "잠을 깨려고"
-        ],
-        "answer": "I drink coffee at the table every morning to wake up.",
-        "steps": [
-          {
-            "n": 1,
-            "label": "뼈대",
-            "ko": "나는 커피를 마십니다",
-            "hint": "`drink coffee` — 주어 + 동사 + 대상",
-            "answer": "I drink coffee."
-          },
-          {
-            "n": 2,
-            "label": "+ 장소",
-            "ko": "식탁에서",
-            "hint": "`at the table` — 장소는 동사 뒤, 시간보다 앞",
-            "answer": "I drink coffee at the table."
-          },
-          {
-            "n": 3,
-            "label": "+ 시간",
-            "ko": "매일 아침",
-            "hint": "`every morning` — 빈도·시간은 보통 문장 끝 (장소 → 시간 순서)",
-            "answer": "I drink coffee at the table every morning."
-          },
-          {
-            "n": 4,
-            "label": "+ 목적",
-            "ko": "잠을 깨려고",
-            "hint": "`to wake up` — 목적은 `to + 동사원형`",
-            "answer": "I drink coffee at the table every morning to wake up."
-          }
-        ],
-        "tip": "양보를 더하려면 문장 끝에 `no matter how tired I am`(아무리 내가 피곤해도)을 붙여요. 순서는 [뼈대] → [장소] → [시간] → [목적] → [양보]."
+     "id": "day1-e1",
+     "no": "유제 1",
+     "ko": "그녀는 스트레스를 풀려고 주말마다 카페에서 책을 읽어요.",
+     "parts": [
+      "그녀는 읽어요",
+      "책을",
+      "카페에서",
+      "주말마다",
+      "스트레스를 풀려고"
+     ],
+     "hints": [
+      {
+       "label": "뼈대",
+       "text": "`read books` — 주어가 she라서 동사에 -s (`reads`)"
       },
-      "exercises": [
-        {
-          "id": "day1-e1",
-          "no": "유제 1",
-          "ko": "그녀는 스트레스를 풀려고 주말마다 카페에서 책을 읽어요.",
-          "parts": [
-            "그녀는 읽어요",
-            "책을",
-            "카페에서",
-            "주말마다",
-            "스트레스를 풀려고"
-          ],
-          "hints": [
-            {
-              "label": "뼈대",
-              "text": "`read books` — 주어가 she라서 동사에 -s (`reads`)"
-            },
-            {
-              "label": "+ 장소",
-              "text": "`at the cafe`"
-            },
-            {
-              "label": "+ 시간",
-              "text": "`every weekend`"
-            },
-            {
-              "label": "+ 목적",
-              "text": "`to relieve stress` (`to + 동사원형`)"
-            }
-          ],
-          "point": "3인칭 단수 주어(she) → 일반동사에 -s. 목적 덩어리는 문장 맨 끝에.",
-          "grammar": "뼈대는 `주어 + 동사 + 목적어`(`She reads books`)이고, 뒤에 장소 → 빈도 → 목적을 차례로 붙여요. `to + 동사원형`은 '~하려고'라는 목적을 나타내는 덩어리로, 문장 끝에 두면 '무엇을 하려고'가 분명해져요. 영어는 '누가 무엇을 → 어디서 → 언제 → 왜' 순으로 덩어리를 늘어놓는 편이에요.",
-          "answer": "She reads books at the cafe every weekend to relieve stress."
-        },
-        {
-          "id": "day1-e2",
-          "no": "유제 2",
-          "ko": "그는 아무리 바빠도 항상 제시간에 점심을 먹어요.",
-          "parts": [
-            "그는 항상 먹어요",
-            "점심을",
-            "제시간에",
-            "아무리 그가 바빠도"
-          ],
-          "hints": [
-            {
-              "label": "뼈대",
-              "text": "`always have lunch` → he라서 `always has lunch` (빈도부사는 일반동사 앞)"
-            },
-            {
-              "label": "+ 시간",
-              "text": "`on time` (제시간에)"
-            },
-            {
-              "label": "+ 양보",
-              "text": "`no matter how busy he is` — `busy`만 바꿔서 응용"
-            }
-          ],
-          "point": "have의 3인칭 단수는 has. `no matter how + 형용사 + 주어 + be동사` 구조는 문장 끝이나 문장 앞에 올 수 있어요.",
-          "grammar": "뼈대는 `He always has lunch on time`이고, 뒤에 양보절 `no matter how busy he is`를 붙였어요. 양보절은 `how` 뒤에 형용사 → 주어 → 동사 순서를 지키고, 이 절을 지워도 앞 문장은 온전해요. 이렇게 덧붙이는 절은 문장 끝에 두면 본말이 앞에 남아 읽기 쉬워요.",
-          "answer": "He always has lunch on time no matter how busy he is."
-        },
-        {
-          "id": "day1-e3",
-          "no": "유제 응용",
-          "ko": "나는 잠을 깨려고 아무리 피곤해도 매일 아침 식탁에서 커피를 마십니다.",
-          "parts": [
-            "나는 마십니다",
-            "커피를",
-            "식탁에서",
-            "매일 아침",
-            "잠을 깨려고",
-            "아무리 내가 피곤해도"
-          ],
-          "hints": [
-            {
-              "label": "뼈대",
-              "text": "`drink coffee`"
-            },
-            {
-              "label": "+ 장소",
-              "text": "`at the table`"
-            },
-            {
-              "label": "+ 시간",
-              "text": "`every morning`"
-            },
-            {
-              "label": "+ 목적",
-              "text": "`to wake up`"
-            },
-            {
-              "label": "+ 양보",
-              "text": "`no matter how tired I am`"
-            }
-          ],
-          "point": "오늘 배운 덩어리 4개를 한 문장에 모두 붙여 보기. 목적 뒤에 양보절을 붙여요.",
-          "grammar": "긴 문장이지만 뼈대는 `I drink coffee` 하나이고, 목적어 뒤에 장소 → 시간 → 목적 → 양보를 차례로 붙인 구조예요. `wake up`처럼 동사 + 부사로 된 구동사는 목적어 없이 한 덩어리로 써요. 양보절 안의 be동사는 주어에 맞춰 `I am`, `he is`처럼 바꿔요.",
-          "answer": "I drink coffee at the table every morning to wake up no matter how tired I am."
-        }
-      ],
-      "writing": [
-        {
-          "id": "day1-w1",
-          "no": 1,
-          "ko": "나는 어제 7시쯤에 집에 돌아왔어요.",
-          "parts": [
-            "나는 돌아왔어요",
-            "집에",
-            "7시쯤에",
-            "어제"
-          ],
-          "hint": "`come back home` → 과거형 `came back home`, `around 7`",
-          "answer": "I came back home around 7 yesterday."
-        },
-        {
-          "id": "day1-w2",
-          "no": 2,
-          "ko": "그는 매일 저녁 퇴근 후에 공원에서 걸어요.",
-          "parts": [
-            "그는 걸어요",
-            "공원에서",
-            "퇴근 후에",
-            "매일 저녁"
-          ],
-          "hint": "`walk` (he → `walks`), `in the park`, `after work`",
-          "answer": "He walks in the park after work every evening."
-        },
-        {
-          "id": "day1-w3",
-          "no": 3,
-          "ko": "나는 아무리 추워도 주말 아침마다 산책을 가요.",
-          "parts": [
-            "나는 산책을 가요",
-            "주말 아침마다",
-            "아무리 추워도"
-          ],
-          "hint": "`take a walk`, `every weekend morning`, `no matter how cold it is`",
-          "answer": "I take a walk every weekend morning no matter how cold it is."
-        },
-        {
-          "id": "day1-w4",
-          "no": 4,
-          "ko": "그녀는 시험에 합격하려고 도서관에서 열심히 공부하고 있어요.",
-          "parts": [
-            "그녀는 공부하고 있어요",
-            "열심히",
-            "도서관에서",
-            "시험에 합격하려고"
-          ],
-          "hint": "현재진행형 `is studying`, `hard`(열심히), `at the library`, `to pass the exam`",
-          "answer": "She is studying hard at the library to pass the exam."
-        },
-        {
-          "id": "day1-w5",
-          "no": 5,
-          "ko": "우리 가족은 매주 일요일 저녁에 거실에서 영화를 봐요.",
-          "parts": [
-            "내 가족은 봐요",
-            "영화를",
-            "거실에서",
-            "매주 일요일 저녁에"
-          ],
-          "hint": "`watch a movie`, `in the living room`, `every Sunday evening` (가족은 단수 취급 → `watches`)",
-          "answer": "My family watches a movie in the living room every Sunday evening."
-        }
-      ]
-    },
-    {
-      "id": "day2",
-      "day": 2,
-      "unit": "Unit 2",
-      "date": "2026-12-01",
-      "title": "과거시제 뼈대 + 장소 · 시간 + 이유 · 시간절",
-      "goal": "과거에 있었던 일을 뼈대로 말하고, 이유(because)와 시간절(when·before·after)을 붙여 문장을 자연스럽게 길게 잇는다.",
-      "pattern": {
-        "ko": "나는 비가 많이 와서 어제 오후에 카페에서 일찍 나왔어요.",
-        "parts": [
-          "나는 나왔어요",
-          "카페에서",
-          "어제 오후에 일찍",
-          "비가 많이 와서"
-        ],
-        "answer": "I left the cafe early yesterday afternoon because it rained a lot.",
-        "steps": [
-          {
-            "n": 1,
-            "label": "뼈대",
-            "ko": "나는 나왔어요",
-            "hint": "`leave` → 과거형 `left` (주어 + 과거동사)",
-            "answer": "I left."
-          },
-          {
-            "n": 2,
-            "label": "+ 장소",
-            "ko": "카페에서",
-            "hint": "`leave the cafe` — 떠난 장소를 동사 바로 뒤에",
-            "answer": "I left the cafe."
-          },
-          {
-            "n": 3,
-            "label": "+ 시간",
-            "ko": "어제 오후에 일찍",
-            "hint": "`early yesterday afternoon` — 시간 덩어리는 장소 뒤",
-            "answer": "I left the cafe early yesterday afternoon."
-          },
-          {
-            "n": 4,
-            "label": "+ 이유",
-            "ko": "비가 많이 와서",
-            "hint": "`because it rained a lot` — 이유절은 문장 끝에",
-            "answer": "I left the cafe early yesterday afternoon because it rained a lot."
-          }
-        ],
-        "tip": "이유(because)나 시간절(when·before·after)은 문장 끝에 붙이면 돼요. 두 절 모두 과거에 일어난 일이면 동사 시제를 과거형으로 맞춰 주세요."
+      {
+       "label": "+ 장소",
+       "text": "`at the cafe`"
       },
-      "exercises": [
-        {
-          "id": "day2-e1",
-          "no": "유제 1",
-          "ko": "그녀는 일이 끝난 후에 집 근처 식당에서 저녁을 먹었어요.",
-          "parts": [
-            "그녀는 먹었어요",
-            "저녁을",
-            "집 근처 식당에서",
-            "일이 끝난 후에"
-          ],
-          "hints": [
-            {
-              "label": "뼈대",
-              "text": "`have dinner` → 과거형 `had dinner`"
-            },
-            {
-              "label": "+ 장소",
-              "text": "`at a restaurant near home`"
-            },
-            {
-              "label": "+ 시간절",
-              "text": "`after she finished work` (`finish` → `finished`)"
-            }
-          ],
-          "point": "have의 과거형은 had, finish의 과거형은 finished. after + 주어 + 동사 형태로 시간절을 이어 줘요.",
-          "grammar": "뼈대는 `She had dinner`라는 과거 문장이고, `after`로 시작하는 시간절이 뒤에 붙어 순서를 밝혀요. `after` 뒤에는 `주어 + 동사`(`she finished`)가 통째로 와서 '~한 뒤에'라는 뜻을 만들어요. `near home`처럼 `home`은 관사 없이 전치사 뒤에 붙여 '집 근처'라고 말해요.",
-          "answer": "She had dinner at a restaurant near home after she finished work."
-        },
-        {
-          "id": "day2-e2",
-          "no": "유제 2",
-          "ko": "나는 자리에 앉기 전에 카운터에서 따뜻한 라떼를 주문했어요.",
-          "parts": [
-            "나는 주문했어요",
-            "따뜻한 라떼를",
-            "카운터에서",
-            "자리에 앉기 전에"
-          ],
-          "hints": [
-            {
-              "label": "뼈대",
-              "text": "`order a hot latte` → 과거형 `ordered a hot latte`"
-            },
-            {
-              "label": "+ 장소",
-              "text": "`at the counter`"
-            },
-            {
-              "label": "+ 시간절",
-              "text": "`before I sat down` (`sit` → `sat`)"
-            }
-          ],
-          "point": "order는 규칙동사(-ed), sit은 불규칙동사(sat). before 뒤에도 주어 + 과거동사를 써요.",
-          "grammar": "뼈대는 `I ordered a hot latte at the counter`이고, `before` 절이 뒤에 붙어 무엇을 먼저 했는지 알려 줘요. `before` 뒤에도 `주어 + 과거동사`(`I sat down`)가 와서 '~하기 전에'라는 시간절이 돼요. 형용사 `hot`은 관사와 명사 사이(`a hot latte`)에 넣어요.",
-          "answer": "I ordered a hot latte at the counter before I sat down."
-        },
-        {
-          "id": "day2-e3",
-          "no": "유제 응용",
-          "ko": "나는 날씨가 너무 추워서 어젯밤에 집에 도착했을 때 따뜻한 차를 마셨어요.",
-          "parts": [
-            "나는 마셨어요",
-            "따뜻한 차를",
-            "집에 도착했을 때",
-            "어젯밤에",
-            "날씨가 너무 추워서"
-          ],
-          "hints": [
-            {
-              "label": "뼈대",
-              "text": "`drink warm tea` → 과거형 `drank warm tea`"
-            },
-            {
-              "label": "+ 시간절",
-              "text": "`when I got home last night` (`get` → `got`)"
-            },
-            {
-              "label": "+ 이유",
-              "text": "`because it was so cold`"
-            }
-          ],
-          "point": "시간절(when ~)과 이유(because ~) 두 덩어리를 함께 붙일 때, 둘 다 과거 시제(got, was)로 통일해요.",
-          "grammar": "뼈대는 `I drank warm tea last night`이고, 앞뒤로 시간절(`when ~`)과 이유절(`because ~`)을 붙였어요. 절이 셋이라도 각 절은 주어 + 동사를 갖추고 과거형(`drank`, `got`, `was`)으로 시제를 통일해요. `because` 절은 문장 끝에 두면 이유가 자연스럽게 덧붙어요.",
-          "answer": "I drank warm tea when I got home last night because it was so cold."
-        }
-      ],
-      "writing": [
-        {
-          "id": "day2-w1",
-          "no": 1,
-          "ko": "나는 아침에 늦잠을 자서 버스를 놓쳤어요.",
-          "parts": [
-            "나는 놓쳤어요",
-            "버스를",
-            "아침에 늦잠을 자서"
-          ],
-          "hint": "`miss the bus` → `missed`, `because I overslept this morning` (`oversleep` → `overslept`)",
-          "answer": "I missed the bus because I overslept this morning."
-        },
-        {
-          "id": "day2-w2",
-          "no": 2,
-          "ko": "우리는 영화를 본 후에 근처에서 저녁을 먹었어요.",
-          "parts": [
-            "우리는 먹었어요",
-            "저녁을",
-            "근처에서",
-            "영화를 본 후에"
-          ],
-          "hint": "`have dinner` → `had dinner`, `nearby`, `after we watched a movie`",
-          "answer": "We had dinner nearby after we watched a movie."
-        },
-        {
-          "id": "day2-w3",
-          "no": 3,
-          "ko": "그가 나에게 전화했을 때 나는 운전 중이었어요.",
-          "parts": [
-            "나는 운전 중이었어요",
-            "그가 나에게 전화했을 때"
-          ],
-          "hint": "`be driving` → 과거진행 `was driving`, `when he called me`",
-          "answer": "I was driving when he called me."
-        },
-        {
-          "id": "day2-w4",
-          "no": 4,
-          "ko": "나는 잠자리에 들기 전에 내일 입을 옷을 미리 챙겼어요.",
-          "parts": [
-            "나는 미리 챙겼어요",
-            "내일 입을 옷을",
-            "잠자리에 들기 전에"
-          ],
-          "hint": "`prepare my clothes for tomorrow` → `prepared`, `before I went to bed` (`go` → `went`)",
-          "answer": "I prepared my clothes for tomorrow before I went to bed."
-        },
-        {
-          "id": "day2-w5",
-          "no": 5,
-          "ko": "어제는 바람이 많이 불어서 우리는 집에서 쉬었어요.",
-          "parts": [
-            "우리는 쉬었어요",
-            "집에서",
-            "어제는 바람이 많이 불어서"
-          ],
-          "hint": "`rest at home` → `rested at home`, `because it was very windy yesterday`",
-          "answer": "We rested at home because it was very windy yesterday."
-        }
-      ]
-    },
-    {
-      "id": "day3",
-      "day": 3,
-      "unit": "Unit 3",
-      "date": "2026-12-02",
-      "title": "미래(will · be going to) & 현재진행형 + 수단 · 동반",
-      "goal": "앞으로 할 일(will · be going to)과 지금 하는 일(현재진행형)을 뼈대로 말하고, 수단(by)과 동반(with)을 붙여 문장을 늘린다.",
-      "pattern": {
-        "ko": "나는 내일 아침에 친구와 함께 기차로 부산에 갈게요.",
-        "parts": [
-          "나는 갈게요",
-          "부산에",
-          "기차로",
-          "친구와 함께",
-          "내일 아침에"
-        ],
-        "answer": "I'll go to Busan by train with my friend tomorrow morning.",
-        "steps": [
-          {
-            "n": 1,
-            "label": "뼈대",
-            "ko": "나는 갈게요",
-            "hint": "`will + 동사원형` → `I'll go` (그 자리에서 정한 일·의지)",
-            "answer": "I'll go."
-          },
-          {
-            "n": 2,
-            "label": "+ 장소",
-            "ko": "부산에",
-            "hint": "`go to + 장소` → `go to Busan` (`go` 뒤에 `to`)",
-            "answer": "I'll go to Busan."
-          },
-          {
-            "n": 3,
-            "label": "+ 수단 · 동반",
-            "ko": "기차로 · 친구와 함께",
-            "hint": "`by train` (교통수단은 `by + 단수명사`, 관사 없이) → `with my friend` (동반은 수단 뒤)",
-            "answer": "I'll go to Busan by train with my friend."
-          },
-          {
-            "n": 4,
-            "label": "+ 시간",
-            "ko": "내일 아침에",
-            "hint": "`tomorrow morning` — 시간 덩어리는 문장 맨 끝",
-            "answer": "I'll go to Busan by train with my friend tomorrow morning."
-          }
-        ],
-        "tip": "세 가지를 구분해요. ① 지금 하고 있는 일 = 현재진행형 `be동사 + -ing` (I'm going) ② 이미 정해 둔 계획 = `be going to + 동사원형` (I'm going to visit) ③ 그 자리에서 정한 일·의지 = `will + 동사원형` (I'll go). 수단은 `by + 교통수단`(by bus · by train · by car), 동반은 `with + 사람`이고 둘 다 장소 뒤, 시간 앞에 와요."
+      {
+       "label": "+ 시간",
+       "text": "`every weekend`"
       },
-      "exercises": [
-        {
-          "id": "day3-e1",
-          "no": "유제 1",
-          "ko": "그는 지금 사무실에서 동료들과 함께 회의하고 있어요.",
-          "parts": [
-            "그는 회의하고 있어요",
-            "동료들과 함께",
-            "사무실에서",
-            "지금"
-          ],
-          "hints": [
-            {
-              "label": "뼈대",
-              "text": "`have a meeting` → 현재진행 `is having a meeting` (he → is)"
-            },
-            {
-              "label": "+ 동반",
-              "text": "`with his colleagues` — 동반은 목적어 바로 뒤"
-            },
-            {
-              "label": "+ 장소 · 시간",
-              "text": "`at the office now` — 장소 다음에 시간"
-            }
-          ],
-          "point": "지금 하고 있는 일은 `be동사 + -ing`. 동반 `with`는 목적어 뒤, 장소·시간은 그 뒤에 차례로 둬요.",
-          "grammar": "뼈대는 `He is having a meeting`, 즉 `be동사 + -ing`(현재진행형)예요. `have a meeting`처럼 `have + 명사`는 '회의를 하다'라는 동작이 돼서 진행형으로 쓸 수 있어요. 뒤에 `with + 사람` → `at + 장소` → `now`를 붙여 '누구와 → 어디서 → 지금' 순으로 알려 줘요.",
-          "answer": "He's having a meeting with his colleagues at the office now."
-        },
-        {
-          "id": "day3-e2",
-          "no": "유제 2",
-          "ko": "제가 내일 아침에 버스로 역까지 데려다드릴게요.",
-          "parts": [
-            "제가 데려다드릴게요",
-            "당신을 역까지",
-            "버스로",
-            "내일 아침에"
-          ],
-          "hints": [
-            {
-              "label": "뼈대",
-              "text": "`take + 사람 + to + 장소` → `take you to the station`"
-            },
-            {
-              "label": "+ 수단",
-              "text": "`by bus` — 교통수단은 관사 없이 `by + 명사`"
-            },
-            {
-              "label": "+ 시간",
-              "text": "`tomorrow morning` — 문장 끝"
-            }
-          ],
-          "point": "말하는 순간 정한 일·의지는 `will`. `take A to B`(A를 B로 데려다주다)는 사람이 먼저, 장소가 뒤예요.",
-          "grammar": "뼈대는 `I'll take you to the station`으로, `will + 동사원형`은 그 자리에서 정한 일을 나타내요. `take A to B`는 A(사람)를 먼저, B(장소)를 뒤에 두는 동사 틀이에요. 수단은 `by + 교통수단`(`by bus`)으로 쓰고, 이때 관사는 붙이지 않아요.",
-          "answer": "I'll take you to the station by bus tomorrow morning."
-        },
-        {
-          "id": "day3-e3",
-          "no": "유제 응용",
-          "ko": "나는 지금 친구와 함께 카페에서 공부하고 있고, 이따가 버스로 집에 갈 거예요.",
-          "parts": [
-            "나는 공부하고 있어요",
-            "친구와 함께",
-            "카페에서",
-            "지금",
-            "이따가 버스로 집에 갈 거예요"
-          ],
-          "hints": [
-            {
-              "label": "뼈대",
-              "text": "`study` → 현재진행 `I'm studying`"
-            },
-            {
-              "label": "+ 동반 · 장소 · 시간",
-              "text": "`with my friend at a cafe now` — 동반 → 장소 → 시간"
-            },
-            {
-              "label": "+ 미래",
-              "text": "`, and I'm going to go home by bus later` — 이미 정한 계획은 `be going to`"
-            }
-          ],
-          "point": "지금 하는 일(현재진행형)과 앞으로 할 계획(be going to)을 `and`로 이어요. 접속사 앞뒤로 각각 주어 + 동사를 갖춰요.",
-          "grammar": "`and`로 두 문장을 이어 한 문장에 담았어요. 앞은 지금 하는 일(`I'm studying`), 뒤는 앞으로의 계획(`I'm going to go`)이라서 서로 다른 표현을 써요. 접속사 앞뒤에는 각각 주어 + 동사가 있는 절이 와요.",
-          "answer": "I'm studying at a cafe with my friend now, and I'm going to go home by bus later."
-        }
-      ]
+      {
+       "label": "+ 목적",
+       "text": "`to relieve stress` (`to + 동사원형`)"
+      }
+     ],
+     "point": "3인칭 단수 주어(she) → 일반동사에 -s. 목적 덩어리는 문장 맨 끝에.",
+     "grammar": "뼈대는 `주어 + 동사 + 목적어`(`She reads books`)이고, 뒤에 장소 → 빈도 → 목적을 차례로 붙여요. `to + 동사원형`은 '~하려고'라는 목적을 나타내는 덩어리로, 문장 끝에 두면 '무엇을 하려고'가 분명해져요. 영어는 '누가 무엇을 → 어디서 → 언제 → 왜' 순으로 덩어리를 늘어놓는 편이에요.",
+     "answer": "She reads books at the cafe every weekend to relieve stress."
     },
     {
-      "id": "day4",
-      "day": 4,
-      "unit": "주아쌤 소리튜닝 100일",
-      "date": "2026-12-03",
-      "title": "소리튜닝 Day 1 · 내용어는 터뜨리고 기능어는 흘리기",
-      "goal": "중요한 말(내용어)만 또렷하게 터뜨리고 기능어는 힘을 빼서 흘리며, 리듬·호흡·강세로 네 문장을 말한다.",
-      "videoUrl": "https://www.youtube.com/watch?v=CzpI0bgBXU0&list=PLJv1Fpdyo3rb1igDgMGZnSJUprVb9MtmU&index=3",
-      "videoTitle": "영어 소리튜닝 프로젝트 Day 1 (New Version)",
-      "videoDuration": "15:59",
-      "exercises": [
-        {
-          "id": "st-day1-1",
-          "no": "문장 1",
-          "ko": "그리고 너는 UN에서 연설할 기회가 있었지.",
-          "hints": [
-            {
-              "label": "기능어",
-              "text": "`and` · `you` · `got to`는 힘을 쭉 빼고 빠르게. `got to`는 '가라'처럼 한 덩어리로 붙여요."
-            },
-            {
-              "label": "내용어",
-              "text": "`speak`와 `UN`만 또렷하게 — 자음 위주로 상대 귀에 꽂듯이 터뜨려요. 힘을 빡 주는 게 아니라 촛불 끄듯 배만 살짝."
-            },
-            {
-              "label": "발음",
-              "text": "`speak`의 s+p는 둘 다 주인공(`스프`), 뒤 모음을 준비하며 터뜨려요. 긴 '이' 소리는 입을 벌린 채 끝을 한 음 내려요. `UN`은 '유' + 약한 '언', 강세는 뒤."
-            },
-            {
-              "label": "연음",
-              "text": "`speak at`은 k와 a가 자석처럼 붙어 '스피캣', `at the`는 약하게 지나가요."
-            }
-          ],
-          "point": "`got to`는 여기서 '~해야 한다'가 아니라 '~할 기회를 가졌다'는 뜻으로, 설렘이 섞인 뉘앙스예요. 내용어만 터뜨리고 기능어는 흘려야 원어민처럼 들려요.",
-          "grammar": "`get to + 동사원형`은 '~할 기회를 얻다, ~하게 되다'라는 뜻이에요. 과거 일이라 `got`을 쓰고 뒤에는 동사원형 `speak`를 써요. `at the UN`처럼 기관·장소 앞에는 전치사 `at`을 붙여요.",
-          "answer": "And you got to speak at the UN."
-        },
-        {
-          "id": "st-day1-2",
-          "no": "문장 2",
-          "ko": "어땠어? (상대에게 그 일이 어땠는지 감정을 넣어 묻기)",
-          "hints": [
-            {
-              "label": "강세",
-              "text": "`What`과 `that`에 힘을 주고, `was`는 입술을 둥글게 모아 진동만 살짝."
-            },
-            {
-              "label": "발음",
-              "text": "`that`은 여기서 지시대명사라 또렷하게 — 혀끝을 윗니 사이로 살짝 내밀어 짧은 '애'."
-            },
-            {
-              "label": "리듬",
-              "text": "내용어가 둘이면 한쪽을 더 내보내요. 둘 다 똑같이 뱉으면 기계처럼 들려요."
-            }
-          ],
-          "point": "무미건조하게 읽으면 공격적으로 들려요. 감정을 넣어 '어땠어?'라고 물어요.",
-          "grammar": "`What is/was A like?`는 'A는 어떤가요?'라고 성질이나 느낌을 묻는 틀이에요. 과거 일을 물으니 `was`를 써요. 여기서 `like`는 동사 '좋아하다'가 아니라 전치사로, '어떤'이라는 뜻을 만들어요.",
-          "answer": "What was that like?"
-        },
-        {
-          "id": "st-day1-3",
-          "no": "문장 3",
-          "ko": "그거 대단했어? (어땠는지 되묻기)",
-          "hints": [
-            {
-              "label": "기능어",
-              "text": "이번 `that`은 힘을 뺀 기능어라 `was that`이 한 단어처럼 붙어 '워쩃'처럼 지나가요."
-            },
-            {
-              "label": "강세",
-              "text": "`amazing`은 가운데 음절 `-ma-`에 강세, 앞뒤는 빠르게."
-            }
-          ],
-          "point": "같은 `that`도 지시대명사일 때는 내용어, 연결어일 때는 기능어로 힘이 빠져요. 강세 자리만 바꿔도 훨씬 자연스러워져요.",
-          "grammar": "`be동사 + 주어 + 형용사?` 어순으로 답이 yes/no인 의문문을 만들어요. 과거 일이므로 `is`가 아니라 `was`를 주어 앞에 둬요. 대답은 `Yes, it was.` / `No, it wasn't.`처럼 `it`으로 받아요.",
-          "answer": "Was that amazing?"
-        },
-        {
-          "id": "st-day1-4",
-          "no": "문장 4",
-          "ko": "나 그때 완전 긴장했잖아. (누가 뭐랬는지 전할 때)",
-          "hints": [
-            {
-              "label": "표현",
-              "text": "`I was like`는 '나는 ~라고 말했어 / 나 그때 ~했어' — `I thought` · `I said`를 캐주얼하게 바꾼 표현이에요. 힘 빼고 아주 빠르게."
-            },
-            {
-              "label": "발음",
-              "text": "`so`는 '오'가 아니라 '오우' — 끝까지 두 소리를 다 내요."
-            },
-            {
-              "label": "발음",
-              "text": "`nervous`는 첫 음절 `ner-`에 강세. r은 코로 숨이 나가는 비음이라 혀끝을 입천장 쪽으로 올려 코가 움직이게, `-vous`는 약하게."
-            },
-            {
-              "label": "강세",
-              "text": "`so`와 `nervous` 중 하나를 더 내보내요 (강의에서는 `so`를 더 뱉었어요)."
-            }
-          ],
-          "point": "`you know` 같은 필러는 생각을 버티는 소리라 힘을 빼고, 인용한 뒤의 핵심어(`nervous`)에 힘을 실어요.",
-          "grammar": "`be like`는 회화에서 '~라고 말했다, ~한 상태였다'를 옮길 때 쓰는 구어 표현이에요. `I was like, + 감정이나 인용` 형태로 뒤에 형용사나 말이 와요. `so + 형용사`는 '정말 ~한'이라는 강조예요.",
-          "answer": "I was like, so nervous."
-        }
-      ]
+     "id": "day1-e2",
+     "no": "유제 2",
+     "ko": "그는 아무리 바빠도 항상 제시간에 점심을 먹어요.",
+     "parts": [
+      "그는 항상 먹어요",
+      "점심을",
+      "제시간에",
+      "아무리 그가 바빠도"
+     ],
+     "hints": [
+      {
+       "label": "뼈대",
+       "text": "`always have lunch` → he라서 `always has lunch` (빈도부사는 일반동사 앞)"
+      },
+      {
+       "label": "+ 시간",
+       "text": "`on time` (제시간에)"
+      },
+      {
+       "label": "+ 양보",
+       "text": "`no matter how busy he is` — `busy`만 바꿔서 응용"
+      }
+     ],
+     "point": "have의 3인칭 단수는 has. `no matter how + 형용사 + 주어 + be동사` 구조는 문장 끝이나 문장 앞에 올 수 있어요.",
+     "grammar": "뼈대는 `He always has lunch on time`이고, 뒤에 양보절 `no matter how busy he is`를 붙였어요. 양보절은 `how` 뒤에 형용사 → 주어 → 동사 순서를 지키고, 이 절을 지워도 앞 문장은 온전해요. 이렇게 덧붙이는 절은 문장 끝에 두면 본말이 앞에 남아 읽기 쉬워요.",
+     "answer": "He always has lunch on time no matter how busy he is."
     },
     {
-      "id": "day5",
-      "day": 5,
-      "unit": "주아쌤 소리튜닝 100일",
-      "date": "2026-12-04",
-      "title": "소리튜닝 Day 2 · 나이 묻고 답하기 — h 발성 · gonna 축약 · not even 연음",
-      "goal": "h를 숨으로 터뜨려 '하우'를 만들고 how old는 w로 붙여 '하월드', gonna와 not even은 기능어처럼 뭉개서 나이를 묻고 답하는 네 문장을 말한다.",
-      "videoUrl": "https://www.youtube.com/watch?v=wHf-qqQ978c&list=PLJv1Fpdyo3rb1igDgMGZnSJUprVb9MtmU&index=4",
-      "videoTitle": "영어 소리튜닝 프로젝트 Day 2 (New Version)",
-      "videoDuration": "20:16",
-      "exercises": [
-        {
-          "id": "st-day2-1",
-          "no": "문장 1",
-          "ko": "너 몇 살이야?",
-          "hints": [
-            {
-              "label": "발성",
-              "text": "`h`는 목을 조이지 말고 숨을 '하' 하고 터뜨려요. 달리기 한 뒤 숨을 몰아쉬는 그 소리에요. 배가 살짝 들어갔다 나오는 정도면 돼요."
-            },
-            {
-              "label": "이중모음",
-              "text": "`how`는 '하'에서 멈추지 말고 '하우'까지 — '아'에서 '우'로 입모양이 변해야 해요. 대부분 '하'만 내고 끝내요."
-            },
-            {
-              "label": "연음",
-              "text": "'아우'로 끝난 모음 뒤에 또 모음이 오면 `w`가 숨어 있어요. 그래서 `how old`는 '하우 올드'가 아니라 '하월드'처럼 붙어요."
-            },
-            {
-              "label": "기능어",
-              "text": "`are you`는 힘 빼고 '슈아'(r이 섞인 소리)로 뭉개요. '아-유'를 또박또박 하지 않아요."
-            },
-            {
-              "label": "강세",
-              "text": "`how`와 `old`가 둘 다 내용어라 둘 다 뱉어요. 어느 쪽을 더 뱉을지는 본인이 정하면 되고, 강의에서는 `how`를 세게 시작했어요."
-            }
-          ],
-          "point": "h는 지르는 소리가 아니라 숨을 터뜨리는 소리예요. `how old`가 '하월드'로 붙으면 뒤의 `old`에 힘이 자연스럽게 실려요. `you`는 '유'가 아니라 '여·야'에 가깝게 흘려요.",
-          "grammar": "나이를 물을 때는 `How old + be동사 + 주어?` 어순을 써요. `how`는 '얼마나'라는 의문사로 형용사 `old`와 붙어 '몇 살'이 돼요. 대답은 `I'm twenty.`처럼 `be동사`로 해요.",
-          "answer": "How old are you?"
-        },
-        {
-          "id": "st-day2-2",
-          "no": "문장 2",
-          "ko": "나는 스무 살이 될 거야. (생일이 아직 안 지나 스무 살이 아닐 때)",
-          "hints": [
-            {
-              "label": "축약",
-              "text": "`I'm going to`를 또박또박 말하지 않고 `I'm gonna`로 뭉개요. `I'm`은 m만 남아 '음·암'처럼 들려요."
-            },
-            {
-              "label": "기능어",
-              "text": "`gonna`와 `be`는 기능어라 아주 빠르고 힘없이 '거너 비'로 지나가요."
-            },
-            {
-              "label": "내용어",
-              "text": "`twenty`가 이 문장의 주인공 — '트웬티'를 다 터뜨리지 말고 `twen-`에 힘을 주고 `-ty`는 가볍게 눌러요."
-            },
-            {
-              "label": "표현",
-              "text": "아직 그 나이가 아니고 곧 될 때는 `I'm twenty`가 아니라 `I'm gonna be twenty`라고 해요. 생일이 11~12월이라 아직 안 됐을 때 자주 써요."
-            }
-          ],
-          "point": "`gonna be`는 한 덩어리로 굴려 '암거나 비'처럼 들려요. 뒤에 나이·신분을 붙여 '곧 ~가 될 거야'라는 뜻으로 써요.",
-          "grammar": "`gonna`는 `going to`를 소리대로 적은 구어 표기로, 뒤에 동사원형이 와요. 여기서는 `be`가 와서 '~가 될 거야'라는 뜻이에요. 아직 생일이 지나지 않은 상태를 말하니 `be going to`로 미래를 나타내요.",
-          "answer": "I'm gonna be twenty."
-        },
-        {
-          "id": "st-day2-3",
-          "no": "문장 3",
-          "ko": "너 아직 스무 살도 안 됐잖아.",
-          "hints": [
-            {
-              "label": "연음",
-              "text": "`not even`은 '낫 이븐'이 아니라 '나리븐' — t가 부드러운 l 소리처럼 n에 붙어요. n과 t는 혀끝 위치가 같아서 그래요."
-            },
-            {
-              "label": "발음",
-              "text": "`even`의 n은 혀끝을 윗잇몸에 붙인 채 코로 울리는 비음이에요. 한국어 '은' 느낌을 살짝 넣어요."
-            },
-            {
-              "label": "축약",
-              "text": "`you're`는 `your`와 소리가 같아요. '유어'를 또박또박 하지 말고 '여·요'로 흘려요."
-            },
-            {
-              "label": "강세",
-              "text": "`twenty`를 확실히 뱉고 `not even`은 빠르게 — '아직 그것도 안 됐다'는 놀람을 얹어요."
-            }
-          ],
-          "point": "`not even`은 '~조차 아니다'라는 뜻이에요. 아직 그 정도에도 못 미친다고 놀라거나 강조할 때 쓰고, 기능어는 뭉개고 `twenty`만 살려요.",
-          "grammar": "`not even + 명사·숫자`는 '~조차 아니다'라는 뜻으로, 기대에 못 미친다는 느낌을 줘요. `be동사` 뒤에 `not`을 붙여 부정문을 만들어요. 숫자 `twenty`는 나이를 셀 때 `-s` 없이 그대로 써요.",
-          "answer": "You're not even twenty."
-        },
-        {
-          "id": "st-day2-4",
-          "no": "문장 4",
-          "ko": "그때 몇 살이었어?",
-          "hints": [
-            {
-              "label": "표현",
-              "text": "지난 일이라 `are`가 아니라 `were`를 써요 (`you`의 과거는 `were`)."
-            },
-            {
-              "label": "기능어",
-              "text": "`were`는 기능어라 '워' 정도로 약하게, `you`도 '여'로 흘려요."
-            },
-            {
-              "label": "억양",
-              "text": "의문사가 앞에 오는 질문은 끝을 올리지 않고 내려요. `how`를 높게 시작해 끝을 떨어뜨려요."
-            },
-            {
-              "label": "연음",
-              "text": "`how old`는 여전히 '하월드', `were you`는 '워여'처럼 붙어요."
-            }
-          ],
-          "point": "`How old are you?`의 과거형이 `How old were you?`예요. '막 몇 살이었어?'처럼 지난 일을 물을 때 써요.",
-          "grammar": "`How old are you?`의 과거형이라 `be동사`가 `were`로 바뀌어요. 주어 `you`에는 `are/were`, `I·he·she`에는 `was`를 짝지어 써요. 뒤에 `then`(그때)을 붙이면 시점이 더 분명해져요.",
-          "answer": "How old were you?"
-        }
-      ]
-    },
-    {
-      "id": "day6",
-      "day": 6,
-      "unit": "소리튜닝 Day 3",
-      "date": "2026-12-07",
-      "videoUrl": "https://www.youtube.com/watch?v=RnyDwUBv2yM&list=PLJv1Fpdyo3rb1igDgMGZnSJUprVb9MtmU&index=5",
-      "videoTitle": "영어 소리튜닝 프로젝트 Day 3 (New Version)",
-      "videoDuration": "22:20",
-      "title": "소리튜닝 Day 3 · 한 호흡 리듬과 반자음 y · 스톱사운드",
-      "goal": "내용어만 강하게 뱉고 기능어는 한 덩어리로 흘리며, 반자음 y·스톱사운드·f 숨 빼기까지 실전 리듬으로 네 문장을 말한다.",
-      "exercises": [
-        {
-          "id": "st-day3-1",
-          "no": "문장 1",
-          "ko": "첫 남자친구를 사귀었을 때 내가 한 열다섯 살쯤이었어요.",
-          "hints": [
-            {
-              "label": "강세·호흡",
-              "text": "`fifteen`(뒤 `teen` 강세!) · `had` · `first` · `boyfriend`만 촛불 끄듯 뱉고, `I was about`은 기능어처럼 한 번에 흘려요."
-            },
-            {
-              "label": "발음(f)",
-              "text": "`fifteen`, `first`의 `f`는 입술을 깨물지 말고 윗니와 아랫입술 사이 틈으로 바람만 일정하게 새어 나가게 해요."
-            },
-            {
-              "label": "스톱사운드",
-              "text": "`had my`는 '해드 마이'로 터뜨리지 않고 혀끝을 입천장에 대고 잠깐 멈췄다 `my`로 넘겨요. `first boyfriend`도 `t`를 살짝 빼도 돼요."
-            },
-            {
-              "label": "문장 확장",
-              "text": "`I was [나이] when [과거 사건]` 틀로 `I was twelve when it happened.`처럼 응용할 수 있어요."
-            }
-          ],
-          "point": "`fifteen`은 뒤(`teen`)에 강세가 있어 `fifty`(앞 강세)와 구분돼요. 앞에 `about`을 붙이면 '한 ~쯤'이라는 어림 느낌이 살아나요.",
-          "grammar": "`when + 주어 + 동사`로 '~했을 때'라는 시간절을 만들어 뒤에 붙여요. 두 절 모두 과거 일이라 `was`, `had`로 시제를 맞춰요. `about + 숫자`는 '대략 ~쯤', `my first + 명사`는 '내 첫 ~'이라는 뜻이에요.",
-          "answer": "I was about fifteen when I had my first boyfriend."
-        },
-        {
-          "id": "st-day3-2",
-          "no": "문장 2",
-          "ko": "진지한 사이였어?",
-          "hints": [
-            {
-              "label": "강세",
-              "text": "`serious` 하나만 강하게 뱉고, 앞의 `was it`은 힘을 빼서 '워짓'처럼 붙여서 가볍게 흘려요."
-            },
-            {
-              "label": "발음",
-              "text": "`serious`는 '시리어스'가 아니라 입술을 살짝 웃는 모양으로 뺀 채 힘을 빼고 내는 짧은 `이/에` 중간 소리로 시작해요."
-            },
-            {
-              "label": "스톱사운드",
-              "text": "`was it` 뒤 `t`는 입안에서 살짝 끊어 주고 `serious`로 넘어가요."
-            },
-            {
-              "label": "뉘앙스",
-              "text": "'진지한 연애/관계였어?'라고 가볍게 되물을 때 자주 쓰는 표현이에요."
-            }
-          ],
-          "point": "`Was it serious?`처럼 짧은 질문은 핵심 단어(`serious`) 하나만 살리고 앞의 `was it`은 작게 굴려야 원어민 리듬이 나와요.",
-          "grammar": "주어가 `it`이고 과거를 묻는 `be동사` 의문문이라 `Was it ~?` 어순이에요. 형용사 `serious`는 보어로 동사 뒤에 와요. 앞에 나온 명사(관계)를 `it`으로 받아 짧게 묻는 방식이에요.",
-          "answer": "Was it serious?"
-        },
-        {
-          "id": "st-day3-3",
-          "no": "문장 3",
-          "ko": "네, 한 1년 정도 같이 있었으니까요.",
-          "hints": [
-            {
-              "label": "반자음 y",
-              "text": "`yeah`, `year`의 `y`는 혀끝을 아래 앞니 안쪽에 대고 꾹 눌러 마찰을 만들어 줘야 소리가 뭉개지지 않아요."
-            },
-            {
-              "label": "강세·연음",
-              "text": "`together`의 `ge`와 `year`만 뱉고, `we were`는 '위워'로 힘 빼고 흘려요. `together`의 `t`는 모음 사이에서 약해져 `d`처럼 들릴 수도 있어요."
-            },
-            {
-              "label": "기능어",
-              "text": "`for a`는 '포 어'로 끊지 말고 슈아처럼 '퍼러'로 가볍게 붙여 `year`로 넘겨요."
-            },
-            {
-              "label": "표현",
-              "text": "`be together for + 기간` = '~ 동안 사귀다/함께 지내다'."
-            }
-          ],
-          "point": "`yeah`와 `year`처럼 `y`로 시작하는 말은 혀를 아래 앞니 뒤에 눌러 반자음 소리를 만들어야 훨씬 또렷하고 선명해져요.",
-          "grammar": "`for + 기간`은 '~동안'이라는 뜻으로, 얼마나 이어졌는지 말할 때 써요. 주어 `we`에 맞춰 `be동사`는 `were`를 써요. `together`는 '함께'라는 부사로 동사 뒤에 놓여요.",
-          "answer": "Yeah, we were together for a year."
-        },
-        {
-          "id": "st-day3-4",
-          "no": "문장 4",
-          "ko": "아, 그렇구나. 그랬던 것 같네.",
-          "hints": [
-            {
-              "label": "이중모음",
-              "text": "`okay`는 '오케이'가 아니라 `o`를 '오우' 이중모음으로 시작하고 뒤 `kay`에 강세를 줘요."
-            },
-            {
-              "label": "강세·스톱사운드",
-              "text": "`guess`만 확실히 뱉고, `I`와 `it was`는 힘을 뺀 채 `it`의 `t`를 멈춰 살짝 끊어 주면 상대 귀에는 `guess`가 또렷하게 들려요."
-            },
-            {
-              "label": "표현",
-              "text": "상대 말을 받아 '아 그래, 그랬던 것 같네'라고 가볍게 맞장구칠 때 써요."
-            },
-            {
-              "label": "뉘앙스",
-              "text": "앞선 `Was it serious?`를 받아 `serious`를 반복하지 않고 `it was`로 깔끔하게 대답해요."
-            }
-          ],
-          "point": "`I guess it was.`는 `guess`에만 힘을 주고 나머지는 흘리는 게 핵심이에요. 앞 문장의 형용사(`serious`)를 생략하고 `it was`로 받아요.",
-          "grammar": "`I guess + 문장`은 '~인 것 같아요'라고 짐작을 말하는 틀이에요. 앞 문장의 형용사를 되풀이하지 않고 `it was`로만 받아도 뜻이 통해요. 이렇게 동사만 남겨 받는 표현을 대동사라고 해요.",
-          "answer": "Oh, okay, I guess it was."
-        }
-      ]
-    },
-    {
-      "id": "day7",
-      "day": 7,
-      "unit": "소리튜닝 Day 4",
-      "date": "2026-12-08",
-      "videoUrl": "https://www.youtube.com/watch?v=Vg5LrntMB5w&list=PLJv1Fpdyo3rb1igDgMGZnSJUprVb9MtmU&index=6",
-      "videoTitle": "영어 소리튜닝 프로젝트 Day 4 (New Version)",
-      "videoDuration": "20:02",
-      "title": "소리튜닝 Day 4 · mouth 동사 발음 · would(과거 습관) · couldn't help",
-      "goal": "'입 모양만 내다'라는 뜻의 동사 mouth를 명사와 구분해 내고, would로 과거의 반복 습관을, couldn't help로 '어쩔 수 없었다'를 실전 리듬으로 말한다.",
-      "exercises": [
-        {
-          "id": "st-day4-1",
-          "no": "문장 1",
-          "ko": "(네가) 댄 대사를 입 모양으로 따라 하고 있잖아.",
-          "hints": [
-            {
-              "label": "강세·리듬",
-              "text": "`You're mouthing`은 '바나나'처럼 한 덩어리 리듬으로 굴리고, `Dan's`와 `lines`만 촛불 끄듯 터뜨려요."
-            },
-            {
-              "label": "발음(동사 mouth)",
-              "text": "명사 mouth(입)와 스펠링은 같지만 동사로 쓰면 '입 모양만 내다'라는 뜻이에요. 끝 `th`는 '스'가 아니라 목을 울리는 유성음(/ð/)으로, 혀끝을 윗니 사이로 살짝 내밀어요."
-            },
-            {
-              "label": "아포스트로피",
-              "text": "`you're`의 돼지꼬리(')는 `you are`의 줄임을 알려 주는 표시예요. 그래서 뒤에 `~ing`가 오는 동사 자리가 되고, 소유격 `your`와 소리가 같아도 문장이 전혀 달라져요."
-            },
-            {
-              "label": "복수 s",
-              "text": "`Dan's`의 `s`는 앞 `n`이 유성음이라 /z/로 울리고, `lines`의 `s`도 /z/예요."
-            }
-          ],
-          "point": "`mouth`는 명사(입)와 동사(입 모양만 내다)의 소리가 다르지 않고 문장 속 역할로 뜻이 갈려요. 동사일 때 `th`를 목울림으로 내야 '어색한 마우스'가 아니라 원어민 소리가 돼요.",
-          "grammar": "`mouth`는 명사 '입'이지만 여기서는 동사로 '입 모양만 내다'라는 뜻이에요. 현재진행형 `be + -ing`라서 `mouthing`으로 써요. 소유격 `Dan's`는 '댄의'라는 뜻으로 명사 앞에 붙어요.",
-          "answer": "You're mouthing Dan's lines."
-        },
-        {
-          "id": "st-day4-2",
-          "no": "문장 2",
-          "ko": "(그때는) 댄 대사를 입 모양으로 따라 하곤 했어요.",
-          "hints": [
-            {
-              "label": "would의 뜻",
-              "text": "여기 `would`는 '~할 것이다'가 아니라 **과거에 반복해서 하던 일**을 말해요. '~하곤 했다'로 옮기면 딱 맞아요."
-            },
-            {
-              "label": "발음(축약)",
-              "text": "`I would`는 '아이 우드'로 또박또박 말해도 되고, 회화에서는 `I'd`('아이드')로 줄여도 돼요. `would`의 `d`는 세게 터뜨리지 않아요."
-            },
-            {
-              "label": "리듬",
-              "text": "`I would`는 기능어처럼 힘을 빼고, `mouth`·`Dan's`·`lines`를 터뜨려요. `mouth`의 '아우'는 입이 '아→우'로 변해야 해요."
-            }
-          ],
-          "point": "`I would + 동사`는 '한 번 한 일'이 아니라 '여러 번 반복한 일'이라는 점이 과거형과 달라요. 영상에서 주아쌤이 꼭 짚은 구분이에요.",
-          "grammar": "`would + 동사원형`은 과거에 되풀이해 하던 일을 '~하곤 했다'로 말할 때 써요. 한 번만 한 일이면 과거형(`I mouthed ~`)으로 써요. 조동사 뒤에는 늘 동사원형이 와요.",
-          "answer": "I would mouth Dan's lines."
-        },
-        {
-          "id": "st-day4-3",
-          "no": "문장 3",
-          "ko": "어쩔 수가 없었어요.",
-          "hints": [
-            {
-              "label": "연음·스톱사운드",
-              "text": "`couldn't help`는 '쿠든트 헬프'로 끊지 않고, `t`에서 혀끝을 잠깐 멈췄다 바로 `h`로 넘겨 '쿠든헬프'처럼 붙여요."
-            },
-            {
-              "label": "강세",
-              "text": "`myself`의 `self`에 강세를 줘요. `I couldn't`는 기능어처럼 빠르게 흘려요."
-            },
-            {
-              "label": "뉘앙스",
-              "text": "`can't/couldn't help myself`는 '내가 어쩔 수 없다·본능이라 참을 수 없다'는 뜻이에요. `It`만 쓰면 '상황이 어쩔 수 없었다'로 가벼워져요."
-            },
-            {
-              "label": "과거형",
-              "text": "지금 습관이면 `I can't help it`, 지난 일이면 `I couldn't help it`으로 시제만 바꿔요."
-            }
-          ],
-          "point": "`help`는 '돕다'가 아니라 '참다·막다'로도 쓰여요. 그래서 `can't help`가 '어쩔 수 없다'가 되고, 사람이 이미 하는 행동을 입에 올릴 때 입에 붙는 표현이에요.",
-          "grammar": "`couldn't help + -ing` 또는 `help oneself`는 '참을 수 없다, 어쩔 수 없다'라는 뜻이에요. 재귀대명사 `myself`는 주어 `I`와 같은 사람을 가리켜요. 과거 일이라 `can't`가 아니라 `couldn't`를 써요.",
-          "answer": "I couldn't help myself."
-        },
-        {
-          "id": "st-day4-4",
-          "no": "문장 4",
-          "ko": "웃으시지만, 이거 사실 저한테는 꽤 트라우마예요.",
-          "hints": [
-            {
-              "label": "강세",
-              "text": "`actually`는 기능어처럼 '액추얼리'로 빠르게 흘리고, `quite`와 `traumatic`을 터뜨려요."
-            },
-            {
-              "label": "발음(quite)",
-              "text": "`quite`는 '콰이트'로, `qui`의 '아우' 이중모음에서 입모양이 '아→우'로 확실히 변해야 해요."
-            },
-            {
-              "label": "발음(traumatic)",
-              "text": "강세는 뒤쪽 `ma`에 두고 '트러매틱'처럼 짧게, 끝 `t`는 약하게 끊어요."
-            },
-            {
-              "label": "뉘앙스",
-              "text": "`quite`는 '꽤·상당히'로 강조를 살짝 누그러뜨리면서 세게 만드는 부사예요."
-            }
-          ],
-          "point": "`actually`는 문장 안에서 거의 소리를 먹고 들어가요. 강한 단어(`quite`, `traumatic`)만 남겨도 같은 뜻이 그대로 전달돼요.",
-          "grammar": "세미콜론(`;`)은 두 문장을 한 줄에 이어 놓을 때 써요. 앞은 현재 사실 `You laugh`, 뒤는 `this is ~`로 각각 주어 + 동사를 갖춰요. `for me`는 '나에게는'이라는 뜻으로 형용사 뒤에 붙어 판단의 기준을 밝혀요.",
-          "answer": "You laugh; this is actually quite traumatic for me."
-        }
-      ]
-    },
-    {
-      "id": "day8",
-      "day": 8,
-      "unit": "소리튜닝 Day 5",
-      "date": "2026-12-09",
-      "videoUrl": "https://www.youtube.com/watch?v=ZTSQ8nwveJ8&list=PLJv1Fpdyo3rb1igDgMGZnSJUprVb9MtmU&index=7",
-      "videoTitle": "영어 소리튜닝 프로젝트 Day 5 (New Version)",
-      "videoDuration": "23:17",
-      "title": "소리튜닝 Day 5 · 한 호흡 묶기와 s+sh 연음 · 부가의문문 리듬",
-      "goal": "짧은 문장을 한 호흡으로 굴리고, 코 비음 m과 s+sh 연음(this show), 부가의문문(do you?)의 강세 리듬을 살려 다섯 문장을 말한다.",
-      "exercises": [
-        {
-          "id": "st-day5-1",
-          "no": "문장 1",
-          "ko": "괜찮아, 친구?",
-          "hints": [
-            {
-              "label": "호흡·리듬",
-              "text": "세 단어지만 끊지 말고 복식으로 숨을 마신 뒤 마치 한 단어처럼 한 호흡으로 훅 지나가요."
-            },
-            {
-              "label": "발음(okay)",
-              "text": "`o`가 아니라 `a` 이중모음('오우케이')이에요. 뒤쪽 `kay`에 강세를 두고 끝까지 '에이' 소리를 살려 주세요."
-            },
-            {
-              "label": "발음(pal)",
-              "text": "'친구'라는 뜻의 `pal`은 스마일한 상태에서 뒤턱을 떨어뜨리는 애(/æ/) 소리로 발음해요."
-            }
-          ],
-          "point": "쉼표가 보여도 꼭 쉴 필요 없어요. `You`는 힘을 빼고, `okay`의 `kay`와 `pal`만 리듬에 맞춰 살리면 원어민처럼 한 덩어리로 들려요.",
-          "grammar": "회화에서는 `Are you okay?`에서 `Are`를 생략하고 `You okay?`로 말해요. 형용사 `okay`가 주어 뒤에 오는 구어 어순이에요. `pal`은 친구를 부르는 호칭이라 이름처럼 문장 끝에 붙여요.",
-          "answer": "You okay, pal?"
-        },
-        {
-          "id": "st-day5-2",
-          "no": "문장 2",
-          "ko": "무슨 일이야? 왜 그래?",
-          "hints": [
-            {
-              "label": "자음 쏘기",
-              "text": "첫 단어 `w`는 모음('와')이 아니라 자음 입모양에서 쏘아 내고, `ts`와 `th`를 끊지 말고 '와츠더'처럼 붙여서 넘겨요."
-            },
-            {
-              "label": "비음 m",
-              "text": "`matter`의 `m`은 입술을 다물었을 때 코의 진동을 느끼며 코로 내는 비음(/m/)이에요. 모음은 뒤턱을 여는 `/æ/`예요."
-            },
-            {
-              "label": "리듬·강약",
-              "text": "중요한 두 단어를 똑같은 힘으로 뱉으면 로봇처럼 들려요. 뒤쪽 단어(`matter`)에 조금 더 힘을 실어 리듬감을 주세요."
-            }
-          ],
-          "point": "`matter`의 `tt`는 모음 사이에서 부드럽게 굴러가는 소리('매러')로 내도 자연스러워요. 두 핵심 단어 중 한쪽에 무게를 더 싣는 것이 핵심이에요.",
-          "grammar": "`What's the matter?`는 '무슨 일이야?'라는 관용 표현이에요. `matter`는 '문제·일'이라는 뜻의 명사라서 관사 `the`를 붙여요. `What is + 명사?` 어순으로 무엇인지 묻는 문장이에요.",
-          "answer": "What's the matter?"
-        },
-        {
-          "id": "st-day5-3",
-          "no": "문장 3",
-          "ko": "너 이 쇼 싫지, 그치?",
-          "hints": [
-            {
-              "label": "한 호흡·부가의문문",
-              "text": "앞 문장과 쉼표 뒤 부가의문문(`do you?`)을 끊지 않고 한 호흡으로 쭉 연결해요. 이미 확신하면서 되물을 때 쓰는 말투예요."
-            },
-            {
-              "label": "발음(s+sh 연음)",
-              "text": "`this`의 `s`와 `show`의 `sh`는 같은 새는 소리라 앞의 `s`를 살짝 죽여서 '디쇼'처럼 자연스럽게 합쳐요. `show`는 끝까지 '오우' 이중모음으로!"
-            },
-            {
-              "label": "스톱사운드",
-              "text": "`don't`의 `d`는 혀끝으로 윗니 뒤를 눌러 터뜨리고, 끝 `t`는 스톱사운드로 살짝 끊은 뒤 `like`를 강하게 뱉어요."
-            }
-          ],
-          "point": "자음으로 끝날 때 한국어처럼 뒤에 '으'를 붙이면 음절이 달라져요. 특히 `this show`나 `this city`처럼 같은 계열 자음이 만나면 앞소리를 살짝 흘려주는 게 자연스러워요.",
-          "grammar": "부가의문문은 앞 문장이 부정이면 뒤에 긍정으로 짧게 붙여요(`don't like ~, do you?`). 뒤쪽은 앞 문장의 조동사 `do`와 주어 `you`만 되풀이해요. `this + 단수명사`(`this show`)로 가까운 것을 가리켜요.",
-          "answer": "You don't like this show, do you?"
-        },
-        {
-          "id": "st-day5-4",
-          "no": "문장 4",
-          "ko": "응, 넌 엄마가 아니잖아.",
-          "hints": [
-            {
-              "label": "반자음 y",
-              "text": "`Yeah`의 `y`는 혀끝을 아래 앞니 안쪽에 꾹 눌러서 소리 내요."
-            },
-            {
-              "label": "축약·한 음절",
-              "text": "`you're`를 '유 아'로 풀지 말고 소유격 `your`처럼 한 음절로 굴리고, `not`의 `t`는 스톱사운드로 살짝 끊어 주세요."
-            },
-            {
-              "label": "모음 길이",
-              "text": "`mommy`의 `o`(/ɑː/)는 짧게 '마미' 하지 말고, 소리가 길고 살짝 굴절되도록 깊게('마아미') 내야 리듬이 살아요."
-            }
-          ],
-          "point": "`Yeah`와 `you're`는 가볍게 흘리고 `not`과 `mommy`에 리듬을 실어 위로하듯 말해 보세요.",
-          "grammar": "`be동사 + not`으로 부정문을 만들어요(`you're not`). 신분·직업을 말할 때는 관사 `a`를 붙여 `a mommy`처럼 써요. `Yeah`는 앞말에 동의하는 짧은 대답이에요.",
-          "answer": "Yeah, you're not a mommy."
-        },
-        {
-          "id": "st-day5-5",
-          "no": "문장 5",
-          "ko": "어머, 지금 엄마랑 같이 있고 싶구나.",
-          "hints": [
-            {
-              "label": "기능어 흘리기",
-              "text": "감탄사 `Aw` 뒤 `she wants to be with her` 구간은 `wants`만 터뜨리고 나머지 기능어는 힘 빼고 한 호흡에 흘려보내요."
-            },
-            {
-              "label": "내용어 강세",
-              "text": "`mommy`와 `right now`를 또렷하게 터뜨려요."
-            },
-            {
-              "label": "스톱사운드",
-              "text": "`right now`에서 `t`를 '트' 하고 터뜨리지 않고 잠깐 멈췄다 `n`으로 넘겨요. 두 단어 중 한쪽에 더 힘을 실으면 자연스럽게 이어져요."
-            }
-          ],
-          "point": "긴 기능어 덩어리는 `wants` → `wants to` → `wants to be` → `wants to be with her`처럼 한 단어씩 늘려가며 한 호흡에 붙이는 연습이 좋아요.",
-          "grammar": "`want to + 동사원형`은 '~하고 싶다'라는 뜻이에요. 주어가 `she`라 동사에 `-s`를 붙여 `wants`로 써요. `be with + 사람`은 '~와 함께 있다'이고, `her`는 `she`의 소유격이에요.",
-          "answer": "Aw, she wants to be with her mommy right now."
-        }
-      ]
-    },
-    {
-      "id": "day9",
-      "day": 9,
-      "unit": "소리튜닝 Day 6",
-      "date": "2026-12-10",
-      "videoUrl": "https://www.youtube.com/watch?v=hZ9KwVXV7iw&list=PLJv1Fpdyo3rb1igDgMGZnSJUprVb9MtmU&index=9",
-      "videoTitle": "영어 소리튜닝 프로젝트 Day 6 (New Version)",
-      "videoDuration": "25:01",
-      "title": "소리튜닝 Day 6 · nstr 겹자음(concentrate) · r 연음(here with) · my day is made",
-      "goal": "자음이 세 개 겹친 concentrate를 끊지 않고 한 덩어리로 굴리고, here with·day is처럼 자음과 모음이 만나는 자리를 붙여 흘리며, 관용 표현 my day is made까지 다섯 문장을 원어민 리듬으로 말한다.",
-      "exercises": [
-        {
-          "id": "st-day6-1",
-          "no": "문장 1",
-          "ko": "너무 웃겨서 죽겠어.",
-          "hints": [
-            {
-              "label": "모음",
-              "text": "`dying`은 두 음절이에요. `y`는 한국어 '이'가 아니라 '아이'에서 '이'로 미끄러지는 이중모음이라 입이 크게 벌어졌다가 좁아져요."
-            },
-            {
-              "label": "비음 m",
-              "text": "`I'm`의 `m`은 입술을 붙이고 코로 울려서 '아임' 끝을 닫아 주세요. 그래야 뒤 `dying`과 붙지 않아요."
-            }
-          ],
-          "point": "아주 짧은 감탄 문장이에요. `I'm`은 힘을 빼고 `DY`에 강세를 두고 `-ing`은 흘려서, 세 단어가 아니라 한 덩어리처럼 들리게 해요.",
-          "grammar": "`I'm dying.`은 글자 그대로 '죽는다'가 아니라 '너무 웃겨 죽겠다'처럼 감정을 과장해 말하는 표현이에요. 현재진행형 `be + -ing` 모양이지만 지금의 상태를 강하게 강조해요. `die`는 `-ing`를 붙일 때 `e`를 빼고 `dying`으로 써요.",
-          "answer": "I'm dying."
-        },
-        {
-          "id": "st-day6-2",
-          "no": "문장 2",
-          "ko": "네가 무슨 말을 하는지 도저히 집중할 수가 없어.",
-          "hints": [
-            {
-              "label": "겹자음 덩어리",
-              "text": "`concentrate`는 '컨-센-트레이트'로 끊지 말고 첫 음절에 강세를 두고 `nstr`을 한 번에 굴려요('칸슨트레이트')."
-            },
-            {
-              "label": "연음(can't even)",
-              "text": "`can't even`은 `t`가 뒤 모음으로 넘어가 '캐너븐'처럼 붙어요. `even`의 첫 `e`를 세게 내지 않아요."
-            },
-            {
-              "label": "연음(what you're)",
-              "text": "`what you're`는 `t`와 `y`가 만나 '와츄어'처럼 들려요. `saying`의 `ay`는 '에이'로 끝까지 살려요."
-            }
-          ],
-          "point": "이 문장은 `concentrate` 하나가 전부예요. 자음 세 개가 겹친 자리에서 끊으면 '컨.센.트레이트'가 되고, 붙여 굴리면 원어민처럼 들려요. 강세는 `CON`, 나머지 `-centrate on what you're saying`은 기능어처럼 흘려요.",
-          "grammar": "`concentrate on + 명사·절`은 '~에 집중하다'라는 뜻으로 전치사 `on`을 꼭 붙여요. `what you're saying`은 '네가 말하는 것'이라는 명사절로, `what` 뒤에 주어 + 동사 어순이 와요. `even`은 '~조차'라는 강조 부사로 조동사 뒤에 놓여요.",
-          "answer": "I can't even concentrate on what you're saying."
-        },
-        {
-          "id": "st-day6-3",
-          "no": "문장 3",
-          "ko": "나 버즈피드랑 같이 있어요.",
-          "hints": [
-            {
-              "label": "r 연음",
-              "text": "`here`의 끝 `r`은 혀가 어디에도 닿지 않는 부드러운 소리예요. 뒤 `with`가 오면 그 `r`이 넘어가 '히어위드'로 붙어요."
-            },
-            {
-              "label": "th",
-              "text": "`with`의 `th`는 혀끝을 윗니 아래로 살짝 내밀어 바람을 통과시켜요. '위스'가 아니라 '위드(θ)'예요."
-            },
-            {
-              "label": "강세",
-              "text": "`Buzzfeed`은 첫 음절 `BUZZ`에 강세를 두고 `feed`는 낮게 붙여요."
-            }
-          ],
-          "point": "`I'm here with` 세 단어는 한 호흡으로 흘리고, 회사 이름 `Buzzfeed`만 또렷하게 올려 주면 문장이 살아요.",
-          "grammar": "`be동사 + here`는 '여기 있다'라는 뜻이에요. `with + 회사·사람`은 '~와 함께'라는 뜻으로 뒤에 붙여요. 회사 이름은 고유명사라서 관사를 붙이지 않아요.",
-          "answer": "I'm here with Buzzfeed."
-        },
-        {
-          "id": "st-day6-4",
-          "no": "문장 4",
-          "ko": "나 지금 작고 귀여운 새끼 고양이들이랑 놀고 있어요.",
-          "hints": [
-            {
-              "label": "한 음절 처리",
-              "text": "`playing`은 '플레이-잉'으로 끊지 말고 '플레잉'처럼 한 덩어리로 굴려요."
-            },
-            {
-              "label": "t 발음(tiny)",
-              "text": "`tiny`의 첫 `t`는 숨을 확 내보내는 강한 `t`. 강세는 첫 음절 `TI`에 있어요."
-            },
-            {
-              "label": "flap t·복수 s",
-              "text": "`kittens`의 `tt`는 모음 사이에서 부드럽게 굴러가는 소리('키른'), 끝 `s`는 앞이 울리는 소리라 /z/로 내요."
-            }
-          ],
-          "point": "내용어 `tiny`·`cute`·`kittens`만 톡톡 튀기고 `I'm playing with`는 힘을 빼서 흘려요. '타이니 큐트 키튼즈' 리듬이 남아야 해요.",
-          "grammar": "현재진행형 `be + -ing`로 지금 하는 일을 말해요. `play with + 대상`은 '~와 놀다'라는 뜻이에요. 형용사는 명사 앞에 이어 붙여 `tiny cute kittens`처럼 명사를 꾸며 줘요.",
-          "answer": "I'm playing with tiny cute kittens."
-        },
-        {
-          "id": "st-day6-5",
-          "no": "문장 5",
-          "ko": "오늘 하루는 이걸로 완벽해요.(더 바랄 게 없어요)",
-          "hints": [
-            {
-              "label": "연음(day is)",
-              "text": "`day is`는 '데이 이즈'가 아니라 '데이리즈'로 붙여요. `day` 끝의 '이'가 다음 `is`로 넘어가요."
-            },
-            {
-              "label": "끝소리",
-              "text": "`made`의 마지막 `d`는 세게 터뜨리지 말고 혀를 붙였다 살짝 떼며 끝내요."
-            },
-            {
-              "label": "리듬",
-              "text": "`my`는 낮게, `DAY`와 `MADE`를 올려서 두 번 튕기면 '완벽하다'는 느낌이 살아요."
-            }
-          ],
-          "point": "`my day is made`는 '오늘 하루 이미 성공했다, 더 바랄 게 없다'는 관용 표현이에요. 글자 그대로 '만들어졌다'가 아니에요. 내용어 두 개(`day`·`made`)만 세게, 나머지는 붙여서 흘려요.",
-          "grammar": "`My day is made.`는 '오늘 하루는 이걸로 완벽해'라는 관용 표현이에요. 수동태 `be + 과거분사`(is made) 모양이지만 '만들어졌다'가 아니라 '완성됐다'는 느낌이에요. `day`처럼 셀 수 있는 명사에는 소유격이나 관사를 붙여요.",
-          "answer": "My day is made."
-        }
-      ]
-    },
-    {
-      "id": "day10",
-      "day": 10,
-      "unit": "소리튜닝 Day 7",
-      "date": "2026-12-11",
-      "videoUrl": "https://www.youtube.com/watch?v=fLnc8rNfNyc&list=PLJv1Fpdyo3rb1igDgMGZnSJUprVb9MtmU&index=9",
-      "videoTitle": "영어 소리튜닝 프로젝트 Day 7 (New Version)",
-      "videoDuration": "21:10",
-      "title": "소리튜닝 Day 7 · do와 be 구별 · I'm gonna 축약 · bad idea 연음",
-      "goal": "'do'와 'be'가 소리만으로는 헷갈리는 자리를 문맥으로 판단하고, I'm gonna·This is a·bad idea를 붙여 흘리며 다섯 문장을 원어민 리듬으로 말한다.",
-      "exercises": [
-        {
-          "id": "st-day7-1",
-          "no": "문장 1",
-          "ko": "나 이걸로 끔찍한 짓을 엄청 많이 할 거야.",
-          "hints": [
-            {
-              "label": "do vs be",
-              "text": "소리만 들으면 `be`처럼 들리는데, 뒤에 `so many terrible things`(명사)가 오니까 동사 `do`가 맞아요. 뜻으로 판단하세요."
-            },
-            {
-              "label": "모음",
-              "text": "`do`는 '두'로 짧게 끊지 말고 '우' 소리를 한 번 더 굴려요('두우'). 끝까지 입술을 둥글게 오므린 채로 내요."
-            },
-            {
-              "label": "축약",
-              "text": "`I'm gonna`는 '암거나'처럼 `m`만 남기고 뭉개요. `gonna`의 `o`는 '거'로 짧게."
-            },
-            {
-              "label": "연음(with this)",
-              "text": "`with this`는 `th`가 두 번 겹쳐 '위디스'처럼 붙어요. 사이에 '으'를 넣지 마세요."
-            }
-          ],
-          "point": "이 문장은 `do` 하나가 전부예요. `I'm gonna`와 `with this`는 힘을 빼고 흘리며, `DO`와 `TERRIBLE` 두 군데에만 무게를 실어요. `so many`는 '쏘매니'로 붙여서 낮게 깔아 줍니다.",
-          "grammar": "`be gonna + 동사원형`은 '~할 거야'라는 미래·의지를 뜻하는 구어 표현이에요. `so many + 셀 수 있는 복수명사`는 '아주 많은'이라는 뜻으로 `many`는 복수형과 짝을 이뤄요. `with this`는 '이걸로'라는 수단을 말해요.",
-          "answer": "I'm gonna do so many terrible things with this."
-        },
-        {
-          "id": "st-day7-2",
-          "no": "문장 2",
-          "ko": "어쩔 수 없어.",
-          "hints": [
-            {
-              "label": "끝소리(can't)",
-              "text": "`can't`의 `t`는 터뜨리지 말고 혀끝을 붙였다가 살짝 떼며 끊어요."
-            },
-            {
-              "label": "연음(help it)",
-              "text": "`help it`은 '헬핏'처럼 `p`와 `i`를 붙여요. `help`에 무게를 싣고 `it`은 낮게 붙여요."
-            }
-          ],
-          "point": "짧은 문장일수록 리듬이 전부예요. `I can't`는 흘리고 `HELP`만 올려 주세요. `help oneself`가 '참다'라서 `can't help it`은 '참을 수가 없다, 어쩔 수 없다'는 뜻이에요.",
-          "grammar": "`can't help it`은 '어쩔 수 없다'라는 뜻의 관용 표현이에요. `it`은 앞에 나온 상황을 가리키는 대명사예요. 조동사 `can't` 뒤에는 동사원형 `help`가 와요.",
-          "answer": "I can't help it."
-        },
-        {
-          "id": "st-day7-3",
-          "no": "문장 3",
-          "ko": "이거 나쁜 생각인데.",
-          "hints": [
-            {
-              "label": "한 덩어리(This is a)",
-              "text": "`This is a`를 세 단어로 끊지 말고 '디시저'처럼 한 덩어리로 붙여요. `is`와 `a`는 거의 안 들려요."
-            },
-            {
-              "label": "연음(bad idea)",
-              "text": "`bad idea`는 `d`가 뒤 모음으로 넘어가 '배다이디어'처럼 들려요. `d` 자리에서 혀가 한 번 튕기는 소리가 나요."
-            }
-          ],
-          "point": "`This is a`는 힘을 완전히 빼고 흘리고, `bad`와 `idea` 두 단어만 살려요. 그래서 문장 전체가 '디시저배다이디어' 한 단어처럼 들려야 해요.",
-          "grammar": "`This is + 관사 + 형용사 + 명사` 어순으로 '이것은 ~이다'라고 말해요. 셀 수 있는 단수명사 `idea`에는 `a`를 붙여요. 형용사 `bad`는 관사와 명사 사이에 놓여요.",
-          "answer": "This is a bad idea."
-        },
-        {
-          "id": "st-day7-4",
-          "no": "문장 4",
-          "ko": "아마 이건 좋은 생각이 아닌 것 같아.",
-          "hints": [
-            {
-              "label": "모음(maybe)",
-              "text": "`maybe`의 첫 음절 `may`는 '메'가 아니라 '메이'로 끝까지 살려요. 두 번째 음절 `be`는 낮게 붙여요."
-            },
-            {
-              "label": "한 호흡",
-              "text": "`Maybe this is a bad idea`가 전부 붙어서 '메이비디시저배다이디어' 한 덩어리로 들려요. 중간에 쉬지 마세요."
-            }
-          ],
-          "point": "다섯 문장 중 가장 길지만 한 호흡이에요. `maybe`에서 공기를 아껴 쓰기 시작해 끝까지 이어 가고, `bad`에만 살짝 무게를 실으면 됩니다.",
-          "grammar": "`Maybe`는 '아마'라는 부사로 문장 맨 앞에 놓여 문장 전체를 꾸며요. 뒤에는 `this is ~`라는 완전한 문장이 와요. 부사 `maybe`와 조동사 + 동사인 `may be`는 쓰임이 달라요.",
-          "answer": "Maybe this is a bad idea."
-        },
-        {
-          "id": "st-day7-5",
-          "no": "문장 5",
-          "ko": "이건 정말 최악의 생각이야.",
-          "hints": [
-            {
-              "label": "형용사 바꾸기",
-              "text": "`bad` 자리에 `terrible`을 넣은 확장 문장이에요. `terrible`은 첫 음절 `TE`에 강세를 두고 `-rible`은 낮게 흘려요."
-            },
-            {
-              "label": "앞부분 붙이기",
-              "text": "`This is a`는 문장 3과 똑같이 '디시저'로 붙여요. `a`를 따로 내지 않아요."
-            }
-          ],
-          "point": "`bad idea`보다 훨씬 센 표현이에요. 같은 틀로 형용사·시제만 바꿔 `It's a good idea`, `That was a bad idea`처럼 늘려 말해 보세요.",
-          "grammar": "`This is a + 형용사 + 명사` 틀로, 형용사만 바꾸면 같은 문장을 여러 강도로 말할 수 있어요. `terrible`은 `bad`보다 훨씬 센 형용사예요. 단수명사 `idea` 앞에는 `a`를 붙여요.",
-          "answer": "This is a terrible idea."
-        }
-      ]
-    },
-    {
-      "id": "day11",
-      "day": 11,
-      "unit": "소리튜닝 Day 8",
-      "date": "2026-12-14",
-      "videoUrl": "https://www.youtube.com/watch?v=QyFiyx0eVcA&list=PLJv1Fpdyo3rb1igDgMGZnSJUprVb9MtmU&index=10",
-      "videoTitle": "영어 소리튜닝 프로젝트 Day 8 (New Version)",
-      "videoDuration": "27:20",
-      "title": "소리튜닝 Day 8 · 스탑사운드 · gorgeous 2음절 · men's suit & believe it or not",
-      "goal": "내용어만 터뜨리고 기능어는 입 모양만 잡아 흘리며, gorgeous 2음절 처리·w 연음(show you a)·men's suit 겹소리·believe it or not 연음까지 네 문장을 원어민 리듬으로 말한다.",
-      "exercises": [
-        {
-          "id": "st-day8-1",
-          "no": "문장 1",
-          "ko": "그래서 너희들 거기 있었잖아.",
-          "hints": [
-            {
-              "label": "모음(So)",
-              "text": "`So`는 '쏘'가 아니라 입술을 모으며 '써우' 이중모음으로 내요. `you guys`의 `g`는 한국어 'ㄱ'보다 목 뒤에서 숨을 잠깐 멈췄다 터뜨려요."
-            },
-            {
-              "label": "기능어(were)",
-              "text": "`were`는 강하게 쏘지 말고 입술만 살짝 모은 채 혀를 안쪽으로 말아 흘려요."
-            },
-            {
-              "label": "스탑사운드(out there)",
-              "text": "`out`의 `t` 뒤에 자음 `th`가 오니까 `t`를 터뜨리지 말고 혀끝을 천장에 대고 살짝 끊었다가 `there`로 넘겨요."
-            }
-          ],
-          "point": "기능어(`so you guys were`)는 힘을 빼고 빠르게 흘리며 내용어 `out`과 `there`만 또렷하게 실어 줍니다. 슬로우로 조음 위치를 잡은 뒤 속도를 올리세요.",
-          "grammar": "`you guys`는 '너희들'이라는 복수 주어라서 `be동사`가 `were`가 돼요. `out there`는 '저기 밖에'라는 뜻으로 부사 두 개가 이어져 장소를 나타내요. `So`는 앞 내용을 이어 받는 접속사예요.",
-          "answer": "So you guys were out there."
-        },
-        {
-          "id": "st-day8-2",
-          "no": "문장 2",
-          "ko": "너 정말 멋진 옷을 입고 있었잖아.",
-          "hints": [
-            {
-              "label": "were vs wearing",
-              "text": "`were`와 `wearing` 둘 다 `w`로 시작하지만, 앞 `were`는 힘을 빼고 뒤 `wearing`에 무게를 실어 구분해요."
-            },
-            {
-              "label": "2음절(gorgeous)",
-              "text": "`gorgeous`는 '골지-어스'처럼 세 음절로 늘리지 말고 '고어-져스' 2음절로 처리해요. 앞 `r` 때문에 한국어 '오'처럼 편하게 내도 괜찮아요."
-            },
-            {
-              "label": "스탑사운드(outfit)",
-              "text": "`outfit`은 '아우' 이중모음을 크게 벌린 뒤 `t` 다음이 `f`라서 '아웃핏'이 아니라 '아우(멈춤)핏'처럼 살짝 끊어 줘요."
-            }
-          ],
-          "point": "내용어 `wearing`·`gorgeous`·`outfit` 세 곳에만 리듬을 싣고 `you were`·`a`는 낮게 깔아 흘려요.",
-          "grammar": "과거에 입고 있던 상태라 과거진행형 `were + -ing`를 써요. `wear`는 '입고 있다'라는 뜻으로 옷을 목적어로 가져요. `a + 형용사 + 단수명사` 어순으로 `a gorgeous outfit`이 돼요.",
-          "answer": "You were wearing a gorgeous outfit."
-        },
-        {
-          "id": "st-day8-3",
-          "no": "문장 3",
-          "ko": "네가 입고 있던 그 옷 사진을 보여 주고 싶어.",
-          "hints": [
-            {
-              "label": "축약(wanna)",
-              "text": "`want to`는 `t`를 따로 내지 말고 '워너'로 바로 연결해요."
-            },
-            {
-              "label": "w 연음(show you a)",
-              "text": "`show`의 `sh`는 계속 나는 숨소리로 길게 내고, `you` 뒤에 모음 `a`가 오니 중간에 약한 `w`가 들어간다고 생각하고 '쇼유워'처럼 이어 주세요."
-            },
-            {
-              "label": "2음절(picture)",
-              "text": "`picture`는 '피-크-쳐' 3음절이 아니라 `c`를 멈춘 '픽쳐' 2음절이에요. 뒤의 `of that`은 '업댓'처럼 힘을 빼고, `that`의 `t`는 다음 `y` 앞에서 끊어 주세요."
-            }
-          ],
-          "point": "길어 보여도 `I wanna show you`가 한 덩어리, `a picture of that you were wearing`이 한 호흡이에요. `I wanna show you [대상]` 틀로 문장을 바꿔 연습해 보세요.",
-          "grammar": "`wanna`는 `want to`를 소리대로 적은 구어 표기로 뒤에 동사원형이 와요. `show + 사람 + 것`은 '~에게 …을 보여 주다'라서 사람이 먼저 와요. `a picture of that`은 '그것의 사진'이고, 뒤의 `you were wearing`이 그 `that`을 꾸며 '네가 입고 있던 그것'이라는 뜻을 만들어요.",
-          "answer": "I wanna show you a picture of that you were wearing."
-        },
-        {
-          "id": "st-day8-4",
-          "no": "문장 4",
-          "ko": "믿기 힘들겠지만 이거 사실 남성복이야.",
-          "hints": [
-            {
-              "label": "발음 변형(actually)",
-              "text": "`actually`는 '액츄얼리' 외에도 빠르게 말할 때 '액셜리'·'액셔리'처럼 `t`·`w`가 약해져 들려요."
-            },
-            {
-              "label": "겹소리(men's suit)",
-              "text": "`men's`의 `/z/` 뒤에 `suit`의 `/s/`가 바로 붙으면 앞 소리를 따로 내지 않고 '맨스 수우트'처럼 하나로 합쳐요. `suit`는 '순'이 아니라 입술을 모아 '우'를 길게 굴려 주세요."
-            },
-            {
-              "label": "한 단어 연음(believe it or not)",
-              "text": "`believe it` → '블리븨', `it or` → `t`가 튕겨 '로', `not`은 스톱사운드로 멈춰 전체가 '블리븨로낫' 한 단어처럼 굴러가요."
-            }
-          ],
-          "point": "`believe it or not`은 '믿기 힘들겠지만 / 안 믿을지 모르겠지만' 뜻으로 회화에서 자주 쓰이는 덩어리예요. `It's true, believe it or not.`처럼 바로 응용해 보세요.",
-          "grammar": "`It's + 명사`로 '그건 ~이야'라고 말해요. `men's suit`는 '남성복'이라는 뜻으로, 복수 소유격 `men's`가 `suit`를 꾸며요. `believe it or not`은 '믿기 힘들겠지만'이라는 끼워 넣는 표현으로 문장 끝에 붙여요.",
-          "answer": "It's actually a men's suit, believe it or not."
-        }
-      ]
-    },
-    {
-      "id": "day12",
-      "day": 12,
-      "unit": "소리튜닝 Day 9",
-      "date": "2026-12-15",
-      "videoUrl": "https://www.youtube.com/watch?v=mwMVioImAGQ&list=PLJv1Fpdyo3rb1igDgMGZnSJUprVb9MtmU&index=11",
-      "videoTitle": "영어 소리튜닝 프로젝트 Day 9 (New Version)",
-      "videoDuration": "17:54",
-      "title": "소리튜닝 Day 9 · 기능어 립싱크 · get through 연음 · handle 강세",
-      "goal": "기능어는 처음에 립싱크처럼 힘을 빼고 내용어만 터뜨리며, get through의 목구멍 끊기와 handle 강세 리듬으로 다섯 문장을 원어민처럼 연결한다.",
-      "exercises": [
-        {
-          "id": "st-day9-1",
-          "no": "문장 1",
-          "ko": "그건 10점이야(최고 수치야).",
-          "hints": [
-            {
-              "label": "돼지꼬리 소리(That's)",
-              "text": "`th`는 혀끝을 윗니·아랫니 사이에 살짝 내밀어 목울림으로 내고, `a`는 크게 내지 말고 흘려요."
-            },
-            {
-              "label": "강세(ten)",
-              "text": "`ten`의 `t`는 숨을 모아 촛불 끄듯 강하게 터뜨리고, 뒤의 `n`까지 또렷하게 마무리해요."
-            }
-          ],
-          "point": "`That's a`는 힘을 빼서 한 덩어리로 흘리고, 핵심 정보인 숫자 `ten`만 제대로 터뜨려 줍니다.",
-          "grammar": "`That's a + 명사`는 '그건 ~이야'라는 판단을 말해요. 점수를 셀 때는 숫자도 셀 수 있는 명사처럼 `a`를 붙여 `a ten`으로 말해요. `That`은 앞에 나온 대상이나 상황을 가리켜요.",
-          "answer": "That's a ten."
-        },
-        {
-          "id": "st-day9-2",
-          "no": "문장 2",
-          "ko": "그건 1점이야.",
-          "hints": [
-            {
-              "label": "모음 연결(That's a)",
-              "text": "앞의 `s`와 `a`가 붙어 '대처'처럼 자연스럽게 넘겨요."
-            },
-            {
-              "label": "W 발성(one)",
-              "text": "`one`은 한국어 '원'이 아니라 입술을 동그랗게 오므렸다 펴며 `w` 소리를 확실히 살려 '우언'으로 내요."
-            }
-          ],
-          "point": "기능어 `That's a`는 최소한의 입 모양만 남기고, `one`에 리듬과 강세를 실어 대비를 줘요.",
-          "grammar": "`That's a one.`은 '그건 1점이야'라는 뜻으로, 점수를 명사처럼 `a`를 붙여 써요. `That's`는 `That is`의 축약형이에요. 바로 앞의 `a ten`과 같은 틀을 그대로 써서 둘을 대비시켜요.",
-          "answer": "That's a one."
-        },
-        {
-          "id": "st-day9-3",
-          "no": "문장 3",
-          "ko": "응, 너 그거 이겨 낼 수 있어.",
-          "hints": [
-            {
-              "label": "기능어(you can)",
-              "text": "`you can`은 '유 캔'으로 또렷이 읽지 말고 둘 다 슈아(/ə/)로 힘을 빼 '여큰'처럼 빠르게 흘려요."
-            },
-            {
-              "label": "끊기와 연음(get through it)",
-              "text": "`get`의 `t`는 목구멍에서 호흡을 잠깐 멈춰 끊어 주고 바로 `th`로 넘겨 '게-쓰루'로 잇고, `through it`은 입술 모양을 유지한 채 `w`가 스치듯 '쓰루잇'으로 연결해요."
-            }
-          ],
-          "point": "`get through`는 '힘든 상황을 처음부터 끝까지 통과해 이겨 내다·극복하다'라는 미드 최빈출 표현이에요. `I'm gonna get through this`처럼 응용해 보세요.",
-          "grammar": "`get through + 명사`는 '힘든 일을 이겨 내다, 통과하다'라는 뜻의 구동사예요. 조동사 `can` 뒤에는 동사원형 `get`을 써요. `it`은 앞에 나온 힘든 상황을 가리켜요.",
-          "answer": "Yeah, you can get through it."
-        },
-        {
-          "id": "st-day9-4",
-          "no": "문장 4",
-          "ko": "넌 그 정도는 감당할 수 있어.",
-          "hints": [
-            {
-              "label": "기능어(You can)",
-              "text": "처음 연습할 땐 `You can`을 립싱크하듯 거의 소리 없이 넘기고 `handle`에 에너지를 모아요."
-            },
-            {
-              "label": "강세와 끝소리(handle that one)",
-              "text": "`handle` 첫 음절(`han`)에 강세를 주고, `that`의 `t`는 스톱사운드로 끊은 뒤 `one`을 '우언'으로 또렷하게 받아요."
-            }
-          ],
-          "point": "`handle`은 '감당하다·처리하다' 뜻으로 회화에서 정말 자주 써요. 기능어를 뭉갤수록 `handle`과 `one`이 살아납니다.",
-          "grammar": "`handle`은 '감당하다, 처리하다'라는 타동사라 목적어를 바로 받아요. `can + 동사원형`으로 '~할 수 있다'는 능력을 말해요. `that one`처럼 `one`을 붙이면 앞에서 가리킨 것 중 하나를 콕 집어요.",
-          "answer": "You can handle that one."
-        },
-        {
-          "id": "st-day9-5",
-          "no": "문장 5",
-          "ko": "나 그건 감당할 수 있어.",
-          "hints": [
-            {
-              "label": "리듬(I can handle)",
-              "text": "`I can`을 짧고 낮게 흘리고 `handle`에서 바로 박자를 타며 터뜨려요."
-            },
-            {
-              "label": "마무리(that)",
-              "text": "`th`로 혀를 살짝 내민 뒤 `that`의 `t`는 굳이 터뜨리지 않고 멈춤으로 끝내도 자연스러워요."
-            }
-          ],
-          "point": "슬로우 속도로 입 모양과 끊기 위치를 잡은 뒤, 조금씩 속도를 올려 한 호흡으로 연결해 보세요.",
-          "grammar": "조동사 `can` 뒤에 동사원형 `handle`을 써서 '나는 ~을 감당할 수 있다'라는 뜻을 만들어요. `that`은 이미 나온 일을 가리키는 지시대명사로 목적어 자리에 와요. 주어가 바뀌어도 `can`과 동사원형 모양은 그대로예요.",
-          "answer": "I can handle that."
-        }
-      ]
-    },
-    {
-      "id": "day13",
-      "day": 13,
-      "unit": "소리튜닝 Day 10",
-      "date": "2026-12-16",
-      "title": "소리튜닝 Day 10 · in a way · h 탈락 · thought I'd 축약",
-      "goal": "감정에 따라 기능어(you)도 뱉어 리듬을 타고, h 탈락(bringing him in here)과 thought I'd 연음·스톱사운드를 살려 다섯 문장을 원어민 호흡으로 말한다.",
-      "videoUrl": "https://www.youtube.com/watch?v=BW7nD6aewaQ&list=PLJv1Fpdyo3rb1igDgMGZnSJUprVb9MtmU&index=12",
-      "videoTitle": "영어 소리튜닝 프로젝트 Day 10 (New Version)",
-      "videoDuration": "19:15",
-      "exercises": [
-        {
-          "id": "st-day10-1",
-          "no": "문장 1",
-          "ko": "네가 어떤 면에서는 날 배신한 것 같은 기분이 들어.",
-          "hints": [
-            {
-              "label": "리듬과 강세(feel · you · betrayed · way)",
-              "text": "`feel`, `you`(원망·강조 감정!), `betrayed`, `way` 네 박자 내용어만 툭툭 뱉고 앞뒤 기능어(`I`, `like`, `me in a`)는 한 호흡으로 이어 주세요."
-            },
-            {
-              "label": "발음 포인트(y · tr · d 스톱사운드)",
-              "text": "`you`는 스마일 상태에서 혀끝으로 아랫니 안쪽을 꾹 눌러 탁하고 탄력 있는 `y` 소리를 내고, `betrayed`는 `tr`을 '츄'처럼 내며 끝 `d`는 터뜨리지 않고 스톱사운드로 멈춘 뒤 `me in a way`를 한 덩어리로 흘려요."
-            }
-          ],
-          "point": "`in a way`는 '어떤 면에서는', `in the way`는 '가는 길을 방해하는', `on the way`는 '가는 길에'로 관사·전치사 하나에 뜻이 완전히 갈려요.",
-          "grammar": "`feel like + 주어 + 동사`는 '마치 ~인 것 같은 기분이 들다'라는 뜻으로, 사실이 아니라 내 느낌을 전할 때 써요. `betrayed`는 과거형 타동사로 목적어 `me`를 바로 받고, 뒤에 부사구 `in a way`('어떤 면에서는')가 덧붙어요.",
-          "answer": "I feel like you betrayed me in a way."
-        },
-        {
-          "id": "st-day10-2",
-          "no": "문장 2",
-          "ko": "그를 여기로 데리고 오다니.",
-          "hints": [
-            {
-              "label": "h 탈락(him in here)",
-              "text": "빨리 말할 때는 `him`의 `h`가 힘 빠져 떨어지고 앞 `bringing`의 `ng`와 이어져 '브링잉임인히어'처럼 뭉개져 들려요."
-            },
-            {
-              "label": "핵심 강세(bringing · here)",
-              "text": "가운데 기능어 뭉침에 당황하지 말고 `bringing`과 마지막 `here` 두 군데에만 무게를 실어 한 호흡으로 넘겨요."
-            }
-          ],
-          "point": "`him`·`her`·`them`처럼 문장 중간의 대명사는 첫소리 `h/th`가 자주 탈락해 앞 단어와 붙어 버립니다. 입에서 먼저 뭉개 보면 귀에도 바로 들리기 시작해요.",
-          "grammar": "`bring + 사람 + in here`는 '누군가를 이 안으로 데리고 오다'라는 뜻이에요. 앞 문장에 이어 분사(`Bringing ~`)만으로 '~을 데려오다니'처럼 앞선 행동에 대한 어이없음·감정을 이어 말할 수 있어요.",
-          "answer": "Bringing him in here."
-        },
-        {
-          "id": "st-day10-3",
-          "no": "그건 전혀 공평하지 않아(말도 안 돼).",
-          "hints": [
-            {
-              "label": "끊기와 스톱사운드(It's not fair)",
-              "text": "`not`의 `t`는 뒤에 자음 `f`가 오므로 터뜨리지 않고 입천장에서 멈춘 뒤, `fair`의 `f` 바람을 살짝 빼 주세요."
-            },
-            {
-              "label": "연음(fair at all)",
-              "text": "`fair`의 `r` 소리가 뒤 모음 `at all`로 자연스럽게 넘어가 '훼어래롤'처럼 한 번에 이어져요."
-            }
-          ],
-          "point": "`not ~ at all`은 '전혀 ~이 아니다'라는 강조 표현으로, 일상에서 '완전 말도 안 돼!' 할 때 아주 자주 쓰여요.",
-          "grammar": "`It's not fair`('공평하지 않다') 끝에 `at all`을 붙이면 부정문을 '전혀 ~하지 않다'로 강하게 강조해 줘요. `It's`는 `It is`의 축약형이고 `fair`는 보어 자리의 형용사예요.",
-          "answer": "It's not fair at all."
-        },
-        {
-          "id": "st-day10-4",
-          "no": "난 그냥 애들을 데려왔을 거라고 생각했지.",
-          "hints": [
-            {
-              "label": "플랩 연음(thought I'd)",
-              "text": "`thought`의 끝 `t`가 뒤 모음 `I'd`와 만나 가볍게 튕겨 '쏘라읻'처럼 짧게 넘어가고, `I'd`의 `d`는 뒤 `b`(`bring`) 앞에서 스톱사운드로 살짝 끊어져요."
-            },
-            {
-              "label": "리듬과 끝소리(kids)",
-              "text": "`I'd`는 `I would`의 축약형이에요. `kids`는 `d`+`s`를 세게 끊지 말고 입천장 쪽에서 뭉개듯 '키즈'로 부드럽게 마무리해요."
-            }
-          ],
-          "point": "과거 시점에서 '~할 거라고 생각했어'라고 말할 때 `I thought I'd ~` 덩어리를 입에 붙여 두면 회화 속도가 확 빨라져요.",
-          "grammar": "`thought` 뒤에 접속사 `that`이 생략되고, `I'd(= I would) + 동사원형`이 이어져 과거 시점에서 본 미래 예측('~할 거라고 생각했다')을 나타내요. `just`는 '그냥'이라는 느낌을 살짝 더해 주는 부사예요.",
-          "answer": "I just, I thought I'd bring the kids."
-        },
-        {
-          "id": "st-day10-5",
-          "no": "응, 좋아, 그럼 정말 좋겠네.",
-          "hints": [
-            {
-              "label": "이중모음과 Y 반자음(Yeah · okay)",
-              "text": "`Yeah`는 혀끝을 아랫니에 대고 '예아'로, `okay`는 '오'보다 끝의 '에이' 이중모음을 살려 넘겨요."
-            },
-            {
-              "label": "조동사 축약과 끊기(that would be nice)",
-              "text": "`that` 끝에서 한 번 툭 끊어 준 뒤 `would`의 `w` 입모양만 살짝 살려 '대-우비 나이스'처럼 뭉개서 연결해요."
-            }
-          ],
-          "point": "상대 제안이나 말에 가볍게 맞장구칠 때 `That would be nice`를 한 단어처럼 굴리는 리듬을 연습해 보세요.",
-          "grammar": "`That would be nice.`는 상대의 제안이나 앞으로 일어날 일을 가정하며 '그럼 좋겠다'라고 호응하는 표현이에요. `would`는 '그렇게 된다면 ~할 것이다'라는 가정·완곡한 어감을 줍니다.",
-          "answer": "Yeah, okay, that would be nice."
-        }
-      ]
-    },
-    {
-      "id": "day14",
-      "day": 14,
-      "unit": "소리튜닝 Day 11",
-      "date": "2026-12-17",
-      "title": "소리튜닝 Day 11 · 한숨 호흡 · think of 연음 · that's what I wanna do",
-      "goal": "한숨을 내뱉듯 호흡을 빼고 think of 연음과 th 번데기(thought)·돼지꼬리(that) 발음을 살려 다섯 문장을 원어민 리듬으로 말한다.",
-      "videoUrl": "https://www.youtube.com/watch?v=goOgckzawQI&list=PLJv1Fpdyo3rb1igDgMGZnSJUprVb9MtmU&index=14",
-      "videoTitle": "영어 소리튜닝 프로젝트 Day 11 (New Version)",
-      "videoDuration": "22:07",
-      "exercises": [
-        {
-          "id": "st-day11-1",
-          "no": "문장 1",
-          "ko": "근데 있잖아요, 저는 영화를 그런 식으로 생각해 본 적이 없었어요.",
-          "hints": [
-            {
-              "label": "호흡과 연음(But · think of)",
-              "text": "`But`은 숨을 마셨다 한숨 내뱉듯 힘 빼고 뱉고, `think of`는 `k`와 `of`가 자석처럼 붙어 '띵꺼(브)'처럼 한 단어로 이어져요."
-            },
-            {
-              "label": "입술 수렴과 끝소리(movies · that way)",
-              "text": "`movies`는 끝까지 입술을 동그랗게 모아 `/uː/`를 살리고 끝 `s`는 유성음 뒤라 `/z/`로 내요. `that`은 뉘앙스에 따라 기능어로 흘리거나 강세로 뱉을 수 있어요."
-            }
-          ],
-          "point": "`think of A B`는 'A를 B처럼 생각하다'라는 뜻이고, `that way`는 '그런 식으로'라는 자연스러운 회화 덩어리예요.",
-          "grammar": "부정 과거 `didn't` 뒤에 동사원형 `think of`가 와서 '그렇게 생각하지 않았다'라는 과거 경험을 말해요. 앞의 `But, you know`는 말을 꺼내며 숨을 고르는 회화 도입부이고, `that way`는 '그 방식으로'라는 부사구 역할을 해요.",
-          "answer": "But, you know, I didn't think of movies that way."
-        },
-        {
-          "id": "st-day11-2",
-          "no": "문장 2",
-          "ko": "그리고 처음으로 이런 생각이 들었어요.",
-          "hints": [
-            {
-              "label": "기능어 흘리기(And for the)",
-              "text": "`And for the`는 힘을 빼서 거의 립싱크하듯 흘리고, 내용어 `first`·`thought`에만 숨을 실어 뱉어요."
-            },
-            {
-              "label": "번데기 발음(thought)",
-              "text": "`th`는 혀끝을 윗니·아랫니 사이에 살짝 대고 바람을 빼는 번데기 소리(`/θ/`)를 낸 뒤, 턱을 툭 내려 `/ɔː/`로 이어 주세요."
-            }
-          ],
-          "point": "`for the first time`은 '난생처음으로'라는 뜻의 아주 자주 쓰는 시간 표현이에요.",
-          "grammar": "`for the first time`이 부사구로 문장 앞에 와서 '처음으로'라는 시점을 잡아 주고, 뒤에 주어 `I` + 과거동사 `thought`('생각했다')가 이어져 다음 말을 이끄는 도입부가 돼요.",
-          "answer": "And for the first time, I thought,"
-        },
-        {
-          "id": "st-day11-3",
-          "no": "문장 3",
-          "ko": "저 영화는 누가 만든 거지?",
-          "hints": [
-            {
-              "label": "h 발성(Who)",
-              "text": "`who`의 `h`는 한국어 '후'처럼 목에 힘주지 말고, 한숨을 내뱉듯 바람을 빼면서 부드럽게 시작해요."
-            },
-            {
-              "label": "돼지꼬리 발음(that)",
-              "text": "`that`의 `th`는 목이 울리는 돼지꼬리 소리(`/ð/`)예요. 혀와 이 사이 진동을 느끼며 `made`에서 `movie`로 자연스럽게 이어 주세요."
-            }
-          ],
-          "point": "`Who`와 `movie` 중 어디에 더 무게를 싣느냐에 따라 '누가 만들었는지' 혹은 '저 영화'에 대한 강조 뉘앙스가 달라져요.",
-          "grammar": "의문사 `Who`가 주어 역할을 겸해 일반동사 과거형 `made`가 바로 뒤따라요(별도 `did` 불필요). `that movie`는 '저 영화'를 가리키는 목적어예요.",
-          "answer": "Who made that movie?"
-        },
-        {
-          "id": "st-day11-4",
-          "no": "문장 4",
-          "ko": "그리고 내가 하고 싶은 일이 바로 저거라고 생각했어요.",
-          "hints": [
-            {
-              "label": "유성 th와 연음(that's what)",
-              "text": "`that's`도 혀끝에 진동을 주는 유성 `th`(`/ð/`)로 시작하고, `t`와 `s`가 합쳐져 치찰음으로 자연스럽게 넘어가요."
-            },
-            {
-              "label": "축약(wanna)",
-              "text": "`wanna`는 `want to`의 구어체 축약이에요. `what`은 너무 세게 끊지 말고 `I wanna do`까지 한 호흡으로 굴려요."
-            }
-          ],
-          "point": "`That's what I wanna + 동사`는 '그게 내가 ~하고 싶은 거야'라는 오늘의 핵심 만능 패턴이에요.",
-          "grammar": "`thought` 뒤에 명사절이 이어지며 `That's what I wanna do`는 '그것이 내가 하고 싶은 것이다'라는 `S + V + 관계대명사 what절` 구조예요. `what`은 '~하는 것'이라는 선행사를 포함한 관계대명사이고 `wanna`는 `want to`의 구어체 축약형이에요.",
-          "answer": "And I thought, that's what I wanna do."
-        },
-        {
-          "id": "st-day11-5",
-          "no": "문장 5",
-          "ko": "그게 네가 하고 싶은 말이야?",
-          "hints": [
-            {
-              "label": "끝 억양 올리기",
-              "text": "평서문과 어순이 같아서 문장 끝 `say?`를 살짝 올려 말해야 '그게 네가 하고 싶은 말이야?'라는 질문이 돼요."
-            },
-            {
-              "label": "문장 확장 응용",
-              "text": "`I` 대신 `you`를, `do` 대신 `say`·`hear`·`know`를 넣으면 '듣고 싶은 것', '알고 싶은 것'으로 바로 확장할 수 있어요."
-            }
-          ],
-          "point": "구어체에서는 `Is that what you wanna say?`처럼 `Is`를 빼고 평서문 끝만 올려서 놀람이나 확인의 의문문을 아주 자주 만들어요.",
-          "grammar": "`That's what + 주어 + wanna + 동사` 패턴에서 주어를 `you`로, 동사를 `say`로 바꾼 확장 문장이에요. 정식 의문문은 `Is that what you wanna say?`지만, 일상 회화에서는 확인·반문할 때 평서문 어순 그대로 끝 억양만 올려 질문처럼 쓰기도 해요.",
-          "answer": "That's what you wanna say?"
-        }
-      ]
+     "id": "day1-e3",
+     "no": "유제 응용",
+     "ko": "나는 잠을 깨려고 아무리 피곤해도 매일 아침 식탁에서 커피를 마십니다.",
+     "parts": [
+      "나는 마십니다",
+      "커피를",
+      "식탁에서",
+      "매일 아침",
+      "잠을 깨려고",
+      "아무리 내가 피곤해도"
+     ],
+     "hints": [
+      {
+       "label": "뼈대",
+       "text": "`drink coffee`"
+      },
+      {
+       "label": "+ 장소",
+       "text": "`at the table`"
+      },
+      {
+       "label": "+ 시간",
+       "text": "`every morning`"
+      },
+      {
+       "label": "+ 목적",
+       "text": "`to wake up`"
+      },
+      {
+       "label": "+ 양보",
+       "text": "`no matter how tired I am`"
+      }
+     ],
+     "point": "오늘 배운 덩어리 4개를 한 문장에 모두 붙여 보기. 목적 뒤에 양보절을 붙여요.",
+     "grammar": "긴 문장이지만 뼈대는 `I drink coffee` 하나이고, 목적어 뒤에 장소 → 시간 → 목적 → 양보를 차례로 붙인 구조예요. `wake up`처럼 동사 + 부사로 된 구동사는 목적어 없이 한 덩어리로 써요. 양보절 안의 be동사는 주어에 맞춰 `I am`, `he is`처럼 바꿔요.",
+     "answer": "I drink coffee at the table every morning to wake up no matter how tired I am."
     }
-  ]
+   ],
+   "writing": [
+    {
+     "id": "day1-w1",
+     "no": 1,
+     "ko": "나는 어제 7시쯤에 집에 돌아왔어요.",
+     "parts": [
+      "나는 돌아왔어요",
+      "집에",
+      "7시쯤에",
+      "어제"
+     ],
+     "hint": "`come back home` → 과거형 `came back home`, `around 7`",
+     "answer": "I came back home around 7 yesterday."
+    },
+    {
+     "id": "day1-w2",
+     "no": 2,
+     "ko": "그는 매일 저녁 퇴근 후에 공원에서 걸어요.",
+     "parts": [
+      "그는 걸어요",
+      "공원에서",
+      "퇴근 후에",
+      "매일 저녁"
+     ],
+     "hint": "`walk` (he → `walks`), `in the park`, `after work`",
+     "answer": "He walks in the park after work every evening."
+    },
+    {
+     "id": "day1-w3",
+     "no": 3,
+     "ko": "나는 아무리 추워도 주말 아침마다 산책을 가요.",
+     "parts": [
+      "나는 산책을 가요",
+      "주말 아침마다",
+      "아무리 추워도"
+     ],
+     "hint": "`take a walk`, `every weekend morning`, `no matter how cold it is`",
+     "answer": "I take a walk every weekend morning no matter how cold it is."
+    },
+    {
+     "id": "day1-w4",
+     "no": 4,
+     "ko": "그녀는 시험에 합격하려고 도서관에서 열심히 공부하고 있어요.",
+     "parts": [
+      "그녀는 공부하고 있어요",
+      "열심히",
+      "도서관에서",
+      "시험에 합격하려고"
+     ],
+     "hint": "현재진행형 `is studying`, `hard`(열심히), `at the library`, `to pass the exam`",
+     "answer": "She is studying hard at the library to pass the exam."
+    },
+    {
+     "id": "day1-w5",
+     "no": 5,
+     "ko": "우리 가족은 매주 일요일 저녁에 거실에서 영화를 봐요.",
+     "parts": [
+      "내 가족은 봐요",
+      "영화를",
+      "거실에서",
+      "매주 일요일 저녁에"
+     ],
+     "hint": "`watch a movie`, `in the living room`, `every Sunday evening` (가족은 단수 취급 → `watches`)",
+     "answer": "My family watches a movie in the living room every Sunday evening."
+    }
+   ]
+  },
+  {
+   "id": "day2",
+   "day": 2,
+   "unit": "Unit 2",
+   "date": "2026-12-01",
+   "title": "과거시제 뼈대 + 장소 · 시간 + 이유 · 시간절",
+   "goal": "과거에 있었던 일을 뼈대로 말하고, 이유(because)와 시간절(when·before·after)을 붙여 문장을 자연스럽게 길게 잇는다.",
+   "pattern": {
+    "ko": "나는 비가 많이 와서 어제 오후에 카페에서 일찍 나왔어요.",
+    "parts": [
+     "나는 나왔어요",
+     "카페에서",
+     "어제 오후에 일찍",
+     "비가 많이 와서"
+    ],
+    "answer": "I left the cafe early yesterday afternoon because it rained a lot.",
+    "steps": [
+     {
+      "n": 1,
+      "label": "뼈대",
+      "ko": "나는 나왔어요",
+      "hint": "`leave` → 과거형 `left` (주어 + 과거동사)",
+      "answer": "I left."
+     },
+     {
+      "n": 2,
+      "label": "+ 장소",
+      "ko": "카페에서",
+      "hint": "`leave the cafe` — 떠난 장소를 동사 바로 뒤에",
+      "answer": "I left the cafe."
+     },
+     {
+      "n": 3,
+      "label": "+ 시간",
+      "ko": "어제 오후에 일찍",
+      "hint": "`early yesterday afternoon` — 시간 덩어리는 장소 뒤",
+      "answer": "I left the cafe early yesterday afternoon."
+     },
+     {
+      "n": 4,
+      "label": "+ 이유",
+      "ko": "비가 많이 와서",
+      "hint": "`because it rained a lot` — 이유절은 문장 끝에",
+      "answer": "I left the cafe early yesterday afternoon because it rained a lot."
+     }
+    ],
+    "tip": "이유(because)나 시간절(when·before·after)은 문장 끝에 붙이면 돼요. 두 절 모두 과거에 일어난 일이면 동사 시제를 과거형으로 맞춰 주세요."
+   },
+   "exercises": [
+    {
+     "id": "day2-e1",
+     "no": "유제 1",
+     "ko": "그녀는 일이 끝난 후에 집 근처 식당에서 저녁을 먹었어요.",
+     "parts": [
+      "그녀는 먹었어요",
+      "저녁을",
+      "집 근처 식당에서",
+      "일이 끝난 후에"
+     ],
+     "hints": [
+      {
+       "label": "뼈대",
+       "text": "`have dinner` → 과거형 `had dinner`"
+      },
+      {
+       "label": "+ 장소",
+       "text": "`at a restaurant near home`"
+      },
+      {
+       "label": "+ 시간절",
+       "text": "`after she finished work` (`finish` → `finished`)"
+      }
+     ],
+     "point": "have의 과거형은 had, finish의 과거형은 finished. after + 주어 + 동사 형태로 시간절을 이어 줘요.",
+     "grammar": "뼈대는 `She had dinner`라는 과거 문장이고, `after`로 시작하는 시간절이 뒤에 붙어 순서를 밝혀요. `after` 뒤에는 `주어 + 동사`(`she finished`)가 통째로 와서 '~한 뒤에'라는 뜻을 만들어요. `near home`처럼 `home`은 관사 없이 전치사 뒤에 붙여 '집 근처'라고 말해요.",
+     "answer": "She had dinner at a restaurant near home after she finished work."
+    },
+    {
+     "id": "day2-e2",
+     "no": "유제 2",
+     "ko": "나는 자리에 앉기 전에 카운터에서 따뜻한 라떼를 주문했어요.",
+     "parts": [
+      "나는 주문했어요",
+      "따뜻한 라떼를",
+      "카운터에서",
+      "자리에 앉기 전에"
+     ],
+     "hints": [
+      {
+       "label": "뼈대",
+       "text": "`order a hot latte` → 과거형 `ordered a hot latte`"
+      },
+      {
+       "label": "+ 장소",
+       "text": "`at the counter`"
+      },
+      {
+       "label": "+ 시간절",
+       "text": "`before I sat down` (`sit` → `sat`)"
+      }
+     ],
+     "point": "order는 규칙동사(-ed), sit은 불규칙동사(sat). before 뒤에도 주어 + 과거동사를 써요.",
+     "grammar": "뼈대는 `I ordered a hot latte at the counter`이고, `before` 절이 뒤에 붙어 무엇을 먼저 했는지 알려 줘요. `before` 뒤에도 `주어 + 과거동사`(`I sat down`)가 와서 '~하기 전에'라는 시간절이 돼요. 형용사 `hot`은 관사와 명사 사이(`a hot latte`)에 넣어요.",
+     "answer": "I ordered a hot latte at the counter before I sat down."
+    },
+    {
+     "id": "day2-e3",
+     "no": "유제 응용",
+     "ko": "나는 날씨가 너무 추워서 어젯밤에 집에 도착했을 때 따뜻한 차를 마셨어요.",
+     "parts": [
+      "나는 마셨어요",
+      "따뜻한 차를",
+      "집에 도착했을 때",
+      "어젯밤에",
+      "날씨가 너무 추워서"
+     ],
+     "hints": [
+      {
+       "label": "뼈대",
+       "text": "`drink warm tea` → 과거형 `drank warm tea`"
+      },
+      {
+       "label": "+ 시간절",
+       "text": "`when I got home last night` (`get` → `got`)"
+      },
+      {
+       "label": "+ 이유",
+       "text": "`because it was so cold`"
+      }
+     ],
+     "point": "시간절(when ~)과 이유(because ~) 두 덩어리를 함께 붙일 때, 둘 다 과거 시제(got, was)로 통일해요.",
+     "grammar": "뼈대는 `I drank warm tea last night`이고, 앞뒤로 시간절(`when ~`)과 이유절(`because ~`)을 붙였어요. 절이 셋이라도 각 절은 주어 + 동사를 갖추고 과거형(`drank`, `got`, `was`)으로 시제를 통일해요. `because` 절은 문장 끝에 두면 이유가 자연스럽게 덧붙어요.",
+     "answer": "I drank warm tea when I got home last night because it was so cold."
+    }
+   ],
+   "writing": [
+    {
+     "id": "day2-w1",
+     "no": 1,
+     "ko": "나는 아침에 늦잠을 자서 버스를 놓쳤어요.",
+     "parts": [
+      "나는 놓쳤어요",
+      "버스를",
+      "아침에 늦잠을 자서"
+     ],
+     "hint": "`miss the bus` → `missed`, `because I overslept this morning` (`oversleep` → `overslept`)",
+     "answer": "I missed the bus because I overslept this morning."
+    },
+    {
+     "id": "day2-w2",
+     "no": 2,
+     "ko": "우리는 영화를 본 후에 근처에서 저녁을 먹었어요.",
+     "parts": [
+      "우리는 먹었어요",
+      "저녁을",
+      "근처에서",
+      "영화를 본 후에"
+     ],
+     "hint": "`have dinner` → `had dinner`, `nearby`, `after we watched a movie`",
+     "answer": "We had dinner nearby after we watched a movie."
+    },
+    {
+     "id": "day2-w3",
+     "no": 3,
+     "ko": "그가 나에게 전화했을 때 나는 운전 중이었어요.",
+     "parts": [
+      "나는 운전 중이었어요",
+      "그가 나에게 전화했을 때"
+     ],
+     "hint": "`be driving` → 과거진행 `was driving`, `when he called me`",
+     "answer": "I was driving when he called me."
+    },
+    {
+     "id": "day2-w4",
+     "no": 4,
+     "ko": "나는 잠자리에 들기 전에 내일 입을 옷을 미리 챙겼어요.",
+     "parts": [
+      "나는 미리 챙겼어요",
+      "내일 입을 옷을",
+      "잠자리에 들기 전에"
+     ],
+     "hint": "`prepare my clothes for tomorrow` → `prepared`, `before I went to bed` (`go` → `went`)",
+     "answer": "I prepared my clothes for tomorrow before I went to bed."
+    },
+    {
+     "id": "day2-w5",
+     "no": 5,
+     "ko": "어제는 바람이 많이 불어서 우리는 집에서 쉬었어요.",
+     "parts": [
+      "우리는 쉬었어요",
+      "집에서",
+      "어제는 바람이 많이 불어서"
+     ],
+     "hint": "`rest at home` → `rested at home`, `because it was very windy yesterday`",
+     "answer": "We rested at home because it was very windy yesterday."
+    }
+   ]
+  },
+  {
+   "id": "day3",
+   "day": 3,
+   "unit": "Unit 3",
+   "date": "2026-12-02",
+   "title": "미래(will · be going to) & 현재진행형 + 수단 · 동반",
+   "goal": "앞으로 할 일(will · be going to)과 지금 하는 일(현재진행형)을 뼈대로 말하고, 수단(by)과 동반(with)을 붙여 문장을 늘린다.",
+   "pattern": {
+    "ko": "나는 내일 아침에 친구와 함께 기차로 부산에 갈게요.",
+    "parts": [
+     "나는 갈게요",
+     "부산에",
+     "기차로",
+     "친구와 함께",
+     "내일 아침에"
+    ],
+    "answer": "I'll go to Busan by train with my friend tomorrow morning.",
+    "steps": [
+     {
+      "n": 1,
+      "label": "뼈대",
+      "ko": "나는 갈게요",
+      "hint": "`will + 동사원형` → `I'll go` (그 자리에서 정한 일·의지)",
+      "answer": "I'll go."
+     },
+     {
+      "n": 2,
+      "label": "+ 장소",
+      "ko": "부산에",
+      "hint": "`go to + 장소` → `go to Busan` (`go` 뒤에 `to`)",
+      "answer": "I'll go to Busan."
+     },
+     {
+      "n": 3,
+      "label": "+ 수단 · 동반",
+      "ko": "기차로 · 친구와 함께",
+      "hint": "`by train` (교통수단은 `by + 단수명사`, 관사 없이) → `with my friend` (동반은 수단 뒤)",
+      "answer": "I'll go to Busan by train with my friend."
+     },
+     {
+      "n": 4,
+      "label": "+ 시간",
+      "ko": "내일 아침에",
+      "hint": "`tomorrow morning` — 시간 덩어리는 문장 맨 끝",
+      "answer": "I'll go to Busan by train with my friend tomorrow morning."
+     }
+    ],
+    "tip": "세 가지를 구분해요. ① 지금 하고 있는 일 = 현재진행형 `be동사 + -ing` (I'm going) ② 이미 정해 둔 계획 = `be going to + 동사원형` (I'm going to visit) ③ 그 자리에서 정한 일·의지 = `will + 동사원형` (I'll go). 수단은 `by + 교통수단`(by bus · by train · by car), 동반은 `with + 사람`이고 둘 다 장소 뒤, 시간 앞에 와요."
+   },
+   "exercises": [
+    {
+     "id": "day3-e1",
+     "no": "유제 1",
+     "ko": "그는 지금 사무실에서 동료들과 함께 회의하고 있어요.",
+     "parts": [
+      "그는 회의하고 있어요",
+      "동료들과 함께",
+      "사무실에서",
+      "지금"
+     ],
+     "hints": [
+      {
+       "label": "뼈대",
+       "text": "`have a meeting` → 현재진행 `is having a meeting` (he → is)"
+      },
+      {
+       "label": "+ 동반",
+       "text": "`with his colleagues` — 동반은 목적어 바로 뒤"
+      },
+      {
+       "label": "+ 장소 · 시간",
+       "text": "`at the office now` — 장소 다음에 시간"
+      }
+     ],
+     "point": "지금 하고 있는 일은 `be동사 + -ing`. 동반 `with`는 목적어 뒤, 장소·시간은 그 뒤에 차례로 둬요.",
+     "grammar": "뼈대는 `He is having a meeting`, 즉 `be동사 + -ing`(현재진행형)예요. `have a meeting`처럼 `have + 명사`는 '회의를 하다'라는 동작이 돼서 진행형으로 쓸 수 있어요. 뒤에 `with + 사람` → `at + 장소` → `now`를 붙여 '누구와 → 어디서 → 지금' 순으로 알려 줘요.",
+     "answer": "He's having a meeting with his colleagues at the office now."
+    },
+    {
+     "id": "day3-e2",
+     "no": "유제 2",
+     "ko": "제가 내일 아침에 버스로 역까지 데려다드릴게요.",
+     "parts": [
+      "제가 데려다드릴게요",
+      "당신을 역까지",
+      "버스로",
+      "내일 아침에"
+     ],
+     "hints": [
+      {
+       "label": "뼈대",
+       "text": "`take + 사람 + to + 장소` → `take you to the station`"
+      },
+      {
+       "label": "+ 수단",
+       "text": "`by bus` — 교통수단은 관사 없이 `by + 명사`"
+      },
+      {
+       "label": "+ 시간",
+       "text": "`tomorrow morning` — 문장 끝"
+      }
+     ],
+     "point": "말하는 순간 정한 일·의지는 `will`. `take A to B`(A를 B로 데려다주다)는 사람이 먼저, 장소가 뒤예요.",
+     "grammar": "뼈대는 `I'll take you to the station`으로, `will + 동사원형`은 그 자리에서 정한 일을 나타내요. `take A to B`는 A(사람)를 먼저, B(장소)를 뒤에 두는 동사 틀이에요. 수단은 `by + 교통수단`(`by bus`)으로 쓰고, 이때 관사는 붙이지 않아요.",
+     "answer": "I'll take you to the station by bus tomorrow morning."
+    },
+    {
+     "id": "day3-e3",
+     "no": "유제 응용",
+     "ko": "나는 지금 친구와 함께 카페에서 공부하고 있고, 이따가 버스로 집에 갈 거예요.",
+     "parts": [
+      "나는 공부하고 있어요",
+      "친구와 함께",
+      "카페에서",
+      "지금",
+      "이따가 버스로 집에 갈 거예요"
+     ],
+     "hints": [
+      {
+       "label": "뼈대",
+       "text": "`study` → 현재진행 `I'm studying`"
+      },
+      {
+       "label": "+ 동반 · 장소 · 시간",
+       "text": "`with my friend at a cafe now` — 동반 → 장소 → 시간"
+      },
+      {
+       "label": "+ 미래",
+       "text": "`, and I'm going to go home by bus later` — 이미 정한 계획은 `be going to`"
+      }
+     ],
+     "point": "지금 하는 일(현재진행형)과 앞으로 할 계획(be going to)을 `and`로 이어요. 접속사 앞뒤로 각각 주어 + 동사를 갖춰요.",
+     "grammar": "`and`로 두 문장을 이어 한 문장에 담았어요. 앞은 지금 하는 일(`I'm studying`), 뒤는 앞으로의 계획(`I'm going to go`)이라서 서로 다른 표현을 써요. 접속사 앞뒤에는 각각 주어 + 동사가 있는 절이 와요.",
+     "answer": "I'm studying at a cafe with my friend now, and I'm going to go home by bus later."
+    }
+   ]
+  },
+  {
+   "id": "day4",
+   "day": 4,
+   "unit": "주아쌤 소리튜닝 100일",
+   "date": "2026-12-03",
+   "title": "소리튜닝 Day 1 · 내용어는 터뜨리고 기능어는 흘리기",
+   "goal": "중요한 말(내용어)만 또렷하게 터뜨리고 기능어는 힘을 빼서 흘리며, 리듬·호흡·강세로 네 문장을 말한다.",
+   "videoUrl": "https://www.youtube.com/watch?v=CzpI0bgBXU0&list=PLJv1Fpdyo3rb1igDgMGZnSJUprVb9MtmU&index=3",
+   "videoTitle": "영어 소리튜닝 프로젝트 Day 1 (New Version)",
+   "videoDuration": "15:59",
+   "exercises": [
+    {
+     "id": "st-day1-1",
+     "no": "문장 1",
+     "ko": "그리고 너는 UN에서 연설할 기회가 있었지.",
+     "hints": [
+      {
+       "label": "기능어",
+       "text": "`and` · `you` · `got to`는 힘을 쭉 빼고 빠르게. `got to`는 '가라'처럼 한 덩어리로 붙여요."
+      },
+      {
+       "label": "내용어",
+       "text": "`speak`와 `UN`만 또렷하게 — 자음 위주로 상대 귀에 꽂듯이 터뜨려요. 힘을 빡 주는 게 아니라 촛불 끄듯 배만 살짝."
+      },
+      {
+       "label": "발음",
+       "text": "`speak`의 s+p는 둘 다 주인공(`스프`), 뒤 모음을 준비하며 터뜨려요. 긴 '이' 소리는 입을 벌린 채 끝을 한 음 내려요. `UN`은 '유' + 약한 '언', 강세는 뒤."
+      },
+      {
+       "label": "연음",
+       "text": "`speak at`은 k와 a가 자석처럼 붙어 '스피캣', `at the`는 약하게 지나가요."
+      }
+     ],
+     "point": "`got to`는 여기서 '~해야 한다'가 아니라 '~할 기회를 가졌다'는 뜻으로, 설렘이 섞인 뉘앙스예요. 내용어만 터뜨리고 기능어는 흘려야 원어민처럼 들려요.",
+     "grammar": "`get to + 동사원형`은 '~할 기회를 얻다, ~하게 되다'라는 뜻이에요. 과거 일이라 `got`을 쓰고 뒤에는 동사원형 `speak`를 써요. `at the UN`처럼 기관·장소 앞에는 전치사 `at`을 붙여요.",
+     "answer": "And you got to speak at the UN."
+    },
+    {
+     "id": "st-day1-2",
+     "no": "문장 2",
+     "ko": "어땠어? (상대에게 그 일이 어땠는지 감정을 넣어 묻기)",
+     "hints": [
+      {
+       "label": "강세",
+       "text": "`What`과 `that`에 힘을 주고, `was`는 입술을 둥글게 모아 진동만 살짝."
+      },
+      {
+       "label": "발음",
+       "text": "`that`은 여기서 지시대명사라 또렷하게 — 혀끝을 윗니 사이로 살짝 내밀어 짧은 '애'."
+      },
+      {
+       "label": "리듬",
+       "text": "내용어가 둘이면 한쪽을 더 내보내요. 둘 다 똑같이 뱉으면 기계처럼 들려요."
+      }
+     ],
+     "point": "무미건조하게 읽으면 공격적으로 들려요. 감정을 넣어 '어땠어?'라고 물어요.",
+     "grammar": "`What is/was A like?`는 'A는 어떤가요?'라고 성질이나 느낌을 묻는 틀이에요. 과거 일을 물으니 `was`를 써요. 여기서 `like`는 동사 '좋아하다'가 아니라 전치사로, '어떤'이라는 뜻을 만들어요.",
+     "answer": "What was that like?"
+    },
+    {
+     "id": "st-day1-3",
+     "no": "문장 3",
+     "ko": "그거 대단했어? (어땠는지 되묻기)",
+     "hints": [
+      {
+       "label": "기능어",
+       "text": "이번 `that`은 힘을 뺀 기능어라 `was that`이 한 단어처럼 붙어 '워쩃'처럼 지나가요."
+      },
+      {
+       "label": "강세",
+       "text": "`amazing`은 가운데 음절 `-ma-`에 강세, 앞뒤는 빠르게."
+      }
+     ],
+     "point": "같은 `that`도 지시대명사일 때는 내용어, 연결어일 때는 기능어로 힘이 빠져요. 강세 자리만 바꿔도 훨씬 자연스러워져요.",
+     "grammar": "`be동사 + 주어 + 형용사?` 어순으로 답이 yes/no인 의문문을 만들어요. 과거 일이므로 `is`가 아니라 `was`를 주어 앞에 둬요. 대답은 `Yes, it was.` / `No, it wasn't.`처럼 `it`으로 받아요.",
+     "answer": "Was that amazing?"
+    },
+    {
+     "id": "st-day1-4",
+     "no": "문장 4",
+     "ko": "나 그때 완전 긴장했잖아. (누가 뭐랬는지 전할 때)",
+     "hints": [
+      {
+       "label": "표현",
+       "text": "`I was like`는 '나는 ~라고 말했어 / 나 그때 ~했어' — `I thought` · `I said`를 캐주얼하게 바꾼 표현이에요. 힘 빼고 아주 빠르게."
+      },
+      {
+       "label": "발음",
+       "text": "`so`는 '오'가 아니라 '오우' — 끝까지 두 소리를 다 내요."
+      },
+      {
+       "label": "발음",
+       "text": "`nervous`는 첫 음절 `ner-`에 강세. r은 코로 숨이 나가는 비음이라 혀끝을 입천장 쪽으로 올려 코가 움직이게, `-vous`는 약하게."
+      },
+      {
+       "label": "강세",
+       "text": "`so`와 `nervous` 중 하나를 더 내보내요 (강의에서는 `so`를 더 뱉었어요)."
+      }
+     ],
+     "point": "`you know` 같은 필러는 생각을 버티는 소리라 힘을 빼고, 인용한 뒤의 핵심어(`nervous`)에 힘을 실어요.",
+     "grammar": "`be like`는 회화에서 '~라고 말했다, ~한 상태였다'를 옮길 때 쓰는 구어 표현이에요. `I was like, + 감정이나 인용` 형태로 뒤에 형용사나 말이 와요. `so + 형용사`는 '정말 ~한'이라는 강조예요.",
+     "answer": "I was like, so nervous."
+    }
+   ]
+  },
+  {
+   "id": "day5",
+   "day": 5,
+   "unit": "주아쌤 소리튜닝 100일",
+   "date": "2026-12-04",
+   "title": "소리튜닝 Day 2 · 나이 묻고 답하기 — h 발성 · gonna 축약 · not even 연음",
+   "goal": "h를 숨으로 터뜨려 '하우'를 만들고 how old는 w로 붙여 '하월드', gonna와 not even은 기능어처럼 뭉개서 나이를 묻고 답하는 네 문장을 말한다.",
+   "videoUrl": "https://www.youtube.com/watch?v=wHf-qqQ978c&list=PLJv1Fpdyo3rb1igDgMGZnSJUprVb9MtmU&index=4",
+   "videoTitle": "영어 소리튜닝 프로젝트 Day 2 (New Version)",
+   "videoDuration": "20:16",
+   "exercises": [
+    {
+     "id": "st-day2-1",
+     "no": "문장 1",
+     "ko": "너 몇 살이야?",
+     "hints": [
+      {
+       "label": "발성",
+       "text": "`h`는 목을 조이지 말고 숨을 '하' 하고 터뜨려요. 달리기 한 뒤 숨을 몰아쉬는 그 소리에요. 배가 살짝 들어갔다 나오는 정도면 돼요."
+      },
+      {
+       "label": "이중모음",
+       "text": "`how`는 '하'에서 멈추지 말고 '하우'까지 — '아'에서 '우'로 입모양이 변해야 해요. 대부분 '하'만 내고 끝내요."
+      },
+      {
+       "label": "연음",
+       "text": "'아우'로 끝난 모음 뒤에 또 모음이 오면 `w`가 숨어 있어요. 그래서 `how old`는 '하우 올드'가 아니라 '하월드'처럼 붙어요."
+      },
+      {
+       "label": "기능어",
+       "text": "`are you`는 힘 빼고 '슈아'(r이 섞인 소리)로 뭉개요. '아-유'를 또박또박 하지 않아요."
+      },
+      {
+       "label": "강세",
+       "text": "`how`와 `old`가 둘 다 내용어라 둘 다 뱉어요. 어느 쪽을 더 뱉을지는 본인이 정하면 되고, 강의에서는 `how`를 세게 시작했어요."
+      }
+     ],
+     "point": "h는 지르는 소리가 아니라 숨을 터뜨리는 소리예요. `how old`가 '하월드'로 붙으면 뒤의 `old`에 힘이 자연스럽게 실려요. `you`는 '유'가 아니라 '여·야'에 가깝게 흘려요.",
+     "grammar": "나이를 물을 때는 `How old + be동사 + 주어?` 어순을 써요. `how`는 '얼마나'라는 의문사로 형용사 `old`와 붙어 '몇 살'이 돼요. 대답은 `I'm twenty.`처럼 `be동사`로 해요.",
+     "answer": "How old are you?"
+    },
+    {
+     "id": "st-day2-2",
+     "no": "문장 2",
+     "ko": "나는 스무 살이 될 거야. (생일이 아직 안 지나 스무 살이 아닐 때)",
+     "hints": [
+      {
+       "label": "축약",
+       "text": "`I'm going to`를 또박또박 말하지 않고 `I'm gonna`로 뭉개요. `I'm`은 m만 남아 '음·암'처럼 들려요."
+      },
+      {
+       "label": "기능어",
+       "text": "`gonna`와 `be`는 기능어라 아주 빠르고 힘없이 '거너 비'로 지나가요."
+      },
+      {
+       "label": "내용어",
+       "text": "`twenty`가 이 문장의 주인공 — '트웬티'를 다 터뜨리지 말고 `twen-`에 힘을 주고 `-ty`는 가볍게 눌러요."
+      },
+      {
+       "label": "표현",
+       "text": "아직 그 나이가 아니고 곧 될 때는 `I'm twenty`가 아니라 `I'm gonna be twenty`라고 해요. 생일이 11~12월이라 아직 안 됐을 때 자주 써요."
+      }
+     ],
+     "point": "`gonna be`는 한 덩어리로 굴려 '암거나 비'처럼 들려요. 뒤에 나이·신분을 붙여 '곧 ~가 될 거야'라는 뜻으로 써요.",
+     "grammar": "`gonna`는 `going to`를 소리대로 적은 구어 표기로, 뒤에 동사원형이 와요. 여기서는 `be`가 와서 '~가 될 거야'라는 뜻이에요. 아직 생일이 지나지 않은 상태를 말하니 `be going to`로 미래를 나타내요.",
+     "answer": "I'm gonna be twenty."
+    },
+    {
+     "id": "st-day2-3",
+     "no": "문장 3",
+     "ko": "너 아직 스무 살도 안 됐잖아.",
+     "hints": [
+      {
+       "label": "연음",
+       "text": "`not even`은 '낫 이븐'이 아니라 '나리븐' — t가 부드러운 l 소리처럼 n에 붙어요. n과 t는 혀끝 위치가 같아서 그래요."
+      },
+      {
+       "label": "발음",
+       "text": "`even`의 n은 혀끝을 윗잇몸에 붙인 채 코로 울리는 비음이에요. 한국어 '은' 느낌을 살짝 넣어요."
+      },
+      {
+       "label": "축약",
+       "text": "`you're`는 `your`와 소리가 같아요. '유어'를 또박또박 하지 말고 '여·요'로 흘려요."
+      },
+      {
+       "label": "강세",
+       "text": "`twenty`를 확실히 뱉고 `not even`은 빠르게 — '아직 그것도 안 됐다'는 놀람을 얹어요."
+      }
+     ],
+     "point": "`not even`은 '~조차 아니다'라는 뜻이에요. 아직 그 정도에도 못 미친다고 놀라거나 강조할 때 쓰고, 기능어는 뭉개고 `twenty`만 살려요.",
+     "grammar": "`not even + 명사·숫자`는 '~조차 아니다'라는 뜻으로, 기대에 못 미친다는 느낌을 줘요. `be동사` 뒤에 `not`을 붙여 부정문을 만들어요. 숫자 `twenty`는 나이를 셀 때 `-s` 없이 그대로 써요.",
+     "answer": "You're not even twenty."
+    },
+    {
+     "id": "st-day2-4",
+     "no": "문장 4",
+     "ko": "그때 몇 살이었어?",
+     "hints": [
+      {
+       "label": "표현",
+       "text": "지난 일이라 `are`가 아니라 `were`를 써요 (`you`의 과거는 `were`)."
+      },
+      {
+       "label": "기능어",
+       "text": "`were`는 기능어라 '워' 정도로 약하게, `you`도 '여'로 흘려요."
+      },
+      {
+       "label": "억양",
+       "text": "의문사가 앞에 오는 질문은 끝을 올리지 않고 내려요. `how`를 높게 시작해 끝을 떨어뜨려요."
+      },
+      {
+       "label": "연음",
+       "text": "`how old`는 여전히 '하월드', `were you`는 '워여'처럼 붙어요."
+      }
+     ],
+     "point": "`How old are you?`의 과거형이 `How old were you?`예요. '막 몇 살이었어?'처럼 지난 일을 물을 때 써요.",
+     "grammar": "`How old are you?`의 과거형이라 `be동사`가 `were`로 바뀌어요. 주어 `you`에는 `are/were`, `I·he·she`에는 `was`를 짝지어 써요. 뒤에 `then`(그때)을 붙이면 시점이 더 분명해져요.",
+     "answer": "How old were you?"
+    }
+   ]
+  },
+  {
+   "id": "day6",
+   "day": 6,
+   "unit": "소리튜닝 Day 3",
+   "date": "2026-12-07",
+   "videoUrl": "https://www.youtube.com/watch?v=RnyDwUBv2yM&list=PLJv1Fpdyo3rb1igDgMGZnSJUprVb9MtmU&index=5",
+   "videoTitle": "영어 소리튜닝 프로젝트 Day 3 (New Version)",
+   "videoDuration": "22:20",
+   "title": "소리튜닝 Day 3 · 한 호흡 리듬과 반자음 y · 스톱사운드",
+   "goal": "내용어만 강하게 뱉고 기능어는 한 덩어리로 흘리며, 반자음 y·스톱사운드·f 숨 빼기까지 실전 리듬으로 네 문장을 말한다.",
+   "exercises": [
+    {
+     "id": "st-day3-1",
+     "no": "문장 1",
+     "ko": "첫 남자친구를 사귀었을 때 내가 한 열다섯 살쯤이었어요.",
+     "hints": [
+      {
+       "label": "강세·호흡",
+       "text": "`fifteen`(뒤 `teen` 강세!) · `had` · `first` · `boyfriend`만 촛불 끄듯 뱉고, `I was about`은 기능어처럼 한 번에 흘려요."
+      },
+      {
+       "label": "발음(f)",
+       "text": "`fifteen`, `first`의 `f`는 입술을 깨물지 말고 윗니와 아랫입술 사이 틈으로 바람만 일정하게 새어 나가게 해요."
+      },
+      {
+       "label": "스톱사운드",
+       "text": "`had my`는 '해드 마이'로 터뜨리지 않고 혀끝을 입천장에 대고 잠깐 멈췄다 `my`로 넘겨요. `first boyfriend`도 `t`를 살짝 빼도 돼요."
+      },
+      {
+       "label": "문장 확장",
+       "text": "`I was [나이] when [과거 사건]` 틀로 `I was twelve when it happened.`처럼 응용할 수 있어요."
+      }
+     ],
+     "point": "`fifteen`은 뒤(`teen`)에 강세가 있어 `fifty`(앞 강세)와 구분돼요. 앞에 `about`을 붙이면 '한 ~쯤'이라는 어림 느낌이 살아나요.",
+     "grammar": "`when + 주어 + 동사`로 '~했을 때'라는 시간절을 만들어 뒤에 붙여요. 두 절 모두 과거 일이라 `was`, `had`로 시제를 맞춰요. `about + 숫자`는 '대략 ~쯤', `my first + 명사`는 '내 첫 ~'이라는 뜻이에요.",
+     "answer": "I was about fifteen when I had my first boyfriend."
+    },
+    {
+     "id": "st-day3-2",
+     "no": "문장 2",
+     "ko": "진지한 사이였어?",
+     "hints": [
+      {
+       "label": "강세",
+       "text": "`serious` 하나만 강하게 뱉고, 앞의 `was it`은 힘을 빼서 '워짓'처럼 붙여서 가볍게 흘려요."
+      },
+      {
+       "label": "발음",
+       "text": "`serious`는 '시리어스'가 아니라 입술을 살짝 웃는 모양으로 뺀 채 힘을 빼고 내는 짧은 `이/에` 중간 소리로 시작해요."
+      },
+      {
+       "label": "스톱사운드",
+       "text": "`was it` 뒤 `t`는 입안에서 살짝 끊어 주고 `serious`로 넘어가요."
+      },
+      {
+       "label": "뉘앙스",
+       "text": "'진지한 연애/관계였어?'라고 가볍게 되물을 때 자주 쓰는 표현이에요."
+      }
+     ],
+     "point": "`Was it serious?`처럼 짧은 질문은 핵심 단어(`serious`) 하나만 살리고 앞의 `was it`은 작게 굴려야 원어민 리듬이 나와요.",
+     "grammar": "주어가 `it`이고 과거를 묻는 `be동사` 의문문이라 `Was it ~?` 어순이에요. 형용사 `serious`는 보어로 동사 뒤에 와요. 앞에 나온 명사(관계)를 `it`으로 받아 짧게 묻는 방식이에요.",
+     "answer": "Was it serious?"
+    },
+    {
+     "id": "st-day3-3",
+     "no": "문장 3",
+     "ko": "네, 한 1년 정도 같이 있었으니까요.",
+     "hints": [
+      {
+       "label": "반자음 y",
+       "text": "`yeah`, `year`의 `y`는 혀끝을 아래 앞니 안쪽에 대고 꾹 눌러 마찰을 만들어 줘야 소리가 뭉개지지 않아요."
+      },
+      {
+       "label": "강세·연음",
+       "text": "`together`의 `ge`와 `year`만 뱉고, `we were`는 '위워'로 힘 빼고 흘려요. `together`의 `t`는 모음 사이에서 약해져 `d`처럼 들릴 수도 있어요."
+      },
+      {
+       "label": "기능어",
+       "text": "`for a`는 '포 어'로 끊지 말고 슈아처럼 '퍼러'로 가볍게 붙여 `year`로 넘겨요."
+      },
+      {
+       "label": "표현",
+       "text": "`be together for + 기간` = '~ 동안 사귀다/함께 지내다'."
+      }
+     ],
+     "point": "`yeah`와 `year`처럼 `y`로 시작하는 말은 혀를 아래 앞니 뒤에 눌러 반자음 소리를 만들어야 훨씬 또렷하고 선명해져요.",
+     "grammar": "`for + 기간`은 '~동안'이라는 뜻으로, 얼마나 이어졌는지 말할 때 써요. 주어 `we`에 맞춰 `be동사`는 `were`를 써요. `together`는 '함께'라는 부사로 동사 뒤에 놓여요.",
+     "answer": "Yeah, we were together for a year."
+    },
+    {
+     "id": "st-day3-4",
+     "no": "문장 4",
+     "ko": "아, 그렇구나. 그랬던 것 같네.",
+     "hints": [
+      {
+       "label": "이중모음",
+       "text": "`okay`는 '오케이'가 아니라 `o`를 '오우' 이중모음으로 시작하고 뒤 `kay`에 강세를 줘요."
+      },
+      {
+       "label": "강세·스톱사운드",
+       "text": "`guess`만 확실히 뱉고, `I`와 `it was`는 힘을 뺀 채 `it`의 `t`를 멈춰 살짝 끊어 주면 상대 귀에는 `guess`가 또렷하게 들려요."
+      },
+      {
+       "label": "표현",
+       "text": "상대 말을 받아 '아 그래, 그랬던 것 같네'라고 가볍게 맞장구칠 때 써요."
+      },
+      {
+       "label": "뉘앙스",
+       "text": "앞선 `Was it serious?`를 받아 `serious`를 반복하지 않고 `it was`로 깔끔하게 대답해요."
+      }
+     ],
+     "point": "`I guess it was.`는 `guess`에만 힘을 주고 나머지는 흘리는 게 핵심이에요. 앞 문장의 형용사(`serious`)를 생략하고 `it was`로 받아요.",
+     "grammar": "`I guess + 문장`은 '~인 것 같아요'라고 짐작을 말하는 틀이에요. 앞 문장의 형용사를 되풀이하지 않고 `it was`로만 받아도 뜻이 통해요. 이렇게 동사만 남겨 받는 표현을 대동사라고 해요.",
+     "answer": "Oh, okay, I guess it was."
+    }
+   ]
+  },
+  {
+   "id": "day7",
+   "day": 7,
+   "unit": "소리튜닝 Day 4",
+   "date": "2026-12-08",
+   "videoUrl": "https://www.youtube.com/watch?v=Vg5LrntMB5w&list=PLJv1Fpdyo3rb1igDgMGZnSJUprVb9MtmU&index=6",
+   "videoTitle": "영어 소리튜닝 프로젝트 Day 4 (New Version)",
+   "videoDuration": "20:02",
+   "title": "소리튜닝 Day 4 · mouth 동사 발음 · would(과거 습관) · couldn't help",
+   "goal": "'입 모양만 내다'라는 뜻의 동사 mouth를 명사와 구분해 내고, would로 과거의 반복 습관을, couldn't help로 '어쩔 수 없었다'를 실전 리듬으로 말한다.",
+   "exercises": [
+    {
+     "id": "st-day4-1",
+     "no": "문장 1",
+     "ko": "(네가) 댄 대사를 입 모양으로 따라 하고 있잖아.",
+     "hints": [
+      {
+       "label": "강세·리듬",
+       "text": "`You're mouthing`은 '바나나'처럼 한 덩어리 리듬으로 굴리고, `Dan's`와 `lines`만 촛불 끄듯 터뜨려요."
+      },
+      {
+       "label": "발음(동사 mouth)",
+       "text": "명사 mouth(입)와 스펠링은 같지만 동사로 쓰면 '입 모양만 내다'라는 뜻이에요. 끝 `th`는 '스'가 아니라 목을 울리는 유성음(/ð/)으로, 혀끝을 윗니 사이로 살짝 내밀어요."
+      },
+      {
+       "label": "아포스트로피",
+       "text": "`you're`의 돼지꼬리(')는 `you are`의 줄임을 알려 주는 표시예요. 그래서 뒤에 `~ing`가 오는 동사 자리가 되고, 소유격 `your`와 소리가 같아도 문장이 전혀 달라져요."
+      },
+      {
+       "label": "복수 s",
+       "text": "`Dan's`의 `s`는 앞 `n`이 유성음이라 /z/로 울리고, `lines`의 `s`도 /z/예요."
+      }
+     ],
+     "point": "`mouth`는 명사(입)와 동사(입 모양만 내다)의 소리가 다르지 않고 문장 속 역할로 뜻이 갈려요. 동사일 때 `th`를 목울림으로 내야 '어색한 마우스'가 아니라 원어민 소리가 돼요.",
+     "grammar": "`mouth`는 명사 '입'이지만 여기서는 동사로 '입 모양만 내다'라는 뜻이에요. 현재진행형 `be + -ing`라서 `mouthing`으로 써요. 소유격 `Dan's`는 '댄의'라는 뜻으로 명사 앞에 붙어요.",
+     "answer": "You're mouthing Dan's lines."
+    },
+    {
+     "id": "st-day4-2",
+     "no": "문장 2",
+     "ko": "(그때는) 댄 대사를 입 모양으로 따라 하곤 했어요.",
+     "hints": [
+      {
+       "label": "would의 뜻",
+       "text": "여기 `would`는 '~할 것이다'가 아니라 **과거에 반복해서 하던 일**을 말해요. '~하곤 했다'로 옮기면 딱 맞아요."
+      },
+      {
+       "label": "발음(축약)",
+       "text": "`I would`는 '아이 우드'로 또박또박 말해도 되고, 회화에서는 `I'd`('아이드')로 줄여도 돼요. `would`의 `d`는 세게 터뜨리지 않아요."
+      },
+      {
+       "label": "리듬",
+       "text": "`I would`는 기능어처럼 힘을 빼고, `mouth`·`Dan's`·`lines`를 터뜨려요. `mouth`의 '아우'는 입이 '아→우'로 변해야 해요."
+      }
+     ],
+     "point": "`I would + 동사`는 '한 번 한 일'이 아니라 '여러 번 반복한 일'이라는 점이 과거형과 달라요. 영상에서 주아쌤이 꼭 짚은 구분이에요.",
+     "grammar": "`would + 동사원형`은 과거에 되풀이해 하던 일을 '~하곤 했다'로 말할 때 써요. 한 번만 한 일이면 과거형(`I mouthed ~`)으로 써요. 조동사 뒤에는 늘 동사원형이 와요.",
+     "answer": "I would mouth Dan's lines."
+    },
+    {
+     "id": "st-day4-3",
+     "no": "문장 3",
+     "ko": "어쩔 수가 없었어요.",
+     "hints": [
+      {
+       "label": "연음·스톱사운드",
+       "text": "`couldn't help`는 '쿠든트 헬프'로 끊지 않고, `t`에서 혀끝을 잠깐 멈췄다 바로 `h`로 넘겨 '쿠든헬프'처럼 붙여요."
+      },
+      {
+       "label": "강세",
+       "text": "`myself`의 `self`에 강세를 줘요. `I couldn't`는 기능어처럼 빠르게 흘려요."
+      },
+      {
+       "label": "뉘앙스",
+       "text": "`can't/couldn't help myself`는 '내가 어쩔 수 없다·본능이라 참을 수 없다'는 뜻이에요. `It`만 쓰면 '상황이 어쩔 수 없었다'로 가벼워져요."
+      },
+      {
+       "label": "과거형",
+       "text": "지금 습관이면 `I can't help it`, 지난 일이면 `I couldn't help it`으로 시제만 바꿔요."
+      }
+     ],
+     "point": "`help`는 '돕다'가 아니라 '참다·막다'로도 쓰여요. 그래서 `can't help`가 '어쩔 수 없다'가 되고, 사람이 이미 하는 행동을 입에 올릴 때 입에 붙는 표현이에요.",
+     "grammar": "`couldn't help + -ing` 또는 `help oneself`는 '참을 수 없다, 어쩔 수 없다'라는 뜻이에요. 재귀대명사 `myself`는 주어 `I`와 같은 사람을 가리켜요. 과거 일이라 `can't`가 아니라 `couldn't`를 써요.",
+     "answer": "I couldn't help myself."
+    },
+    {
+     "id": "st-day4-4",
+     "no": "문장 4",
+     "ko": "웃으시지만, 이거 사실 저한테는 꽤 트라우마예요.",
+     "hints": [
+      {
+       "label": "강세",
+       "text": "`actually`는 기능어처럼 '액추얼리'로 빠르게 흘리고, `quite`와 `traumatic`을 터뜨려요."
+      },
+      {
+       "label": "발음(quite)",
+       "text": "`quite`는 '콰이트'로, `qui`의 '아우' 이중모음에서 입모양이 '아→우'로 확실히 변해야 해요."
+      },
+      {
+       "label": "발음(traumatic)",
+       "text": "강세는 뒤쪽 `ma`에 두고 '트러매틱'처럼 짧게, 끝 `t`는 약하게 끊어요."
+      },
+      {
+       "label": "뉘앙스",
+       "text": "`quite`는 '꽤·상당히'로 강조를 살짝 누그러뜨리면서 세게 만드는 부사예요."
+      }
+     ],
+     "point": "`actually`는 문장 안에서 거의 소리를 먹고 들어가요. 강한 단어(`quite`, `traumatic`)만 남겨도 같은 뜻이 그대로 전달돼요.",
+     "grammar": "세미콜론(`;`)은 두 문장을 한 줄에 이어 놓을 때 써요. 앞은 현재 사실 `You laugh`, 뒤는 `this is ~`로 각각 주어 + 동사를 갖춰요. `for me`는 '나에게는'이라는 뜻으로 형용사 뒤에 붙어 판단의 기준을 밝혀요.",
+     "answer": "You laugh; this is actually quite traumatic for me."
+    }
+   ]
+  },
+  {
+   "id": "day8",
+   "day": 8,
+   "unit": "소리튜닝 Day 5",
+   "date": "2026-12-09",
+   "videoUrl": "https://www.youtube.com/watch?v=ZTSQ8nwveJ8&list=PLJv1Fpdyo3rb1igDgMGZnSJUprVb9MtmU&index=7",
+   "videoTitle": "영어 소리튜닝 프로젝트 Day 5 (New Version)",
+   "videoDuration": "23:17",
+   "title": "소리튜닝 Day 5 · 한 호흡 묶기와 s+sh 연음 · 부가의문문 리듬",
+   "goal": "짧은 문장을 한 호흡으로 굴리고, 코 비음 m과 s+sh 연음(this show), 부가의문문(do you?)의 강세 리듬을 살려 다섯 문장을 말한다.",
+   "exercises": [
+    {
+     "id": "st-day5-1",
+     "no": "문장 1",
+     "ko": "괜찮아, 친구?",
+     "hints": [
+      {
+       "label": "호흡·리듬",
+       "text": "세 단어지만 끊지 말고 복식으로 숨을 마신 뒤 마치 한 단어처럼 한 호흡으로 훅 지나가요."
+      },
+      {
+       "label": "발음(okay)",
+       "text": "`o`가 아니라 `a` 이중모음('오우케이')이에요. 뒤쪽 `kay`에 강세를 두고 끝까지 '에이' 소리를 살려 주세요."
+      },
+      {
+       "label": "발음(pal)",
+       "text": "'친구'라는 뜻의 `pal`은 스마일한 상태에서 뒤턱을 떨어뜨리는 애(/æ/) 소리로 발음해요."
+      }
+     ],
+     "point": "쉼표가 보여도 꼭 쉴 필요 없어요. `You`는 힘을 빼고, `okay`의 `kay`와 `pal`만 리듬에 맞춰 살리면 원어민처럼 한 덩어리로 들려요.",
+     "grammar": "회화에서는 `Are you okay?`에서 `Are`를 생략하고 `You okay?`로 말해요. 형용사 `okay`가 주어 뒤에 오는 구어 어순이에요. `pal`은 친구를 부르는 호칭이라 이름처럼 문장 끝에 붙여요.",
+     "answer": "You okay, pal?"
+    },
+    {
+     "id": "st-day5-2",
+     "no": "문장 2",
+     "ko": "무슨 일이야? 왜 그래?",
+     "hints": [
+      {
+       "label": "자음 쏘기",
+       "text": "첫 단어 `w`는 모음('와')이 아니라 자음 입모양에서 쏘아 내고, `ts`와 `th`를 끊지 말고 '와츠더'처럼 붙여서 넘겨요."
+      },
+      {
+       "label": "비음 m",
+       "text": "`matter`의 `m`은 입술을 다물었을 때 코의 진동을 느끼며 코로 내는 비음(/m/)이에요. 모음은 뒤턱을 여는 `/æ/`예요."
+      },
+      {
+       "label": "리듬·강약",
+       "text": "중요한 두 단어를 똑같은 힘으로 뱉으면 로봇처럼 들려요. 뒤쪽 단어(`matter`)에 조금 더 힘을 실어 리듬감을 주세요."
+      }
+     ],
+     "point": "`matter`의 `tt`는 모음 사이에서 부드럽게 굴러가는 소리('매러')로 내도 자연스러워요. 두 핵심 단어 중 한쪽에 무게를 더 싣는 것이 핵심이에요.",
+     "grammar": "`What's the matter?`는 '무슨 일이야?'라는 관용 표현이에요. `matter`는 '문제·일'이라는 뜻의 명사라서 관사 `the`를 붙여요. `What is + 명사?` 어순으로 무엇인지 묻는 문장이에요.",
+     "answer": "What's the matter?"
+    },
+    {
+     "id": "st-day5-3",
+     "no": "문장 3",
+     "ko": "너 이 쇼 싫지, 그치?",
+     "hints": [
+      {
+       "label": "한 호흡·부가의문문",
+       "text": "앞 문장과 쉼표 뒤 부가의문문(`do you?`)을 끊지 않고 한 호흡으로 쭉 연결해요. 이미 확신하면서 되물을 때 쓰는 말투예요."
+      },
+      {
+       "label": "발음(s+sh 연음)",
+       "text": "`this`의 `s`와 `show`의 `sh`는 같은 새는 소리라 앞의 `s`를 살짝 죽여서 '디쇼'처럼 자연스럽게 합쳐요. `show`는 끝까지 '오우' 이중모음으로!"
+      },
+      {
+       "label": "스톱사운드",
+       "text": "`don't`의 `d`는 혀끝으로 윗니 뒤를 눌러 터뜨리고, 끝 `t`는 스톱사운드로 살짝 끊은 뒤 `like`를 강하게 뱉어요."
+      }
+     ],
+     "point": "자음으로 끝날 때 한국어처럼 뒤에 '으'를 붙이면 음절이 달라져요. 특히 `this show`나 `this city`처럼 같은 계열 자음이 만나면 앞소리를 살짝 흘려주는 게 자연스러워요.",
+     "grammar": "부가의문문은 앞 문장이 부정이면 뒤에 긍정으로 짧게 붙여요(`don't like ~, do you?`). 뒤쪽은 앞 문장의 조동사 `do`와 주어 `you`만 되풀이해요. `this + 단수명사`(`this show`)로 가까운 것을 가리켜요.",
+     "answer": "You don't like this show, do you?"
+    },
+    {
+     "id": "st-day5-4",
+     "no": "문장 4",
+     "ko": "응, 넌 엄마가 아니잖아.",
+     "hints": [
+      {
+       "label": "반자음 y",
+       "text": "`Yeah`의 `y`는 혀끝을 아래 앞니 안쪽에 꾹 눌러서 소리 내요."
+      },
+      {
+       "label": "축약·한 음절",
+       "text": "`you're`를 '유 아'로 풀지 말고 소유격 `your`처럼 한 음절로 굴리고, `not`의 `t`는 스톱사운드로 살짝 끊어 주세요."
+      },
+      {
+       "label": "모음 길이",
+       "text": "`mommy`의 `o`(/ɑː/)는 짧게 '마미' 하지 말고, 소리가 길고 살짝 굴절되도록 깊게('마아미') 내야 리듬이 살아요."
+      }
+     ],
+     "point": "`Yeah`와 `you're`는 가볍게 흘리고 `not`과 `mommy`에 리듬을 실어 위로하듯 말해 보세요.",
+     "grammar": "`be동사 + not`으로 부정문을 만들어요(`you're not`). 신분·직업을 말할 때는 관사 `a`를 붙여 `a mommy`처럼 써요. `Yeah`는 앞말에 동의하는 짧은 대답이에요.",
+     "answer": "Yeah, you're not a mommy."
+    },
+    {
+     "id": "st-day5-5",
+     "no": "문장 5",
+     "ko": "어머, 지금 엄마랑 같이 있고 싶구나.",
+     "hints": [
+      {
+       "label": "기능어 흘리기",
+       "text": "감탄사 `Aw` 뒤 `she wants to be with her` 구간은 `wants`만 터뜨리고 나머지 기능어는 힘 빼고 한 호흡에 흘려보내요."
+      },
+      {
+       "label": "내용어 강세",
+       "text": "`mommy`와 `right now`를 또렷하게 터뜨려요."
+      },
+      {
+       "label": "스톱사운드",
+       "text": "`right now`에서 `t`를 '트' 하고 터뜨리지 않고 잠깐 멈췄다 `n`으로 넘겨요. 두 단어 중 한쪽에 더 힘을 실으면 자연스럽게 이어져요."
+      }
+     ],
+     "point": "긴 기능어 덩어리는 `wants` → `wants to` → `wants to be` → `wants to be with her`처럼 한 단어씩 늘려가며 한 호흡에 붙이는 연습이 좋아요.",
+     "grammar": "`want to + 동사원형`은 '~하고 싶다'라는 뜻이에요. 주어가 `she`라 동사에 `-s`를 붙여 `wants`로 써요. `be with + 사람`은 '~와 함께 있다'이고, `her`는 `she`의 소유격이에요.",
+     "answer": "Aw, she wants to be with her mommy right now."
+    }
+   ]
+  },
+  {
+   "id": "day9",
+   "day": 9,
+   "unit": "소리튜닝 Day 6",
+   "date": "2026-12-10",
+   "videoUrl": "https://www.youtube.com/watch?v=hZ9KwVXV7iw&list=PLJv1Fpdyo3rb1igDgMGZnSJUprVb9MtmU&index=9",
+   "videoTitle": "영어 소리튜닝 프로젝트 Day 6 (New Version)",
+   "videoDuration": "25:01",
+   "title": "소리튜닝 Day 6 · nstr 겹자음(concentrate) · r 연음(here with) · my day is made",
+   "goal": "자음이 세 개 겹친 concentrate를 끊지 않고 한 덩어리로 굴리고, here with·day is처럼 자음과 모음이 만나는 자리를 붙여 흘리며, 관용 표현 my day is made까지 다섯 문장을 원어민 리듬으로 말한다.",
+   "exercises": [
+    {
+     "id": "st-day6-1",
+     "no": "문장 1",
+     "ko": "너무 웃겨서 죽겠어.",
+     "hints": [
+      {
+       "label": "모음",
+       "text": "`dying`은 두 음절이에요. `y`는 한국어 '이'가 아니라 '아이'에서 '이'로 미끄러지는 이중모음이라 입이 크게 벌어졌다가 좁아져요."
+      },
+      {
+       "label": "비음 m",
+       "text": "`I'm`의 `m`은 입술을 붙이고 코로 울려서 '아임' 끝을 닫아 주세요. 그래야 뒤 `dying`과 붙지 않아요."
+      }
+     ],
+     "point": "아주 짧은 감탄 문장이에요. `I'm`은 힘을 빼고 `DY`에 강세를 두고 `-ing`은 흘려서, 세 단어가 아니라 한 덩어리처럼 들리게 해요.",
+     "grammar": "`I'm dying.`은 글자 그대로 '죽는다'가 아니라 '너무 웃겨 죽겠다'처럼 감정을 과장해 말하는 표현이에요. 현재진행형 `be + -ing` 모양이지만 지금의 상태를 강하게 강조해요. `die`는 `-ing`를 붙일 때 `e`를 빼고 `dying`으로 써요.",
+     "answer": "I'm dying."
+    },
+    {
+     "id": "st-day6-2",
+     "no": "문장 2",
+     "ko": "네가 무슨 말을 하는지 도저히 집중할 수가 없어.",
+     "hints": [
+      {
+       "label": "겹자음 덩어리",
+       "text": "`concentrate`는 '컨-센-트레이트'로 끊지 말고 첫 음절에 강세를 두고 `nstr`을 한 번에 굴려요('칸슨트레이트')."
+      },
+      {
+       "label": "연음(can't even)",
+       "text": "`can't even`은 `t`가 뒤 모음으로 넘어가 '캐너븐'처럼 붙어요. `even`의 첫 `e`를 세게 내지 않아요."
+      },
+      {
+       "label": "연음(what you're)",
+       "text": "`what you're`는 `t`와 `y`가 만나 '와츄어'처럼 들려요. `saying`의 `ay`는 '에이'로 끝까지 살려요."
+      }
+     ],
+     "point": "이 문장은 `concentrate` 하나가 전부예요. 자음 세 개가 겹친 자리에서 끊으면 '컨.센.트레이트'가 되고, 붙여 굴리면 원어민처럼 들려요. 강세는 `CON`, 나머지 `-centrate on what you're saying`은 기능어처럼 흘려요.",
+     "grammar": "`concentrate on + 명사·절`은 '~에 집중하다'라는 뜻으로 전치사 `on`을 꼭 붙여요. `what you're saying`은 '네가 말하는 것'이라는 명사절로, `what` 뒤에 주어 + 동사 어순이 와요. `even`은 '~조차'라는 강조 부사로 조동사 뒤에 놓여요.",
+     "answer": "I can't even concentrate on what you're saying."
+    },
+    {
+     "id": "st-day6-3",
+     "no": "문장 3",
+     "ko": "나 버즈피드랑 같이 있어요.",
+     "hints": [
+      {
+       "label": "r 연음",
+       "text": "`here`의 끝 `r`은 혀가 어디에도 닿지 않는 부드러운 소리예요. 뒤 `with`가 오면 그 `r`이 넘어가 '히어위드'로 붙어요."
+      },
+      {
+       "label": "th",
+       "text": "`with`의 `th`는 혀끝을 윗니 아래로 살짝 내밀어 바람을 통과시켜요. '위스'가 아니라 '위드(θ)'예요."
+      },
+      {
+       "label": "강세",
+       "text": "`Buzzfeed`은 첫 음절 `BUZZ`에 강세를 두고 `feed`는 낮게 붙여요."
+      }
+     ],
+     "point": "`I'm here with` 세 단어는 한 호흡으로 흘리고, 회사 이름 `Buzzfeed`만 또렷하게 올려 주면 문장이 살아요.",
+     "grammar": "`be동사 + here`는 '여기 있다'라는 뜻이에요. `with + 회사·사람`은 '~와 함께'라는 뜻으로 뒤에 붙여요. 회사 이름은 고유명사라서 관사를 붙이지 않아요.",
+     "answer": "I'm here with Buzzfeed."
+    },
+    {
+     "id": "st-day6-4",
+     "no": "문장 4",
+     "ko": "나 지금 작고 귀여운 새끼 고양이들이랑 놀고 있어요.",
+     "hints": [
+      {
+       "label": "한 음절 처리",
+       "text": "`playing`은 '플레이-잉'으로 끊지 말고 '플레잉'처럼 한 덩어리로 굴려요."
+      },
+      {
+       "label": "t 발음(tiny)",
+       "text": "`tiny`의 첫 `t`는 숨을 확 내보내는 강한 `t`. 강세는 첫 음절 `TI`에 있어요."
+      },
+      {
+       "label": "flap t·복수 s",
+       "text": "`kittens`의 `tt`는 모음 사이에서 부드럽게 굴러가는 소리('키른'), 끝 `s`는 앞이 울리는 소리라 /z/로 내요."
+      }
+     ],
+     "point": "내용어 `tiny`·`cute`·`kittens`만 톡톡 튀기고 `I'm playing with`는 힘을 빼서 흘려요. '타이니 큐트 키튼즈' 리듬이 남아야 해요.",
+     "grammar": "현재진행형 `be + -ing`로 지금 하는 일을 말해요. `play with + 대상`은 '~와 놀다'라는 뜻이에요. 형용사는 명사 앞에 이어 붙여 `tiny cute kittens`처럼 명사를 꾸며 줘요.",
+     "answer": "I'm playing with tiny cute kittens."
+    },
+    {
+     "id": "st-day6-5",
+     "no": "문장 5",
+     "ko": "오늘 하루는 이걸로 완벽해요.(더 바랄 게 없어요)",
+     "hints": [
+      {
+       "label": "연음(day is)",
+       "text": "`day is`는 '데이 이즈'가 아니라 '데이리즈'로 붙여요. `day` 끝의 '이'가 다음 `is`로 넘어가요."
+      },
+      {
+       "label": "끝소리",
+       "text": "`made`의 마지막 `d`는 세게 터뜨리지 말고 혀를 붙였다 살짝 떼며 끝내요."
+      },
+      {
+       "label": "리듬",
+       "text": "`my`는 낮게, `DAY`와 `MADE`를 올려서 두 번 튕기면 '완벽하다'는 느낌이 살아요."
+      }
+     ],
+     "point": "`my day is made`는 '오늘 하루 이미 성공했다, 더 바랄 게 없다'는 관용 표현이에요. 글자 그대로 '만들어졌다'가 아니에요. 내용어 두 개(`day`·`made`)만 세게, 나머지는 붙여서 흘려요.",
+     "grammar": "`My day is made.`는 '오늘 하루는 이걸로 완벽해'라는 관용 표현이에요. 수동태 `be + 과거분사`(is made) 모양이지만 '만들어졌다'가 아니라 '완성됐다'는 느낌이에요. `day`처럼 셀 수 있는 명사에는 소유격이나 관사를 붙여요.",
+     "answer": "My day is made."
+    }
+   ]
+  },
+  {
+   "id": "day10",
+   "day": 10,
+   "unit": "소리튜닝 Day 7",
+   "date": "2026-12-11",
+   "videoUrl": "https://www.youtube.com/watch?v=fLnc8rNfNyc&list=PLJv1Fpdyo3rb1igDgMGZnSJUprVb9MtmU&index=9",
+   "videoTitle": "영어 소리튜닝 프로젝트 Day 7 (New Version)",
+   "videoDuration": "21:10",
+   "title": "소리튜닝 Day 7 · do와 be 구별 · I'm gonna 축약 · bad idea 연음",
+   "goal": "'do'와 'be'가 소리만으로는 헷갈리는 자리를 문맥으로 판단하고, I'm gonna·This is a·bad idea를 붙여 흘리며 다섯 문장을 원어민 리듬으로 말한다.",
+   "exercises": [
+    {
+     "id": "st-day7-1",
+     "no": "문장 1",
+     "ko": "나 이걸로 끔찍한 짓을 엄청 많이 할 거야.",
+     "hints": [
+      {
+       "label": "do vs be",
+       "text": "소리만 들으면 `be`처럼 들리는데, 뒤에 `so many terrible things`(명사)가 오니까 동사 `do`가 맞아요. 뜻으로 판단하세요."
+      },
+      {
+       "label": "모음",
+       "text": "`do`는 '두'로 짧게 끊지 말고 '우' 소리를 한 번 더 굴려요('두우'). 끝까지 입술을 둥글게 오므린 채로 내요."
+      },
+      {
+       "label": "축약",
+       "text": "`I'm gonna`는 '암거나'처럼 `m`만 남기고 뭉개요. `gonna`의 `o`는 '거'로 짧게."
+      },
+      {
+       "label": "연음(with this)",
+       "text": "`with this`는 `th`가 두 번 겹쳐 '위디스'처럼 붙어요. 사이에 '으'를 넣지 마세요."
+      }
+     ],
+     "point": "이 문장은 `do` 하나가 전부예요. `I'm gonna`와 `with this`는 힘을 빼고 흘리며, `DO`와 `TERRIBLE` 두 군데에만 무게를 실어요. `so many`는 '쏘매니'로 붙여서 낮게 깔아 줍니다.",
+     "grammar": "`be gonna + 동사원형`은 '~할 거야'라는 미래·의지를 뜻하는 구어 표현이에요. `so many + 셀 수 있는 복수명사`는 '아주 많은'이라는 뜻으로 `many`는 복수형과 짝을 이뤄요. `with this`는 '이걸로'라는 수단을 말해요.",
+     "answer": "I'm gonna do so many terrible things with this."
+    },
+    {
+     "id": "st-day7-2",
+     "no": "문장 2",
+     "ko": "어쩔 수 없어.",
+     "hints": [
+      {
+       "label": "끝소리(can't)",
+       "text": "`can't`의 `t`는 터뜨리지 말고 혀끝을 붙였다가 살짝 떼며 끊어요."
+      },
+      {
+       "label": "연음(help it)",
+       "text": "`help it`은 '헬핏'처럼 `p`와 `i`를 붙여요. `help`에 무게를 싣고 `it`은 낮게 붙여요."
+      }
+     ],
+     "point": "짧은 문장일수록 리듬이 전부예요. `I can't`는 흘리고 `HELP`만 올려 주세요. `help oneself`가 '참다'라서 `can't help it`은 '참을 수가 없다, 어쩔 수 없다'는 뜻이에요.",
+     "grammar": "`can't help it`은 '어쩔 수 없다'라는 뜻의 관용 표현이에요. `it`은 앞에 나온 상황을 가리키는 대명사예요. 조동사 `can't` 뒤에는 동사원형 `help`가 와요.",
+     "answer": "I can't help it."
+    },
+    {
+     "id": "st-day7-3",
+     "no": "문장 3",
+     "ko": "이거 나쁜 생각인데.",
+     "hints": [
+      {
+       "label": "한 덩어리(This is a)",
+       "text": "`This is a`를 세 단어로 끊지 말고 '디시저'처럼 한 덩어리로 붙여요. `is`와 `a`는 거의 안 들려요."
+      },
+      {
+       "label": "연음(bad idea)",
+       "text": "`bad idea`는 `d`가 뒤 모음으로 넘어가 '배다이디어'처럼 들려요. `d` 자리에서 혀가 한 번 튕기는 소리가 나요."
+      }
+     ],
+     "point": "`This is a`는 힘을 완전히 빼고 흘리고, `bad`와 `idea` 두 단어만 살려요. 그래서 문장 전체가 '디시저배다이디어' 한 단어처럼 들려야 해요.",
+     "grammar": "`This is + 관사 + 형용사 + 명사` 어순으로 '이것은 ~이다'라고 말해요. 셀 수 있는 단수명사 `idea`에는 `a`를 붙여요. 형용사 `bad`는 관사와 명사 사이에 놓여요.",
+     "answer": "This is a bad idea."
+    },
+    {
+     "id": "st-day7-4",
+     "no": "문장 4",
+     "ko": "아마 이건 좋은 생각이 아닌 것 같아.",
+     "hints": [
+      {
+       "label": "모음(maybe)",
+       "text": "`maybe`의 첫 음절 `may`는 '메'가 아니라 '메이'로 끝까지 살려요. 두 번째 음절 `be`는 낮게 붙여요."
+      },
+      {
+       "label": "한 호흡",
+       "text": "`Maybe this is a bad idea`가 전부 붙어서 '메이비디시저배다이디어' 한 덩어리로 들려요. 중간에 쉬지 마세요."
+      }
+     ],
+     "point": "다섯 문장 중 가장 길지만 한 호흡이에요. `maybe`에서 공기를 아껴 쓰기 시작해 끝까지 이어 가고, `bad`에만 살짝 무게를 실으면 됩니다.",
+     "grammar": "`Maybe`는 '아마'라는 부사로 문장 맨 앞에 놓여 문장 전체를 꾸며요. 뒤에는 `this is ~`라는 완전한 문장이 와요. 부사 `maybe`와 조동사 + 동사인 `may be`는 쓰임이 달라요.",
+     "answer": "Maybe this is a bad idea."
+    },
+    {
+     "id": "st-day7-5",
+     "no": "문장 5",
+     "ko": "이건 정말 최악의 생각이야.",
+     "hints": [
+      {
+       "label": "형용사 바꾸기",
+       "text": "`bad` 자리에 `terrible`을 넣은 확장 문장이에요. `terrible`은 첫 음절 `TE`에 강세를 두고 `-rible`은 낮게 흘려요."
+      },
+      {
+       "label": "앞부분 붙이기",
+       "text": "`This is a`는 문장 3과 똑같이 '디시저'로 붙여요. `a`를 따로 내지 않아요."
+      }
+     ],
+     "point": "`bad idea`보다 훨씬 센 표현이에요. 같은 틀로 형용사·시제만 바꿔 `It's a good idea`, `That was a bad idea`처럼 늘려 말해 보세요.",
+     "grammar": "`This is a + 형용사 + 명사` 틀로, 형용사만 바꾸면 같은 문장을 여러 강도로 말할 수 있어요. `terrible`은 `bad`보다 훨씬 센 형용사예요. 단수명사 `idea` 앞에는 `a`를 붙여요.",
+     "answer": "This is a terrible idea."
+    }
+   ]
+  },
+  {
+   "id": "day11",
+   "day": 11,
+   "unit": "소리튜닝 Day 8",
+   "date": "2026-12-14",
+   "videoUrl": "https://www.youtube.com/watch?v=QyFiyx0eVcA&list=PLJv1Fpdyo3rb1igDgMGZnSJUprVb9MtmU&index=10",
+   "videoTitle": "영어 소리튜닝 프로젝트 Day 8 (New Version)",
+   "videoDuration": "27:20",
+   "title": "소리튜닝 Day 8 · 스탑사운드 · gorgeous 2음절 · men's suit & believe it or not",
+   "goal": "내용어만 터뜨리고 기능어는 입 모양만 잡아 흘리며, gorgeous 2음절 처리·w 연음(show you a)·men's suit 겹소리·believe it or not 연음까지 네 문장을 원어민 리듬으로 말한다.",
+   "exercises": [
+    {
+     "id": "st-day8-1",
+     "no": "문장 1",
+     "ko": "그래서 너희들 거기 있었잖아.",
+     "hints": [
+      {
+       "label": "모음(So)",
+       "text": "`So`는 '쏘'가 아니라 입술을 모으며 '써우' 이중모음으로 내요. `you guys`의 `g`는 한국어 'ㄱ'보다 목 뒤에서 숨을 잠깐 멈췄다 터뜨려요."
+      },
+      {
+       "label": "기능어(were)",
+       "text": "`were`는 강하게 쏘지 말고 입술만 살짝 모은 채 혀를 안쪽으로 말아 흘려요."
+      },
+      {
+       "label": "스탑사운드(out there)",
+       "text": "`out`의 `t` 뒤에 자음 `th`가 오니까 `t`를 터뜨리지 말고 혀끝을 천장에 대고 살짝 끊었다가 `there`로 넘겨요."
+      }
+     ],
+     "point": "기능어(`so you guys were`)는 힘을 빼고 빠르게 흘리며 내용어 `out`과 `there`만 또렷하게 실어 줍니다. 슬로우로 조음 위치를 잡은 뒤 속도를 올리세요.",
+     "grammar": "`you guys`는 '너희들'이라는 복수 주어라서 `be동사`가 `were`가 돼요. `out there`는 '저기 밖에'라는 뜻으로 부사 두 개가 이어져 장소를 나타내요. `So`는 앞 내용을 이어 받는 접속사예요.",
+     "answer": "So you guys were out there."
+    },
+    {
+     "id": "st-day8-2",
+     "no": "문장 2",
+     "ko": "너 정말 멋진 옷을 입고 있었잖아.",
+     "hints": [
+      {
+       "label": "were vs wearing",
+       "text": "`were`와 `wearing` 둘 다 `w`로 시작하지만, 앞 `were`는 힘을 빼고 뒤 `wearing`에 무게를 실어 구분해요."
+      },
+      {
+       "label": "2음절(gorgeous)",
+       "text": "`gorgeous`는 '골지-어스'처럼 세 음절로 늘리지 말고 '고어-져스' 2음절로 처리해요. 앞 `r` 때문에 한국어 '오'처럼 편하게 내도 괜찮아요."
+      },
+      {
+       "label": "스탑사운드(outfit)",
+       "text": "`outfit`은 '아우' 이중모음을 크게 벌린 뒤 `t` 다음이 `f`라서 '아웃핏'이 아니라 '아우(멈춤)핏'처럼 살짝 끊어 줘요."
+      }
+     ],
+     "point": "내용어 `wearing`·`gorgeous`·`outfit` 세 곳에만 리듬을 싣고 `you were`·`a`는 낮게 깔아 흘려요.",
+     "grammar": "과거에 입고 있던 상태라 과거진행형 `were + -ing`를 써요. `wear`는 '입고 있다'라는 뜻으로 옷을 목적어로 가져요. `a + 형용사 + 단수명사` 어순으로 `a gorgeous outfit`이 돼요.",
+     "answer": "You were wearing a gorgeous outfit."
+    },
+    {
+     "id": "st-day8-3",
+     "no": "문장 3",
+     "ko": "네가 입고 있던 그 옷 사진을 보여 주고 싶어.",
+     "hints": [
+      {
+       "label": "축약(wanna)",
+       "text": "`want to`는 `t`를 따로 내지 말고 '워너'로 바로 연결해요."
+      },
+      {
+       "label": "w 연음(show you a)",
+       "text": "`show`의 `sh`는 계속 나는 숨소리로 길게 내고, `you` 뒤에 모음 `a`가 오니 중간에 약한 `w`가 들어간다고 생각하고 '쇼유워'처럼 이어 주세요."
+      },
+      {
+       "label": "2음절(picture)",
+       "text": "`picture`는 '피-크-쳐' 3음절이 아니라 `c`를 멈춘 '픽쳐' 2음절이에요. 뒤의 `of that`은 '업댓'처럼 힘을 빼고, `that`의 `t`는 다음 `y` 앞에서 끊어 주세요."
+      }
+     ],
+     "point": "길어 보여도 `I wanna show you`가 한 덩어리, `a picture of that you were wearing`이 한 호흡이에요. `I wanna show you [대상]` 틀로 문장을 바꿔 연습해 보세요.",
+     "grammar": "`wanna`는 `want to`를 소리대로 적은 구어 표기로 뒤에 동사원형이 와요. `show + 사람 + 것`은 '~에게 …을 보여 주다'라서 사람이 먼저 와요. `a picture of that`은 '그것의 사진'이고, 뒤의 `you were wearing`이 그 `that`을 꾸며 '네가 입고 있던 그것'이라는 뜻을 만들어요.",
+     "answer": "I wanna show you a picture of that you were wearing."
+    },
+    {
+     "id": "st-day8-4",
+     "no": "문장 4",
+     "ko": "믿기 힘들겠지만 이거 사실 남성복이야.",
+     "hints": [
+      {
+       "label": "발음 변형(actually)",
+       "text": "`actually`는 '액츄얼리' 외에도 빠르게 말할 때 '액셜리'·'액셔리'처럼 `t`·`w`가 약해져 들려요."
+      },
+      {
+       "label": "겹소리(men's suit)",
+       "text": "`men's`의 `/z/` 뒤에 `suit`의 `/s/`가 바로 붙으면 앞 소리를 따로 내지 않고 '맨스 수우트'처럼 하나로 합쳐요. `suit`는 '순'이 아니라 입술을 모아 '우'를 길게 굴려 주세요."
+      },
+      {
+       "label": "한 단어 연음(believe it or not)",
+       "text": "`believe it` → '블리븨', `it or` → `t`가 튕겨 '로', `not`은 스톱사운드로 멈춰 전체가 '블리븨로낫' 한 단어처럼 굴러가요."
+      }
+     ],
+     "point": "`believe it or not`은 '믿기 힘들겠지만 / 안 믿을지 모르겠지만' 뜻으로 회화에서 자주 쓰이는 덩어리예요. `It's true, believe it or not.`처럼 바로 응용해 보세요.",
+     "grammar": "`It's + 명사`로 '그건 ~이야'라고 말해요. `men's suit`는 '남성복'이라는 뜻으로, 복수 소유격 `men's`가 `suit`를 꾸며요. `believe it or not`은 '믿기 힘들겠지만'이라는 끼워 넣는 표현으로 문장 끝에 붙여요.",
+     "answer": "It's actually a men's suit, believe it or not."
+    }
+   ]
+  },
+  {
+   "id": "day12",
+   "day": 12,
+   "unit": "소리튜닝 Day 9",
+   "date": "2026-12-15",
+   "videoUrl": "https://www.youtube.com/watch?v=mwMVioImAGQ&list=PLJv1Fpdyo3rb1igDgMGZnSJUprVb9MtmU&index=11",
+   "videoTitle": "영어 소리튜닝 프로젝트 Day 9 (New Version)",
+   "videoDuration": "17:54",
+   "title": "소리튜닝 Day 9 · 기능어 립싱크 · get through 연음 · handle 강세",
+   "goal": "기능어는 처음에 립싱크처럼 힘을 빼고 내용어만 터뜨리며, get through의 목구멍 끊기와 handle 강세 리듬으로 다섯 문장을 원어민처럼 연결한다.",
+   "exercises": [
+    {
+     "id": "st-day9-1",
+     "no": "문장 1",
+     "ko": "그건 10점이야(최고 수치야).",
+     "hints": [
+      {
+       "label": "돼지꼬리 소리(That's)",
+       "text": "`th`는 혀끝을 윗니·아랫니 사이에 살짝 내밀어 목울림으로 내고, `a`는 크게 내지 말고 흘려요."
+      },
+      {
+       "label": "강세(ten)",
+       "text": "`ten`의 `t`는 숨을 모아 촛불 끄듯 강하게 터뜨리고, 뒤의 `n`까지 또렷하게 마무리해요."
+      }
+     ],
+     "point": "`That's a`는 힘을 빼서 한 덩어리로 흘리고, 핵심 정보인 숫자 `ten`만 제대로 터뜨려 줍니다.",
+     "grammar": "`That's a + 명사`는 '그건 ~이야'라는 판단을 말해요. 점수를 셀 때는 숫자도 셀 수 있는 명사처럼 `a`를 붙여 `a ten`으로 말해요. `That`은 앞에 나온 대상이나 상황을 가리켜요.",
+     "answer": "That's a ten."
+    },
+    {
+     "id": "st-day9-2",
+     "no": "문장 2",
+     "ko": "그건 1점이야.",
+     "hints": [
+      {
+       "label": "모음 연결(That's a)",
+       "text": "앞의 `s`와 `a`가 붙어 '대처'처럼 자연스럽게 넘겨요."
+      },
+      {
+       "label": "W 발성(one)",
+       "text": "`one`은 한국어 '원'이 아니라 입술을 동그랗게 오므렸다 펴며 `w` 소리를 확실히 살려 '우언'으로 내요."
+      }
+     ],
+     "point": "기능어 `That's a`는 최소한의 입 모양만 남기고, `one`에 리듬과 강세를 실어 대비를 줘요.",
+     "grammar": "`That's a one.`은 '그건 1점이야'라는 뜻으로, 점수를 명사처럼 `a`를 붙여 써요. `That's`는 `That is`의 축약형이에요. 바로 앞의 `a ten`과 같은 틀을 그대로 써서 둘을 대비시켜요.",
+     "answer": "That's a one."
+    },
+    {
+     "id": "st-day9-3",
+     "no": "문장 3",
+     "ko": "응, 너 그거 이겨 낼 수 있어.",
+     "hints": [
+      {
+       "label": "기능어(you can)",
+       "text": "`you can`은 '유 캔'으로 또렷이 읽지 말고 둘 다 슈아(/ə/)로 힘을 빼 '여큰'처럼 빠르게 흘려요."
+      },
+      {
+       "label": "끊기와 연음(get through it)",
+       "text": "`get`의 `t`는 목구멍에서 호흡을 잠깐 멈춰 끊어 주고 바로 `th`로 넘겨 '게-쓰루'로 잇고, `through it`은 입술 모양을 유지한 채 `w`가 스치듯 '쓰루잇'으로 연결해요."
+      }
+     ],
+     "point": "`get through`는 '힘든 상황을 처음부터 끝까지 통과해 이겨 내다·극복하다'라는 미드 최빈출 표현이에요. `I'm gonna get through this`처럼 응용해 보세요.",
+     "grammar": "`get through + 명사`는 '힘든 일을 이겨 내다, 통과하다'라는 뜻의 구동사예요. 조동사 `can` 뒤에는 동사원형 `get`을 써요. `it`은 앞에 나온 힘든 상황을 가리켜요.",
+     "answer": "Yeah, you can get through it."
+    },
+    {
+     "id": "st-day9-4",
+     "no": "문장 4",
+     "ko": "넌 그 정도는 감당할 수 있어.",
+     "hints": [
+      {
+       "label": "기능어(You can)",
+       "text": "처음 연습할 땐 `You can`을 립싱크하듯 거의 소리 없이 넘기고 `handle`에 에너지를 모아요."
+      },
+      {
+       "label": "강세와 끝소리(handle that one)",
+       "text": "`handle` 첫 음절(`han`)에 강세를 주고, `that`의 `t`는 스톱사운드로 끊은 뒤 `one`을 '우언'으로 또렷하게 받아요."
+      }
+     ],
+     "point": "`handle`은 '감당하다·처리하다' 뜻으로 회화에서 정말 자주 써요. 기능어를 뭉갤수록 `handle`과 `one`이 살아납니다.",
+     "grammar": "`handle`은 '감당하다, 처리하다'라는 타동사라 목적어를 바로 받아요. `can + 동사원형`으로 '~할 수 있다'는 능력을 말해요. `that one`처럼 `one`을 붙이면 앞에서 가리킨 것 중 하나를 콕 집어요.",
+     "answer": "You can handle that one."
+    },
+    {
+     "id": "st-day9-5",
+     "no": "문장 5",
+     "ko": "나 그건 감당할 수 있어.",
+     "hints": [
+      {
+       "label": "리듬(I can handle)",
+       "text": "`I can`을 짧고 낮게 흘리고 `handle`에서 바로 박자를 타며 터뜨려요."
+      },
+      {
+       "label": "마무리(that)",
+       "text": "`th`로 혀를 살짝 내민 뒤 `that`의 `t`는 굳이 터뜨리지 않고 멈춤으로 끝내도 자연스러워요."
+      }
+     ],
+     "point": "슬로우 속도로 입 모양과 끊기 위치를 잡은 뒤, 조금씩 속도를 올려 한 호흡으로 연결해 보세요.",
+     "grammar": "조동사 `can` 뒤에 동사원형 `handle`을 써서 '나는 ~을 감당할 수 있다'라는 뜻을 만들어요. `that`은 이미 나온 일을 가리키는 지시대명사로 목적어 자리에 와요. 주어가 바뀌어도 `can`과 동사원형 모양은 그대로예요.",
+     "answer": "I can handle that."
+    }
+   ]
+  },
+  {
+   "id": "day13",
+   "day": 13,
+   "unit": "소리튜닝 Day 10",
+   "date": "2026-12-16",
+   "title": "소리튜닝 Day 10 · in a way · h 탈락 · thought I'd 축약",
+   "goal": "감정에 따라 기능어(you)도 뱉어 리듬을 타고, h 탈락(bringing him in here)과 thought I'd 연음·스톱사운드를 살려 다섯 문장을 원어민 호흡으로 말한다.",
+   "videoUrl": "https://www.youtube.com/watch?v=BW7nD6aewaQ&list=PLJv1Fpdyo3rb1igDgMGZnSJUprVb9MtmU&index=12",
+   "videoTitle": "영어 소리튜닝 프로젝트 Day 10 (New Version)",
+   "videoDuration": "19:15",
+   "exercises": [
+    {
+     "id": "st-day10-1",
+     "no": "문장 1",
+     "ko": "네가 어떤 면에서는 날 배신한 것 같은 기분이 들어.",
+     "hints": [
+      {
+       "label": "리듬과 강세(feel · you · betrayed · way)",
+       "text": "`feel`, `you`(원망·강조 감정!), `betrayed`, `way` 네 박자 내용어만 툭툭 뱉고 앞뒤 기능어(`I`, `like`, `me in a`)는 한 호흡으로 이어 주세요."
+      },
+      {
+       "label": "발음 포인트(y · tr · d 스톱사운드)",
+       "text": "`you`는 스마일 상태에서 혀끝으로 아랫니 안쪽을 꾹 눌러 탁하고 탄력 있는 `y` 소리를 내고, `betrayed`는 `tr`을 '츄'처럼 내며 끝 `d`는 터뜨리지 않고 스톱사운드로 멈춘 뒤 `me in a way`를 한 덩어리로 흘려요."
+      }
+     ],
+     "point": "`in a way`는 '어떤 면에서는', `in the way`는 '가는 길을 방해하는', `on the way`는 '가는 길에'로 관사·전치사 하나에 뜻이 완전히 갈려요.",
+     "grammar": "`feel like + 주어 + 동사`는 '마치 ~인 것 같은 기분이 들다'라는 뜻으로, 사실이 아니라 내 느낌을 전할 때 써요. `betrayed`는 과거형 타동사로 목적어 `me`를 바로 받고, 뒤에 부사구 `in a way`('어떤 면에서는')가 덧붙어요.",
+     "answer": "I feel like you betrayed me in a way."
+    },
+    {
+     "id": "st-day10-2",
+     "no": "문장 2",
+     "ko": "그를 여기로 데리고 오다니.",
+     "hints": [
+      {
+       "label": "h 탈락(him in here)",
+       "text": "빨리 말할 때는 `him`의 `h`가 힘 빠져 떨어지고 앞 `bringing`의 `ng`와 이어져 '브링잉임인히어'처럼 뭉개져 들려요."
+      },
+      {
+       "label": "핵심 강세(bringing · here)",
+       "text": "가운데 기능어 뭉침에 당황하지 말고 `bringing`과 마지막 `here` 두 군데에만 무게를 실어 한 호흡으로 넘겨요."
+      }
+     ],
+     "point": "`him`·`her`·`them`처럼 문장 중간의 대명사는 첫소리 `h/th`가 자주 탈락해 앞 단어와 붙어 버립니다. 입에서 먼저 뭉개 보면 귀에도 바로 들리기 시작해요.",
+     "grammar": "`bring + 사람 + in here`는 '누군가를 이 안으로 데리고 오다'라는 뜻이에요. 앞 문장에 이어 분사(`Bringing ~`)만으로 '~을 데려오다니'처럼 앞선 행동에 대한 어이없음·감정을 이어 말할 수 있어요.",
+     "answer": "Bringing him in here."
+    },
+    {
+     "id": "st-day10-3",
+     "no": "그건 전혀 공평하지 않아(말도 안 돼).",
+     "hints": [
+      {
+       "label": "끊기와 스톱사운드(It's not fair)",
+       "text": "`not`의 `t`는 뒤에 자음 `f`가 오므로 터뜨리지 않고 입천장에서 멈춘 뒤, `fair`의 `f` 바람을 살짝 빼 주세요."
+      },
+      {
+       "label": "연음(fair at all)",
+       "text": "`fair`의 `r` 소리가 뒤 모음 `at all`로 자연스럽게 넘어가 '훼어래롤'처럼 한 번에 이어져요."
+      }
+     ],
+     "point": "`not ~ at all`은 '전혀 ~이 아니다'라는 강조 표현으로, 일상에서 '완전 말도 안 돼!' 할 때 아주 자주 쓰여요.",
+     "grammar": "`It's not fair`('공평하지 않다') 끝에 `at all`을 붙이면 부정문을 '전혀 ~하지 않다'로 강하게 강조해 줘요. `It's`는 `It is`의 축약형이고 `fair`는 보어 자리의 형용사예요.",
+     "answer": "It's not fair at all."
+    },
+    {
+     "id": "st-day10-4",
+     "no": "난 그냥 애들을 데려왔을 거라고 생각했지.",
+     "hints": [
+      {
+       "label": "플랩 연음(thought I'd)",
+       "text": "`thought`의 끝 `t`가 뒤 모음 `I'd`와 만나 가볍게 튕겨 '쏘라읻'처럼 짧게 넘어가고, `I'd`의 `d`는 뒤 `b`(`bring`) 앞에서 스톱사운드로 살짝 끊어져요."
+      },
+      {
+       "label": "리듬과 끝소리(kids)",
+       "text": "`I'd`는 `I would`의 축약형이에요. `kids`는 `d`+`s`를 세게 끊지 말고 입천장 쪽에서 뭉개듯 '키즈'로 부드럽게 마무리해요."
+      }
+     ],
+     "point": "과거 시점에서 '~할 거라고 생각했어'라고 말할 때 `I thought I'd ~` 덩어리를 입에 붙여 두면 회화 속도가 확 빨라져요.",
+     "grammar": "`thought` 뒤에 접속사 `that`이 생략되고, `I'd(= I would) + 동사원형`이 이어져 과거 시점에서 본 미래 예측('~할 거라고 생각했다')을 나타내요. `just`는 '그냥'이라는 느낌을 살짝 더해 주는 부사예요.",
+     "answer": "I just, I thought I'd bring the kids."
+    },
+    {
+     "id": "st-day10-5",
+     "no": "응, 좋아, 그럼 정말 좋겠네.",
+     "hints": [
+      {
+       "label": "이중모음과 Y 반자음(Yeah · okay)",
+       "text": "`Yeah`는 혀끝을 아랫니에 대고 '예아'로, `okay`는 '오'보다 끝의 '에이' 이중모음을 살려 넘겨요."
+      },
+      {
+       "label": "조동사 축약과 끊기(that would be nice)",
+       "text": "`that` 끝에서 한 번 툭 끊어 준 뒤 `would`의 `w` 입모양만 살짝 살려 '대-우비 나이스'처럼 뭉개서 연결해요."
+      }
+     ],
+     "point": "상대 제안이나 말에 가볍게 맞장구칠 때 `That would be nice`를 한 단어처럼 굴리는 리듬을 연습해 보세요.",
+     "grammar": "`That would be nice.`는 상대의 제안이나 앞으로 일어날 일을 가정하며 '그럼 좋겠다'라고 호응하는 표현이에요. `would`는 '그렇게 된다면 ~할 것이다'라는 가정·완곡한 어감을 줍니다.",
+     "answer": "Yeah, okay, that would be nice."
+    }
+   ]
+  },
+  {
+   "id": "day14",
+   "day": 14,
+   "unit": "소리튜닝 Day 11",
+   "date": "2026-12-17",
+   "title": "소리튜닝 Day 11 · 한숨 호흡 · think of 연음 · that's what I wanna do",
+   "goal": "한숨을 내뱉듯 호흡을 빼고 think of 연음과 th 번데기(thought)·돼지꼬리(that) 발음을 살려 다섯 문장을 원어민 리듬으로 말한다.",
+   "videoUrl": "https://www.youtube.com/watch?v=goOgckzawQI&list=PLJv1Fpdyo3rb1igDgMGZnSJUprVb9MtmU&index=14",
+   "videoTitle": "영어 소리튜닝 프로젝트 Day 11 (New Version)",
+   "videoDuration": "22:07",
+   "exercises": [
+    {
+     "id": "st-day11-1",
+     "no": "문장 1",
+     "ko": "근데 있잖아요, 저는 영화를 그런 식으로 생각해 본 적이 없었어요.",
+     "hints": [
+      {
+       "label": "호흡과 연음(But · think of)",
+       "text": "`But`은 숨을 마셨다 한숨 내뱉듯 힘 빼고 뱉고, `think of`는 `k`와 `of`가 자석처럼 붙어 '띵꺼(브)'처럼 한 단어로 이어져요."
+      },
+      {
+       "label": "입술 수렴과 끝소리(movies · that way)",
+       "text": "`movies`는 끝까지 입술을 동그랗게 모아 `/uː/`를 살리고 끝 `s`는 유성음 뒤라 `/z/`로 내요. `that`은 뉘앙스에 따라 기능어로 흘리거나 강세로 뱉을 수 있어요."
+      }
+     ],
+     "point": "`think of A B`는 'A를 B처럼 생각하다'라는 뜻이고, `that way`는 '그런 식으로'라는 자연스러운 회화 덩어리예요.",
+     "grammar": "부정 과거 `didn't` 뒤에 동사원형 `think of`가 와서 '그렇게 생각하지 않았다'라는 과거 경험을 말해요. 앞의 `But, you know`는 말을 꺼내며 숨을 고르는 회화 도입부이고, `that way`는 '그 방식으로'라는 부사구 역할을 해요.",
+     "answer": "But, you know, I didn't think of movies that way."
+    },
+    {
+     "id": "st-day11-2",
+     "no": "문장 2",
+     "ko": "그리고 처음으로 이런 생각이 들었어요.",
+     "hints": [
+      {
+       "label": "기능어 흘리기(And for the)",
+       "text": "`And for the`는 힘을 빼서 거의 립싱크하듯 흘리고, 내용어 `first`·`thought`에만 숨을 실어 뱉어요."
+      },
+      {
+       "label": "번데기 발음(thought)",
+       "text": "`th`는 혀끝을 윗니·아랫니 사이에 살짝 대고 바람을 빼는 번데기 소리(`/θ/`)를 낸 뒤, 턱을 툭 내려 `/ɔː/`로 이어 주세요."
+      }
+     ],
+     "point": "`for the first time`은 '난생처음으로'라는 뜻의 아주 자주 쓰는 시간 표현이에요.",
+     "grammar": "`for the first time`이 부사구로 문장 앞에 와서 '처음으로'라는 시점을 잡아 주고, 뒤에 주어 `I` + 과거동사 `thought`('생각했다')가 이어져 다음 말을 이끄는 도입부가 돼요.",
+     "answer": "And for the first time, I thought,"
+    },
+    {
+     "id": "st-day11-3",
+     "no": "문장 3",
+     "ko": "저 영화는 누가 만든 거지?",
+     "hints": [
+      {
+       "label": "h 발성(Who)",
+       "text": "`who`의 `h`는 한국어 '후'처럼 목에 힘주지 말고, 한숨을 내뱉듯 바람을 빼면서 부드럽게 시작해요."
+      },
+      {
+       "label": "돼지꼬리 발음(that)",
+       "text": "`that`의 `th`는 목이 울리는 돼지꼬리 소리(`/ð/`)예요. 혀와 이 사이 진동을 느끼며 `made`에서 `movie`로 자연스럽게 이어 주세요."
+      }
+     ],
+     "point": "`Who`와 `movie` 중 어디에 더 무게를 싣느냐에 따라 '누가 만들었는지' 혹은 '저 영화'에 대한 강조 뉘앙스가 달라져요.",
+     "grammar": "의문사 `Who`가 주어 역할을 겸해 일반동사 과거형 `made`가 바로 뒤따라요(별도 `did` 불필요). `that movie`는 '저 영화'를 가리키는 목적어예요.",
+     "answer": "Who made that movie?"
+    },
+    {
+     "id": "st-day11-4",
+     "no": "문장 4",
+     "ko": "그리고 내가 하고 싶은 일이 바로 저거라고 생각했어요.",
+     "hints": [
+      {
+       "label": "유성 th와 연음(that's what)",
+       "text": "`that's`도 혀끝에 진동을 주는 유성 `th`(`/ð/`)로 시작하고, `t`와 `s`가 합쳐져 치찰음으로 자연스럽게 넘어가요."
+      },
+      {
+       "label": "축약(wanna)",
+       "text": "`wanna`는 `want to`의 구어체 축약이에요. `what`은 너무 세게 끊지 말고 `I wanna do`까지 한 호흡으로 굴려요."
+      }
+     ],
+     "point": "`That's what I wanna + 동사`는 '그게 내가 ~하고 싶은 거야'라는 오늘의 핵심 만능 패턴이에요.",
+     "grammar": "`thought` 뒤에 명사절이 이어지며 `That's what I wanna do`는 '그것이 내가 하고 싶은 것이다'라는 `S + V + 관계대명사 what절` 구조예요. `what`은 '~하는 것'이라는 선행사를 포함한 관계대명사이고 `wanna`는 `want to`의 구어체 축약형이에요.",
+     "answer": "And I thought, that's what I wanna do."
+    },
+    {
+     "id": "st-day11-5",
+     "no": "문장 5",
+     "ko": "그게 네가 하고 싶은 말이야?",
+     "hints": [
+      {
+       "label": "끝 억양 올리기",
+       "text": "평서문과 어순이 같아서 문장 끝 `say?`를 살짝 올려 말해야 '그게 네가 하고 싶은 말이야?'라는 질문이 돼요."
+      },
+      {
+       "label": "문장 확장 응용",
+       "text": "`I` 대신 `you`를, `do` 대신 `say`·`hear`·`know`를 넣으면 '듣고 싶은 것', '알고 싶은 것'으로 바로 확장할 수 있어요."
+      }
+     ],
+     "point": "구어체에서는 `Is that what you wanna say?`처럼 `Is`를 빼고 평서문 끝만 올려서 놀람이나 확인의 의문문을 아주 자주 만들어요.",
+     "grammar": "`That's what + 주어 + wanna + 동사` 패턴에서 주어를 `you`로, 동사를 `say`로 바꾼 확장 문장이에요. 정식 의문문은 `Is that what you wanna say?`지만, 일상 회화에서는 확인·반문할 때 평서문 어순 그대로 끝 억양만 올려 질문처럼 쓰기도 해요.",
+     "answer": "That's what you wanna say?"
+    }
+   ]
+  },
+  {
+   "id": "day15",
+   "day": 15,
+   "unit": "소리튜닝 Day 12",
+   "date": "2026-12-18",
+   "title": "소리튜닝 Day 12 · I'll say · It opens doors · y·w 반자음",
+   "goal": "짧게 던지는 동의 표현 I'll say와 기회를 열어 준다는 뜻의 It opens doors를, y·w 반자음을 살려 한 호흡에 말한다.",
+   "videoUrl": "https://www.youtube.com/watch?v=_sfyl7aXNoA",
+   "videoTitle": "영어 소리튜닝 프로젝트 Day 12 (New Version)",
+   "videoDuration": "22:00",
+   "exercises": [
+    {
+     "id": "st-day12-1",
+     "no": "문장 1",
+     "ko": "그건 인정해요.",
+     "hints": [
+      {
+       "label": "축약과 강세(I'll say)",
+       "text": "`I'll`은 '아일'로 한 음절처럼 붙이고, `say`에 무게를 실어 툭 던져요. 두 단어뿐이라도 앞은 낮게, 뒤는 살짝 길게 끌면 원어민 리듬이 나요."
+      },
+      {
+       "label": "언제 쓰나",
+       "text": "상대가 한 말에 '그건 맞아요, 인정' 하고 강하게 동의할 때 쓰는 짧은 대답이에요. 'I will say'를 또박또박 쓰면 어색하고, `I'll say`로 뭉개야 자연스러워요."
+      }
+     ],
+     "point": "`I'll say.`는 감탄하듯 동의하는 회화 표현이에요. 같은 말을 'I'll admit it.'으로 늘릴 수도 있어요.",
+     "grammar": "`I will`의 구어체 축약 `I'll` + 동사원형 `say`로 만들어진 짧은 문장이에요. 목적어를 생략한 채 던지는 형태라, 앞에 나온 상대의 말을 그대로 받아 '그렇게 말하겠다 = 인정한다'는 뜻이 돼요."
+    },
+    {
+     "id": "st-day12-2",
+     "no": "문장 2",
+     "ko": "그건 기회의 문을 열어 줘요.",
+     "hints": [
+      {
+       "label": "y·w 반자음(It opens)",
+       "text": "`It opens`는 '이츠오픈즈'처럼 끊지 말고, `s`와 `o` 사이에 y 소리를 살짝 넣어 '잇초픈즈'로 붙여요. 강의에서 짚은 반자음 `y`가 모음 앞에서 이렇게 숨어 나요."
+      },
+      {
+       "label": "유성음 s(opens · doors)",
+       "text": "`opens`의 끝 `s`와 `doors`의 끝 `s`는 앞이 유성음이라 /z/로 울려요. `doors`는 끝 `r`을 혀를 말지 않고 살짝 굴려 '도얼즈'로 마무리해요."
+      }
+     ],
+     "point": "`open doors`는 '기회를 열어 준다'는 뜻의 관용 표현이에요. `It opens doors for me.`처럼 대상을 붙여 확장할 수 있어요.",
+     "grammar": "주어 `It` + 3인칭 단수 현재형 `opens` + 목적어 `doors` 구조예요. 주어가 3인칭 단수라 동사에 `-s`가 붙었고, 여기서 `It`은 앞에 나온 상황이나 경험 전체를 가리켜요."
+    }
+   ]
+  }
+ ]
 }
