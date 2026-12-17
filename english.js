@@ -465,101 +465,72 @@ dayId, qid) { return 'review_' + dayId + '_' + qid; }
     return null;
   }
 
-  function renderCalendar() {
-    var y = state.calYear;
-    var m = state.calMonth;
-    var grid = $('cal-grid');
-    var first = new Date(y, m, 1);
-    var startCol = (first.getDay() + 6) % 7;   /* 월요일 = 0 */
-    var lastDate = new Date(y, m + 1, 0).getDate();
-    var todayStr = ymd(new Date());
-    var total = 0;
+  function syncToDiary() {
+    if (!state.loaded || !root.ShelfDiary || typeof root.ShelfDiary.syncEnglishDays !== 'function') return;
+    var dates = [];
+    state.days.forEach(function (d) {
+      if (isDone(d.id) && d.date) dates.push(d.date);
+    });
+    root.ShelfDiary.syncEnglishDays(dates);
+  }
+
+  function renderList() {
+    var list = $('day-list');
+    if (!list) return;
+    list.textContent = '';
     var doneCount = 0;
 
-    $('cal-title').textContent = y + '년 ' + (m + 1) + '월';
-    grid.textContent = '';
-
-    function blankCell() {
-      var b = el('div', 'cal-cell blank');
-      b.setAttribute('aria-hidden', 'true');
-      return b;
-    }
-
-    for (var i = 0; i < startCol; i++) grid.appendChild(blankCell());
-
-    for (var d = 1; d <= lastDate; d++) {
-      var date = new Date(y, m, d);
-      var key = ymd(date);
-      var wd = date.getDay();
-      var day = dayByDate(key);
-      var done = !!(day && isDone(day.id));
-
-      var cell = el('div', 'cal-cell' + (wd === 0 || wd === 6 ? ' weekend' : ''));
-      if (key === todayStr) cell.classList.add('today');
-      if (day) cell.classList.add('has-day');
-      if (done) cell.classList.add('done');
-      if (day) total++;
+    state.days.forEach(function (day) {
+      var done = isDone(day.id);
       if (done) doneCount++;
+      var t = dayTotals(day);
 
-      var btn = el('button', 'cal-day');
-      btn.type = 'button';
-      btn.setAttribute('aria-label', (m + 1) + '월 ' + d + '일' + (day ? ' · Day ' + day.day + ' 열기' : ' · 올라온 학습 없음'));
-      btn.appendChild(el('span', 'cal-num', String(d)));
-      if (day) {
-        btn.appendChild(el('span', 'cal-tag', 'Day ' + day.day));
-        var t = dayTotals(day);
-        if (t.filled) btn.appendChild(el('span', 'cal-prog', t.filled + '/' + t.total));
-      }
-      btn.addEventListener('click', (function (dayRef) {
-        return function () {
-          if (dayRef) openDay(dayRef.id);
-          else toast('이 날은 올라온 학습이 없어요.');
-        };
-      })(day));
-      cell.appendChild(btn);
+      var item = el('button', 'day-list-item' + (done ? ' done' : ''));
+      item.type = 'button';
 
+      var main = el('div', 'day-list-main');
+      var meta = el('div', 'day-list-meta');
+      meta.appendChild(el('span', 'day-list-num', 'Day ' + day.day));
+      if (day.unit) meta.appendChild(el('span', 'day-list-unit', day.unit));
+      if (day.date) meta.appendChild(el('span', 'day-list-date', fmtDate(day.date)));
+      main.appendChild(meta);
+      main.appendChild(el('div', 'day-list-title', day.title || ''));
+      item.appendChild(main);
+
+      var right = el('div', 'day-list-right');
       if (done) {
-        var sticker = getSticker(day.id);
-        var sb = el('button', 'cal-sticker' + (sticker ? '' : ' empty'), sticker || '+');
-        sb.type = 'button';
-        sb.setAttribute('aria-label', sticker ? ('Day ' + day.day + ' 스티커 바꾸기') : ('Day ' + day.day + ' 스티커 붙이기'));
-        sb.addEventListener('click', (function (dayRef) {
-          return function (ev) { ev.stopPropagation(); openSticker(dayRef.id); };
-        })(day));
-        cell.appendChild(sb);
+        right.appendChild(el('span', 'day-list-badge done', '✓ 완료'));
+      } else if (t.filled) {
+        right.appendChild(el('span', 'day-list-badge prog', t.filled + '/' + t.total));
+      } else {
+        right.appendChild(el('span', 'day-list-arr', '›'));
       }
+      item.appendChild(right);
 
-      grid.appendChild(cell);
+      item.addEventListener('click', (function (dayRef) {
+        return function () { openDay(dayRef.id); };
+      })(day));
+
+      list.appendChild(item);
+    });
+
+    var stats = $('list-stats');
+    if (stats) {
+      stats.textContent = '전체 ' + state.days.length + '강 · 완료 ' + doneCount + '강';
     }
-
-    var tail = (7 - ((startCol + lastDate) % 7)) % 7;
-    for (var j = 0; j < tail; j++) grid.appendChild(blankCell());
-
-    $('cal-stats').textContent = total
-      ? (m + 1) + '월 학습 ' + total + '일 · 완료 ' + doneCount + '일'
-      : (m + 1) + '월에는 올라온 학습이 없어요';
-    $('day-summary').textContent = '달력에서 날짜를 눌러 그날 학습을 열어요';
-
-    /* 오늘 날짜에 학습이 있으면 바로 열기 버튼 */
-    var todayDay = dayByDate(todayStr);
-    var quick = $('cal-open-today');
-    if (quick) {
-      quick.hidden = !todayDay;
-      if (todayDay) {
-        $('cal-open-today-label').textContent = '오늘 학습 열기 · Day ' + todayDay.day;
-      }
-    }
+    var summary = $('day-summary');
+    if (summary) summary.textContent = '목록에서 강의를 눌러 학습을 열어요';
 
     refreshMarkCounts();
   }
 
-  function showCalendar() {
-    state.view = 'calendar';
+  function showList() {
+    state.view = 'list';
     $('day-view').hidden = true;
     $('test-view').hidden = true;
     $('cal-view').hidden = false;
     document.body.classList.remove('view-day');
-    renderCalendar();
+    renderList();
     window.scrollTo(0, 0);
   }
 
@@ -588,17 +559,8 @@ dayId, qid) { return 'review_' + dayId + '_' + qid; }
   }
 
   function renderStickerUI() {
-    var day = currentDay();
     var btn = $('sticker-open');
-    if (!btn) return;
-    if (!day || !isDone(day.id)) {
-      btn.hidden = true;
-      return;
-    }
-    var s = getSticker(day.id);
-    $('sticker-preview').textContent = s || DEFAULT_STICKER;
-    $('sticker-open-label').textContent = s ? '스티커 바꾸기' : '스티커 붙이기';
-    btn.hidden = false;
+    if (btn) btn.hidden = true;
   }
 
   function openSticker(dayId) {
@@ -644,7 +606,7 @@ dayId, qid) { return 'review_' + dayId + '_' + qid; }
   function applySticker(dayId, sticker) {
     setSticker(dayId, sticker);
     renderStickerUI();
-    if (state.view === 'calendar') renderCalendar();
+    if (state.view === 'list') renderList();
     toast(sticker ? '스티커를 붙였어요.' : '스티커를 뺐어요.');
   }
 
@@ -1629,8 +1591,8 @@ dayId, qid) { return 'review_' + dayId + '_' + qid; }
     doneBtn.setAttribute('aria-pressed', done ? 'true' : 'false');
     $('btn-done-label').textContent = done ? '완료했어요' : '완료로 표시';
     $('finish-sub').textContent = done
-      ? '완료로 표시했어요. 달력에 스티커를 붙일 수 있어요.'
-      : '다 써 봤으면 체크해 두세요. 달력에 스티커가 붙어요.';
+      ? '완료로 표시했어요. 하루 달력에 영어 스티커가 붙어요.'
+      : '다 써 봤으면 체크해 두세요. 하루 달력에 영어 스티커가 붙어요.';
 
     updateProgress();
     updateDayChipStates();
@@ -1809,8 +1771,9 @@ dayId, qid) { return 'review_' + dayId + '_' + qid; }
     try {
       if (state.view === 'day') { renderDayStrip(); renderDay(); }
       else if (state.view === 'test') { renderTest(); }
-      else { renderCalendar(); }
+      else { renderList(); }
       updateSummary();
+      syncToDiary();
     } catch (e) {
       if (root.console && root.console.warn) root.console.warn('영어 화면을 다시 그리지 못했어요', e);
     }
@@ -1856,12 +1819,11 @@ dayId, qid) { return 'review_' + dayId + '_' + qid; }
     clearTimeout(state.pushTimer);
     state.saveTimer = 0;
     state.pushTimer = 0;
-    var grid = $('cal-grid'); if (grid) grid.textContent = '';
+    var list = $('day-list'); if (list) list.textContent = '';
     var strip = $('day-strip'); if (strip) strip.textContent = '';
     var cal = $('cal-view'); if (cal) cal.hidden = false;
     var dayV = $('day-view'); if (dayV) dayV.hidden = true;
     var testV = $('test-view'); if (testV) testV.hidden = true;
-    var sm = $('sticker-modal'); if (sm) sm.hidden = true;
     var summary = $('day-summary'); if (summary) summary.textContent = '';
     var status = $('status'); if (status) status.textContent = '';
     document.body.classList.remove('modal-open');
@@ -1872,55 +1834,14 @@ dayId, qid) { return 'review_' + dayId + '_' + qid; }
     if (state.bound) return;
     state.bound = true;
 
-    /* 달력 */
-    $('btn-back').addEventListener('click', showCalendar);
-    $('cal-open-today').addEventListener('click', function () {
-      var day = dayByDate(ymd(new Date()));
-      if (day) openDay(day.id);
-    });
+    /* 목록 */
+    $('btn-back').addEventListener('click', showList);
 
     /* 체크 문장 테스트 */
     $('cal-review-test').addEventListener('click', openTest);
-    $('test-back').addEventListener('click', showCalendar);
-    $('test-empty-back').addEventListener('click', showCalendar);
+    $('test-back').addEventListener('click', showList);
+    $('test-empty-back').addEventListener('click', showList);
     $('test-shuffle').addEventListener('click', shuffleTest);
-    $('cal-prev').addEventListener('click', function () {
-      var m = state.calMonth - 1;
-      var y = state.calYear;
-      if (m < 0) { m = 11; y -= 1; }
-      state.calMonth = m;
-      state.calYear = y;
-      renderCalendar();
-    });
-    $('cal-next').addEventListener('click', function () {
-      var m = state.calMonth + 1;
-      var y = state.calYear;
-      if (m > 11) { m = 0; y += 1; }
-      state.calMonth = m;
-      state.calYear = y;
-      renderCalendar();
-    });
-    $('cal-today').addEventListener('click', function () {
-      var now = new Date();
-      state.calYear = now.getFullYear();
-      state.calMonth = now.getMonth();
-      renderCalendar();
-    });
-
-    /* 스티커 */
-    $('sticker-open').addEventListener('click', function () {
-      var day = currentDay();
-      if (day) openSticker(day.id);
-    });
-    $('sticker-close').addEventListener('click', closeSticker);
-    $('sticker-modal').addEventListener('click', function (e) {
-      if (e.target === $('sticker-modal')) closeSticker();
-    });
-    $('sticker-remove').addEventListener('click', function () {
-      if (!state.stickerTarget) return closeSticker();
-      applySticker(state.stickerTarget, '');
-      closeSticker();
-    });
 
     $('toggle-all-answers').addEventListener('click', function () {
       var day = currentDay();
@@ -1946,13 +1867,15 @@ dayId, qid) { return 'review_' + dayId + '_' + qid; }
       $('btn-done').setAttribute('aria-pressed', next ? 'true' : 'false');
       $('btn-done-label').textContent = next ? '완료했어요' : '완료로 표시';
       $('finish-sub').textContent = next
-        ? '완료로 표시했어요. 달력에 스티커를 붙일 수 있어요.'
-        : '다 써 봤으면 체크해 두세요. 달력에 스티커가 붙어요.';
-      if (next && !getSticker(day.id)) setSticker(day.id, state.lastSticker || DEFAULT_STICKER);
-      renderStickerUI();
+        ? '완료로 표시했어요. 하루 달력에 영어 스티커가 붙어요.'
+        : '다 써 봤으면 체크해 두세요. 하루 달력에 영어 스티커가 붙어요.';
+      if (day.date && root.ShelfDiary && typeof root.ShelfDiary.setEnglishSticker === 'function') {
+        root.ShelfDiary.setEnglishSticker(day.date, next);
+      }
+      renderList();
       updateDayChipStates();
       updateSummary();
-      if (next) toast('Day ' + day.day + ' 완료! 달력에 스티커를 붙였어요.');
+      if (next) toast('Day ' + day.day + ' 완료! 하루 달력에 영어 스티커를 붙였어요.');
     });
 
     document.addEventListener('keydown', function (e) {
@@ -2019,11 +1942,15 @@ dayId, qid) { return 'review_' + dayId + '_' + qid; }
 
         renderDayStrip();
         renderDay();
-        renderCalendar();
-        showCalendar();
+        renderList();
+        showList();
         updateSummary();
+        syncToDiary();
 
-        return pull(true);
+        return pull(true).then(function (r) {
+          syncToDiary();
+          return r;
+        });
       });
     }).then(function () {
       return { ok: true };

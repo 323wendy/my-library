@@ -392,6 +392,108 @@
   font-weight: 800;
   letter-spacing: -.2px;
 }
+#view-english .list-head-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0 0 10px;
+}
+#view-english .list-head-row .cal-stats {
+  margin: 0;
+  font-size: 12px;
+}
+#view-english .list-head-row .cal-review-test {
+  width: auto;
+  margin-top: 0;
+  padding: 6px 10px;
+  font-size: 11.5px;
+  border-radius: 10px;
+}
+#view-english .day-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+#view-english .day-list-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fff;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 1px 4px -2px rgba(70, 54, 86, .14);
+  transition: transform .08s ease, background .15s ease, border-color .15s ease;
+}
+#view-english .day-list-item:active { transform: scale(.985); }
+#view-english .day-list-item.done {
+  background: #f2eef9;
+  border-color: rgba(138, 118, 194, .26);
+  box-shadow: none;
+}
+#view-english .day-list-main {
+  min-width: 0;
+  flex: 1;
+}
+#view-english .day-list-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 3px;
+}
+#view-english .day-list-num {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--accent-ink);
+}
+#view-english .day-list-unit,
+#view-english .day-list-date {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink-3);
+}
+#view-english .day-list-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.35;
+  word-break: keep-all;
+}
+#view-english .day-list-item.done .day-list-title {
+  color: var(--ink-2);
+}
+#view-english .day-list-right {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+}
+#view-english .day-list-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+}
+#view-english .day-list-badge.done {
+  background: rgba(138, 118, 194, .16);
+  color: var(--accent-ink);
+}
+#view-english .day-list-badge.prog {
+  background: var(--surface-2);
+  color: var(--ink-2);
+}
+#view-english .day-list-arr {
+  font-size: 16px;
+  color: var(--ink-3);
+  padding: 0 2px;
+}
 #view-english .cal-stats {
   margin: 0 0 6px;
   font-size: 10.8px;

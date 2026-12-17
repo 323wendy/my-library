@@ -79,6 +79,11 @@
       img: 'stickers/early-leave.webp'
     },
     {
+      /* 영어 — 책상에서 영어 공부하는 캐릭터(배경 투명 WebP 240px) */
+      id: '영어', label: '영어', tone: '#d7e7f9',
+      img: 'stickers/english.webp'
+    },
+    {
       id: '생리', label: '생리', tone: '#f6c8c5',
       svg: '<path d="M20 6.5c4.4 6.2 8.4 10.3 8.4 14.6A8.4 8.4 0 0 1 11.6 21c0-4.3 4-8.4 8.4-14.6z" fill="#f4b6b3" stroke="#cf8480" stroke-width="1.6"/>'
         + '<circle cx="17.2" cy="21.6" r="1.7" fill="#fff8f7"/>'
@@ -213,7 +218,9 @@
     observer: null,
     shown: false,
     status: '이 기기에만 저장됨',
-    stamp: ''
+    stamp: '',
+    remoteReady: false,
+    pendingEngDates: null
   };
 
   var ed = {
@@ -600,12 +607,98 @@
         }
       }
       if (st.token) setStatus('저장됨', hm(new Date().toISOString()));
+      st.remoteReady = true;
+      if (st.pendingEngDates) syncEnglishDays(st.pendingEngDates);
       return { ok: true, changed: changed };
     }, function (err) {
       st.loading = false;
+      st.remoteReady = true;
+      if (st.pendingEngDates) syncEnglishDays(st.pendingEngDates);
       setStatus((err && err.message) || '기록을 확인하지 못했어요');
       return { ok: false, error: err };
     });
+  }
+
+  /* 영어 탭 연동 — 공부 완료한 날에 '영어' 스티커를 자동으로 붙이고 뗍니다. */
+  var ENG_DISMISSED_KEY = 'my_library_eng_dismissed_v1';
+  function readEngDismissed() {
+    try { return JSON.parse(localStorage.getItem(ENG_DISMISSED_KEY) || '{}') || {}; }
+    catch (_) { return {}; }
+  }
+  function isEngDismissed(date) {
+    return !!readEngDismissed()[date];
+  }
+  function setEngDismissed(date, flag) {
+    try {
+      var m = readEngDismissed();
+      if (flag) m[date] = 1;
+      else delete m[date];
+      localStorage.setItem(ENG_DISMISSED_KEY, JSON.stringify(m));
+    } catch (_) {}
+  }
+
+  function hasEnglishSticker(e) {
+    return !!(e && Array.isArray(e.stickers) && e.stickers.some(function (s) { return s && s.kind === '영어'; }));
+  }
+
+  function applyEnglishStickerToEntry(date, on) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(String(date || ''))) return false;
+    var prev = st.entries[date];
+    var now = new Date().toISOString();
+    if (on) {
+      if (hasEnglishSticker(prev)) return false;
+      var stk = { id: 'stk-eng-' + date, kind: '영어', x: 0.78, y: 0.24, scale: 1 };
+      if (prev) {
+        prev.stickers = (prev.stickers || []).concat([stk]);
+        prev.updatedAt = now;
+      } else {
+        st.entries[date] = {
+          date: date,
+          text: '',
+          textPos: textPosOf(null),
+          drawing: '',
+          photo: '',
+          stickers: [stk],
+          updatedAt: now,
+          createdAt: now
+        };
+      }
+      return true;
+    } else {
+      if (!hasEnglishSticker(prev)) return false;
+      var rest = (prev.stickers || []).filter(function (s) { return s && s.kind !== '영어'; });
+      if (!prev.text && !prev.drawing && !prev.photo && !rest.length) {
+        delete st.entries[date];
+      } else {
+        prev.stickers = rest;
+        prev.updatedAt = now;
+      }
+      return true;
+    }
+  }
+
+  function setEnglishSticker(date, on) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(String(date || ''))) return;
+    setEngDismissed(date, !on);
+    if (!applyEnglishStickerToEntry(date, !!on)) return;
+    saveLocalSoon();
+    schedulePush();
+    if (st.started) renderMonths(false);
+  }
+
+  function syncEnglishDays(dates) {
+    st.pendingEngDates = Array.isArray(dates) ? dates.slice() : [];
+    if (!st.started || !st.remoteReady) return;
+    var changed = false;
+    st.pendingEngDates.forEach(function (d) {
+      if (!d || isEngDismissed(d)) return;
+      if (applyEnglishStickerToEntry(d, true)) changed = true;
+    });
+    if (changed) {
+      saveLocalSoon();
+      schedulePush();
+      renderMonths(false);
+    }
   }
 
   /* 다른 기기 기록 받아 합치기(올리지는 않습니다). */
@@ -1400,6 +1493,11 @@
     var drawing = hasInk() ? exportDrawing() : '';
     var stickers = ed.stickers.slice();
     var photo = ed.photo || '';
+    var prev = st.entries[date] || {};
+    var hadEng = hasEnglishSticker(prev);
+    var hasEng = stickers.some(function (s) { return s && s.kind === '영어'; });
+    if (hadEng && !hasEng) setEngDismissed(date, true);
+    else if (hasEng) setEngDismissed(date, false);
     if (!text && !drawing && !stickers.length && !photo) {
       delete st.entries[date];
       saveLocalSoon();
@@ -1409,7 +1507,6 @@
       toast('기록을 비웠어요.');
       return;
     }
-    var prev = st.entries[date] || {};
     st.entries[date] = {
       date: date,
       text: text,
@@ -1825,6 +1922,8 @@
     registerSync: registerSync,
     setYear: setYear,
     open: openEditor,
+    setEnglishSticker: setEnglishSticker,
+    syncEnglishDays: syncEnglishDays,
     STICKERS: STICKERS,
     /* 검증용 */
     _state: function () {

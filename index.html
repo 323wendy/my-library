@@ -16,7 +16,7 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="stylesheet" href="styles.css?v=39">
-<link rel="stylesheet" href="english.css?v=39">
+<link rel="stylesheet" href="english.css?v=41">
 <link rel="stylesheet" href="stocks.css?v=39">
 </head>
 <body class="is-locked">
@@ -222,47 +222,30 @@
       <div class="en-banner">
         <div class="en-banner-text">
           <strong>🔤 영어</strong>
-          <p id="en-day-summary">달력에서 날짜를 눌러 그날 학습을 열어요</p>
+          <p id="en-day-summary">목록에서 강의를 눌러 학습을 열어요</p>
         </div>
         <p class="en-status" id="en-status" aria-live="polite"></p>
       </div>
 
   <main class="en-main" id="en-main">
 
-      <!-- ===================== 달력 (첫 화면) ===================== -->
-      <section class="cal-view" id="en-cal-view" aria-labelledby="en-cal-title">
-        <div class="cal-bar">
-          <button type="button" class="cal-nav" id="en-cal-prev" aria-label="이전 달">‹</button>
-          <h2 class="cal-title" id="en-cal-title">불러오는 중…</h2>
-          <button type="button" class="cal-nav" id="en-cal-next" aria-label="다음 달">›</button>
-          <button type="button" class="cal-today" id="en-cal-today">오늘</button>
+      <!-- ===================== 강의 목록 (첫 화면) ===================== -->
+      <section class="cal-view" id="en-cal-view" aria-label="영어 강의 목록">
+        <div class="list-head-row">
+          <p class="cal-stats" id="en-list-stats"></p>
+          <button type="button" class="cal-review-test" id="en-cal-review-test" data-empty="true">
+            <span id="en-cal-review-test-label">★ 체크 문장 테스트 (0개)</span>
+            <span class="arr" aria-hidden="true">→</span>
+          </button>
         </div>
 
-        <p class="cal-stats" id="en-cal-stats"></p>
-
-        <div class="cal-week" aria-hidden="true">
-          <span>월</span><span>화</span><span>수</span><span>목</span><span>금</span>
-          <span class="weekend">토</span><span class="weekend">일</span>
-        </div>
-        <div class="cal-grid" id="en-cal-grid" aria-label="학습 달력"></div>
-
-        <button type="button" class="cal-open-today" id="en-cal-open-today" hidden>
-          <span id="en-cal-open-today-label">오늘 학습 열기</span>
-          <span class="arr" aria-hidden="true">→</span>
-        </button>
-
-        <button type="button" class="cal-review-test" id="en-cal-review-test" data-empty="true">
-          <span id="en-cal-review-test-label">★ 체크 문장 테스트 (0개)</span>
-          <span class="arr" aria-hidden="true">→</span>
-        </button>
-
-        <p class="cal-note">새 학습은 평일(월~금)에 올라와요. 주말에는 밀린 평일 학습을 복습·보충할 수 있어요.</p>
+        <div class="day-list" id="en-day-list" aria-label="강의 목록"></div>
       </section>
 
       <!-- ===================== 체크 문장 테스트 ===================== -->
       <section class="test-view" id="en-test-view" hidden aria-labelledby="en-test-title">
         <button type="button" class="back-btn" id="en-test-back">
-          <span aria-hidden="true">←</span> 캘린더로
+          <span aria-hidden="true">←</span> 목록으로
         </button>
 
         <div class="test-head">
@@ -283,7 +266,7 @@
             <strong>체크한 문장이 없어요</strong>
             <p>학습 화면에서 문항 오른쪽의 <b>☆ 복습</b>을 누르면 이 테스트에 모여요.</p>
           </div>
-          <button type="button" class="btn-soft" id="en-test-empty-back">캘린더로</button>
+          <button type="button" class="btn-soft" id="en-test-empty-back">목록으로</button>
         </div>
       </section>
 
@@ -291,7 +274,7 @@
       <div class="day-view" id="en-day-view" hidden>
 
         <button type="button" class="back-btn" id="en-btn-back">
-          <span aria-hidden="true">←</span> 캘린더로
+          <span aria-hidden="true">←</span> 목록으로
         </button>
 
         <nav class="day-strip" id="en-day-strip" aria-label="Day 선택"></nav>
@@ -363,39 +346,18 @@
         <section class="finish-card" id="en-finish-card">
           <div class="finish-text">
             <strong>오늘 학습 완료</strong>
-            <p id="en-finish-sub">다 써 봤으면 체크해 두세요. 달력에 스티커가 붙어요.</p>
+            <p id="en-finish-sub">다 써 봤으면 체크해 두세요. 하루 달력에 영어 스티커가 붙어요.</p>
           </div>
           <button type="button" class="btn-done" id="en-btn-done" aria-pressed="false">
             <span class="done-icon" aria-hidden="true">✓</span><span id="en-btn-done-label">완료로 표시</span>
-          </button>
-          <button type="button" class="sticker-open" id="en-sticker-open" hidden>
-            <span class="sticker-preview" id="en-sticker-preview" aria-hidden="true">⭐</span>
-            <span id="en-sticker-open-label">스티커 바꾸기</span>
           </button>
         </section>
 
         <footer class="app-foot">
           <p id="en-foot-sync">이 기기에 자동 저장돼요. ☁️를 연결하면 폰과 PC에서 이어서 볼 수 있어요.</p>
-          <p class="foot-ver">나만의 영어 공부 · v16</p>
+          <p class="foot-ver">나만의 영어 공부 · v17</p>
         </footer>
       </div>
-
-  <!-- ===================== 스티커 고르기 ===================== -->
-  <div class="modal" id="en-sticker-modal" hidden>
-    <div class="sheet sticker-sheet" role="dialog" aria-modal="true" aria-labelledby="en-sticker-title">
-      <div class="sheet-head">
-        <h2 id="en-sticker-title">스티커 고르기</h2>
-        <button type="button" class="icon-btn" id="en-sticker-close" aria-label="닫기">×</button>
-      </div>
-      <div class="form-body">
-        <p class="sticker-lead" id="en-sticker-lead">완료한 날에 붙일 스티커를 골라 주세요.</p>
-        <div class="sticker-grid" id="en-sticker-grid" role="listbox" aria-label="스티커 목록"></div>
-      </div>
-      <div class="sheet-actions">
-        <button type="button" class="btn-soft" id="en-sticker-remove">스티커 빼기</button>
-      </div>
-    </div>
-  </div>
     </section>
 
     <!-- 📈 주식 — '나만의 주식 기록'(my-stocks)을 통합한 화면 -->
@@ -1490,8 +1452,8 @@
 <script src="vault.js?v=39"></script>
 <script src="sync.js?v=39"></script>
 <script src="secret.js?v=39"></script>
-<script src="diary.js?v=39"></script>
-<script src="english.js?v=39"></script>
+<script src="diary.js?v=41"></script>
+<script src="english.js?v=41"></script>
 <script src="stocks-core.js?v=39"></script>
 <script src="stocks-quotes.js?v=39"></script>
 <script src="stocks.js?v=39"></script>
