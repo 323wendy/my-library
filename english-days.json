@@ -1,5 +1,5 @@
 {
-  "version": 22,
+  "version": 24,
   "updatedAt": "2026-12-17",
   "source": "매일 영어 학습 (문장확장 Unit 1~3 + 주아쌤 소리튜닝 Day 1~)",
   "days": [
@@ -2301,6 +2301,116 @@
           "point": "`You're so annoying.`은 가까운 사이에서 '너 진짜 짜증나'라고 투덜거릴 때 쓰는 말이에요.",
           "grammar": "주어 `You` + `are`의 축약 `You're` + 강조 부사 `so` + 형용사 `annoying` 구조예요. `so`가 형용사를 강조해요.",
           "answer": "You're so annoying."
+        }
+      ]
+    },
+    {
+      "id": "day23",
+      "day": 23,
+      "unit": "소리튜닝 Day 20",
+      "date": "2026-12-30",
+      "title": "소리튜닝 Day 20 · I'm good at basketball · good at ~",
+      "goal": "good at 뒤에 명사·동명사를 붙여 '~을 잘하다'를 말하고, 기능어를 죽여 리듬을 살린다.",
+      "videoUrl": "https://www.youtube.com/watch?v=F8Yv4GyUgmA",
+      "videoTitle": "영어 소리튜닝 프로젝트 Day 20 (New Version)",
+      "videoDuration": "17:00",
+      "exercises": [
+        {
+          "id": "st-day20-1",
+          "no": "문장 1",
+          "ko": "저 농구 잘해요.",
+          "hints": [
+            {
+              "label": "기능어 죽이기(I'm good at)",
+              "text": "`I'm good at`은 '암그래럿'처럼 힘을 빼서 흘리고, 내용어 `basketball`만 뱉어요. `basketball`은 '바스킷볼'로 `bas`에 강세를 둬요."
+            }
+          ],
+          "point": "`be good at + 명사/동명사`는 '~을 잘하다'예요. `I'm good at basketball.`은 가장 기본형이에요.",
+          "grammar": "주어 `I` + `am`의 축약 `I'm` + 형용사 `good` + 전치사구 `at basketball` 구조예요. `at` 뒤에 명사나 동명사(`-ing`)가 와서 잘하는 대상을 나타내요.",
+          "answer": "I'm good at basketball."
+        },
+        {
+          "id": "st-day20-2",
+          "no": "문장 2",
+          "ko": "농구 잘해요?",
+          "hints": [
+            {
+              "label": "h 뱉기와 의문문 억양(Are you)",
+              "text": "`Are you`는 '아유'로 붙이고, `good at`은 힘을 뺀 채 `basketball`에서 살짝 올려 물어요."
+            }
+          ],
+          "point": "`Are you good at ~?`는 상대가 무엇을 잘하는지 물을 때 쓰는 기본 질문이에요.",
+          "grammar": "`be`동사 의문문 `Are` + 주어 `you` + 형용사 `good` + `at ~` 구조예요. 의문문이라 `be`동사가 주어 앞에 나가요.",
+          "answer": "Are you good at basketball?"
+        },
+        {
+          "id": "st-day20-3",
+          "no": "문장 3",
+          "ko": "너 지금 하는 거 꽤 잘하잖아.",
+          "hints": [
+            {
+              "label": "what you're doing 연결",
+              "text": "`what you're doing`은 '와츄어두잉'으로 붙여요. `pretty`에 무게를 싣고 나머지는 흘려요."
+            }
+          ],
+          "point": "`You're pretty good at what you're doing.`은 '지금 하는 일을 꽤 잘한다'는 칭찬이에요. `at` 뒤에 `what`절이 와도 돼요.",
+          "grammar": "`be good at` + 관계대명사절 `what you're doing` 구조예요. `what`은 '~하는 것'이라는 뜻으로 `doing`의 목적어 역할을 겸해요.",
+          "answer": "You're pretty good at what you're doing."
+        }
+      ]
+    },
+    {
+      "id": "day24",
+      "day": 24,
+      "unit": "소리튜닝 Day 21",
+      "date": "2026-12-31",
+      "title": "소리튜닝 Day 21 · I feel for you · want you to ~",
+      "goal": "I feel for you로 공감을, want A to B 틀로 '네가 ~했으면 좋겠어'를 말한다.",
+      "videoUrl": "https://www.youtube.com/watch?v=ECRYoRwK084",
+      "videoTitle": "영어 소리튜닝 프로젝트 Day 21 (New Version)",
+      "videoDuration": "20:13",
+      "exercises": [
+        {
+          "id": "st-day21-1",
+          "no": "문장 1",
+          "ko": "네 마음 이해해요.",
+          "hints": [
+            {
+              "label": "f 발성(I feel for you)",
+              "text": "`feel`의 `f`는 윗니와 아랫입술 사이로 바람을 새듯 내고, `for you`는 '포유'로 붙여요. `feel`에 무게를 실어요."
+            }
+          ],
+          "point": "`I feel for you.`는 힘든 상황에 놓인 사람에게 '마음이 아프다, 이해한다'고 공감할 때 써요. `I feel you.`는 맞장구치는 느낌이라 쓰임이 조금 달라요.",
+          "grammar": "주어 `I` + 동사 `feel` + 전치사 `for` + 목적어 `you` 구조예요. `feel for someone`이 '~를 안쓰럽게 여기다'라는 뜻의 구동사예요.",
+          "answer": "I feel for you."
+        },
+        {
+          "id": "st-day21-2",
+          "no": "문장 2",
+          "ko": "그게 제일 좋은 부분이에요.",
+          "hints": [
+            {
+              "label": "best part 강조",
+              "text": "`best`의 `st`를 또렷하게 뱉고, `part`의 `t`는 끝에서 약하게 끊어요. `the best part`가 한 덩어리로 굴러가요."
+            }
+          ],
+          "point": "`That's the best part.`는 '그게 최고의 부분이야'라는 뜻으로, 영화나 이야기에서 가장 좋은 대목을 짚을 때 써요.",
+          "grammar": "`That` + `is`의 축약 `That's` + 최상급 형용사 `the best` + 명사 `part` 구조의 2형식 문장이에요.",
+          "answer": "That's the best part."
+        },
+        {
+          "id": "st-day21-3",
+          "no": "문장 3",
+          "ko": "나는 네가 나를 봤으면 좋겠어.",
+          "hints": [
+            {
+              "label": "want you to 연결",
+              "text": "`want you to`는 '워뉴투'로 붙어요. `want`와 `look`에 무게를 싣고 `you to`는 흘려요."
+            }
+          ],
+          "point": "`want A to B`는 'A가 B하기를 바라다'예요. `I want you to look at me.`처럼 목적어 뒤에 동사원형을 붙여요.",
+          "grammar": "주어 `I` + 동사 `want` + 목적어 `you` + 목적격보어 `to look at me` 구조예요. `want`는 목적격보어로 `to부정사`를 취해요.",
+          "answer": "I want you to look at me."
         }
       ]
     }
