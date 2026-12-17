@@ -1,5 +1,5 @@
 {
-  "version": 19,
+  "version": 22,
   "updatedAt": "2026-12-17",
   "source": "매일 영어 학습 (문장확장 Unit 1~3 + 주아쌤 소리튜닝 Day 1~)",
   "days": [
@@ -2169,6 +2169,110 @@
           ],
           "point": "`I'm trying to concentrate.`는 '집중하려고 노력 중'이라는 뜻이에요. 누가 옆에서 시끄럽게 할 때 자주 쓰는 말이에요.",
           "grammar": "`I'm trying` + `to concentrate` 구조로, `try to` 뒤에 동사원형이 와요. 목적어를 밝히려면 `concentrate on + 명사` 형태로 써요."
+        }
+      ]
+    },
+    {
+      "id": "day21",
+      "day": 21,
+      "unit": "소리튜닝 Day 18",
+      "date": "2026-12-28",
+      "title": "소리튜닝 Day 18 · I just don't get it · make no sense",
+      "goal": "축약과 이중자음을 살려 I just don't get it과 make no sense를 리듬 있게 말한다.",
+      "videoUrl": "https://www.youtube.com/watch?v=lQfRtiCnsh8",
+      "videoTitle": "영어 소리튜닝 프로젝트 Day 18 (New Version)",
+      "videoDuration": "24:40",
+      "exercises": [
+        {
+          "id": "st-day18-1",
+          "no": "문장 1",
+          "ko": "나는 그냥 이해가 안 돼.",
+          "hints": [
+            {
+              "label": "don't 축약",
+              "text": "`don't`는 '돈'으로 짧게 뭉개요. `just`의 `t`는 뒤 `don't`의 `d`와 만나 거의 들리지 않고, `get it`은 '게릿'으로 붙어요."
+            }
+          ],
+          "point": "`I just don't get it.`은 '아무리 봐도 이해가 안 된다'는 뜻이에요. 상대 말이 납득이 안 될 때 자주 쓰는 표현이에요.",
+          "grammar": "주어 `I` + 부사 `just` + 부정 조동사 `don't` + 동사 `get` + 목적어 `it` 구조예요. `get`은 여기서 '이해하다'라는 뜻의 구동사로 쓰였어요."
+        },
+        {
+          "id": "st-day18-2",
+          "no": "문장 2",
+          "ko": "그건 말이 안 돼요.",
+          "hints": [
+            {
+              "label": "makes no 연결",
+              "text": "`makes no`는 '메익스노'로 붙고, `no`에 무게를 실어요. `sense`의 `s`는 /s/로 가볍게 내요."
+            }
+          ],
+          "point": "`make no sense`는 '말이 안 되다, 이해가 안 되다'라는 뜻이에요. `That makes no sense.`로 자주 써요.",
+          "grammar": "주어 `That` + 동사 `makes` + 목적어 `no sense` 구조예요. `sense`는 셀 수 없는 명사라 `a`를 붙이지 않아요."
+        },
+        {
+          "id": "st-day18-3",
+          "no": "문장 3",
+          "ko": "알겠어요 / 이해했어요.",
+          "hints": [
+            {
+              "label": "got it 연음",
+              "text": "`got it`은 `t`가 모음 사이에서 부드러워져 '가릿'처럼 들려요. 짧게 툭 던지듯 말해요."
+            }
+          ],
+          "point": "`I got it.`은 '알겠어, 이해했어'라는 뜻이에요. 상대 설명을 들은 뒤 짧게 확인할 때 써요.",
+          "grammar": "`I got it`은 `get`의 과거형 `got`을 쓴 구어 표현이에요. 문자 그대로 '받았다'가 아니라 '이해했다'는 뜻으로 굳어진 말이에요."
+        }
+      ]
+    },
+    {
+      "id": "day22",
+      "day": 22,
+      "unit": "소리튜닝 Day 19",
+      "date": "2026-12-29",
+      "title": "소리튜닝 Day 19 · That's annoying · most annoying trait",
+      "goal": "비음 m·f 발성과 리듬을 살려 annoying을 자연스럽게 말하고, 짜증나는 성격 특징을 묻고 답한다.",
+      "videoUrl": "https://www.youtube.com/watch?v=mhV7RgzDr8Q",
+      "videoTitle": "영어 소리튜닝 프로젝트 Day 19 (New Version)",
+      "videoDuration": "20:12",
+      "exercises": [
+        {
+          "id": "st-day19-1",
+          "no": "문장 1",
+          "ko": "그거 짜증나요.",
+          "hints": [
+            {
+              "label": "annoying의 슈아 소리",
+              "text": "`annoying`은 '어노잉'이 아니라 '어노이잉'에 가깝고 끝이 슈아 소리로 가볍게 흘러요. `That's`는 '댓쓰'로 붙여요."
+            }
+          ],
+          "point": "`That's annoying.`은 '그거 짜증나'라는 뜻이에요. 어떤 행동이나 상황이 신경을 거슬릴 때 짧게 던져요.",
+          "grammar": "`That` + `is`의 축약 `That's` + 형용사 `annoying` 구조의 2형식 문장이에요. `annoying`은 동사 `annoy`에 `-ing`를 붙여 만든 형용사예요."
+        },
+        {
+          "id": "st-day19-2",
+          "no": "문장 2",
+          "ko": "가장 짜증나는 성격적 특징이 뭐예요?",
+          "hints": [
+            {
+              "label": "most annoying 연결",
+              "text": "`most annoying`은 '모스트어노잉'으로 이어 붙이고 `most`에 강세를 둬요. `What's your`는 '왓추어'로 뭉개요."
+            }
+          ],
+          "point": "인터뷰에서 자주 나오는 질문이에요. `personality trait`는 '성격적 특징'이라는 뜻이에요.",
+          "grammar": "의문사 `What` + `is`의 축약 `What's` + 소유격 `your` + 최상급 형용사 `most annoying` + 명사 `personality trait` 구조예요."
+        },
+        {
+          "id": "st-day19-3",
+          "no": "문장 3",
+          "ko": "너 정말 짜증나는구나.",
+          "hints": [
+            {
+              "label": "You're so 연결",
+              "text": "`You're so`는 '유어소'로 붙고 `annoying`의 첫 음절에 살짝 무게를 둬요. 표정을 함께 쓰면 훨씬 자연스러워요."
+            }
+          ],
+          "point": "`You're so annoying.`은 가까운 사이에서 '너 진짜 짜증나'라고 투덜거릴 때 쓰는 말이에요.",
+          "grammar": "주어 `You` + `are`의 축약 `You're` + 강조 부사 `so` + 형용사 `annoying` 구조예요. `so`가 형용사를 강조해요."
         }
       ]
     }
