@@ -79,10 +79,17 @@
       img: 'stickers/early-leave.webp'
     },
     {
-      /* 영어 — 책상에서 영어 공부하는 캐릭터(배경 투명 WebP 240px) */
+      /* 영어 — 곰돌이 'English' 스티커(배경 투명 WebP 240px) */
       id: '영어', label: '영어', tone: '#d7e7f9',
       img: 'stickers/english.webp'
     },
+    { id: '내가해냄', label: '내가해냄', tone: '#fde68a', img: 'stickers/naegahaenaem.webp' },
+    { id: '갓생산다', label: '갓생산다', tone: '#d7e7f9', img: 'stickers/gatsaeng.webp' },
+    { id: '바쁘다바빠', label: '바쁘다바빠', tone: '#fef3c7', img: 'stickers/busy.webp' },
+    { id: '오운완', label: '오운완', tone: '#fee2e2', img: 'stickers/ounwan.webp' },
+    { id: '목표달성', label: '목표달성', tone: '#dbeafe', img: 'stickers/goal.webp' },
+    { id: '쉽지않네', label: '쉽지않네', tone: '#e5e7eb', img: 'stickers/not-easy.webp' },
+    { id: '파스스', label: '파스스', tone: '#f3f4f6', img: 'stickers/paseuseu.webp' },
     {
       id: '생리', label: '생리', tone: '#f6c8c5',
       svg: '<path d="M20 6.5c4.4 6.2 8.4 10.3 8.4 14.6A8.4 8.4 0 0 1 11.6 21c0-4.3 4-8.4 8.4-14.6z" fill="#f4b6b3" stroke="#cf8480" stroke-width="1.6"/>'
