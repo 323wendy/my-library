@@ -1618,6 +1618,7 @@
         {
           "id": "st-day10-3",
           "no": "그건 전혀 공평하지 않아(말도 안 돼).",
+          "ko": "이건 전혀 공평하지 않아요.",
           "hints": [
             {
               "label": "끊기와 스톱사운드(It's not fair)",
@@ -1635,6 +1636,7 @@
         {
           "id": "st-day10-4",
           "no": "난 그냥 애들을 데려왔을 거라고 생각했지.",
+          "ko": "그냥, 애들을 데려오려고 했어요.",
           "hints": [
             {
               "label": "플랩 연음(thought I'd)",
@@ -1652,6 +1654,7 @@
         {
           "id": "st-day10-5",
           "no": "응, 좋아, 그럼 정말 좋겠네.",
+          "ko": "그래, 그러면 좋겠네요.",
           "hints": [
             {
               "label": "이중모음과 Y 반자음(Yeah · okay)",
@@ -1797,7 +1800,8 @@
             }
           ],
           "point": "`I'll say.`는 감탄하듯 동의하는 회화 표현이에요. 같은 말을 'I'll admit it.'으로 늘릴 수도 있어요.",
-          "grammar": "`I will`의 구어체 축약 `I'll` + 동사원형 `say`로 만들어진 짧은 문장이에요. 목적어를 생략한 채 던지는 형태라, 앞에 나온 상대의 말을 그대로 받아 '그렇게 말하겠다 = 인정한다'는 뜻이 돼요."
+          "grammar": "`I will`의 구어체 축약 `I'll` + 동사원형 `say`로 만들어진 짧은 문장이에요. 목적어를 생략한 채 던지는 형태라, 앞에 나온 상대의 말을 그대로 받아 '그렇게 말하겠다 = 인정한다'는 뜻이 돼요.",
+          "answer": "I'll say."
         },
         {
           "id": "st-day12-2",
@@ -1814,7 +1818,8 @@
             }
           ],
           "point": "`open doors`는 '기회를 열어 준다'는 뜻의 관용 표현이에요. `It opens doors for me.`처럼 대상을 붙여 확장할 수 있어요.",
-          "grammar": "주어 `It` + 3인칭 단수 현재형 `opens` + 목적어 `doors` 구조예요. 주어가 3인칭 단수라 동사에 `-s`가 붙었고, 여기서 `It`은 앞에 나온 상황이나 경험 전체를 가리켜요."
+          "grammar": "주어 `It` + 3인칭 단수 현재형 `opens` + 목적어 `doors` 구조예요. 주어가 3인칭 단수라 동사에 `-s`가 붙었고, 여기서 `It`은 앞에 나온 상황이나 경험 전체를 가리켜요.",
+          "answer": "It opens doors."
         }
       ]
     },
@@ -1844,7 +1849,8 @@
             }
           ],
           "point": "`You're the Hulk.`는 '당신은 헐크'라는 뜻으로, 앞에 나온 사람을 그 영화 속 캐릭터에 빗대 놀라며 말할 때 써요.",
-          "grammar": "주어 `You` + `be`동사 `are`의 축약 `You're` + 주격보어 `the Hulk`예요. `be`동사 뒤에 명사가 와서 '~이다'라는 뜻을 만들고, 관사 `the`는 특정 대상(그 헐크)을 가리켜요."
+          "grammar": "주어 `You` + `be`동사 `are`의 축약 `You're` + 주격보어 `the Hulk`예요. `be`동사 뒤에 명사가 와서 '~이다'라는 뜻을 만들고, 관사 `the`는 특정 대상(그 헐크)을 가리켜요.",
+          "answer": "You're the Hulk."
         },
         {
           "id": "st-day13-2",
@@ -1861,7 +1867,8 @@
             }
           ],
           "point": "`How the hell ...?`은 '도대체 어떻게 ~?'라며 놀라거나 답답할 때 쓰는 표현이에요. 같은 자리에 `How on earth`를 넣어도 뜻이 비슷해요.",
-          "grammar": "의문사 `How` + 강조구 `the hell` + 조동사 `did` + 주어 `that` + 동사원형 `happen` 구조예요. 의문문이라 조동사가 주어 앞에 오고, 본동사는 원형 `happen`을 써요."
+          "grammar": "의문사 `How` + 강조구 `the hell` + 조동사 `did` + 주어 `that` + 동사원형 `happen` 구조예요. 의문문이라 조동사가 주어 앞에 오고, 본동사는 원형 `happen`을 써요.",
+          "answer": "How the hell did that happen?"
         },
         {
           "id": "st-day13-3",
@@ -1878,7 +1885,8 @@
             }
           ],
           "point": "`keep asking myself`는 '나 자신에게 계속 묻는다'는 뜻으로, 스스로도 답을 모를 때 자주 하는 말이에요.",
-          "grammar": "`keep + 동명사(asking)`는 '계속 ~하다'라는 반복의 뜻을 만들어요. 재귀대명사 `myself`는 동작이 주어 자신에게 돌아온다는 것을 나타내요."
+          "grammar": "`keep + 동명사(asking)`는 '계속 ~하다'라는 반복의 뜻을 만들어요. 재귀대명사 `myself`는 동작이 주어 자신에게 돌아온다는 것을 나타내요.",
+          "answer": "I keep asking myself."
         },
         {
           "id": "st-day13-4",
@@ -1895,7 +1903,8 @@
             }
           ],
           "point": "`I keep asking myself, ~` 뒤에는 의문문을 그대로 붙여 '스스로에게 계속 되묻는다'는 말을 길게 만들 수 있어요.",
-          "grammar": "`I keep asking myself` 뒤에 의문사절 `how the hell did that happen`이 목적어처럼 이어져요. 간접의문문이 아니라 직접 인용하듯 의문문 어순을 그대로 붙인 회화체예요."
+          "grammar": "`I keep asking myself` 뒤에 의문사절 `how the hell did that happen`이 목적어처럼 이어져요. 간접의문문이 아니라 직접 인용하듯 의문문 어순을 그대로 붙인 회화체예요.",
+          "answer": "I keep asking myself, how the hell did that happen?"
         },
         {
           "id": "st-day13-5",
@@ -1912,7 +1921,8 @@
             }
           ],
           "point": "`What am I doing here?`는 '내가 여기서 뭐 하고 있나' 싶은 허탈한 상황에서 자주 쓰는 말이에요.",
-          "grammar": "의문사 `What` + `be`동사 `am` + 주어 `I` + 현재진행 `doing` + 장소부사 `here` 구조예요. 지금 하고 있는 동작을 묻는 현재진행 의문문이에요."
+          "grammar": "의문사 `What` + `be`동사 `am` + 주어 `I` + 현재진행 `doing` + 장소부사 `here` 구조예요. 지금 하고 있는 동작을 묻는 현재진행 의문문이에요.",
+          "answer": "What am I doing here?"
         }
       ]
     },
@@ -1942,7 +1952,8 @@
             }
           ],
           "point": "여럿에게 물을 때 `Are you ready?`에 `guys`를 넣어 `Are you guys ready?`라고 해요. 친구들끼리 아주 흔히 쓰는 말이에요.",
-          "grammar": "`be`동사 의문문 `Are` + 주어 `you guys` + 형용사 `ready` 구조예요. 주어가 복수라 `are`를 쓰고, 보어인 형용사 `ready`가 '준비된'이라는 상태를 나타내요."
+          "grammar": "`be`동사 의문문 `Are` + 주어 `you guys` + 형용사 `ready` 구조예요. 주어가 복수라 `are`를 쓰고, 보어인 형용사 `ready`가 '준비된'이라는 상태를 나타내요.",
+          "answer": "Are you guys ready?"
         },
         {
           "id": "st-day14-2",
@@ -1959,7 +1970,8 @@
             }
           ],
           "point": "`be ready for + 명사`는 '~에 대한 준비가 되어 있다'는 뜻이에요. `I'm ready for this.`는 '이 일, 이 상황'을 받아칠 준비가 됐다는 말이에요.",
-          "grammar": "`I'm`(`I am`) + 형용사 `ready` + 전치사구 `for this` 구조예요. `for` 뒤에 명사(`this`)가 오면 '~에 대비해'라는 뜻이고, 동사가 오면 `to`를 써서 `ready to go`처럼 만들어요."
+          "grammar": "`I'm`(`I am`) + 형용사 `ready` + 전치사구 `for this` 구조예요. `for` 뒤에 명사(`this`)가 오면 '~에 대비해'라는 뜻이고, 동사가 오면 `to`를 써서 `ready to go`처럼 만들어요.",
+          "answer": "I'm ready for this."
         },
         {
           "id": "st-day14-3",
@@ -1976,7 +1988,8 @@
             }
           ],
           "point": "`be ready to + 동사원형`은 '~할 준비가 되다'예요. 뒤에 `yet`을 붙이면 '아직은 아니다'라는 뉘앙스가 살아요.",
-          "grammar": "`I'm not ready to leave you guys yet`는 `be`동사 + 부정 `not` + 형용사 `ready` + `to부정사` + 목적어 + `yet` 구조예요. `to leave`의 목적어가 `you guys`이고, `yet`은 부정문에서 '아직'이라는 뜻을 더해요."
+          "grammar": "`I'm not ready to leave you guys yet`는 `be`동사 + 부정 `not` + 형용사 `ready` + `to부정사` + 목적어 + `yet` 구조예요. `to leave`의 목적어가 `you guys`이고, `yet`은 부정문에서 '아직'이라는 뜻을 더해요.",
+          "answer": "I'm not ready to leave you guys yet."
         }
       ]
     },
@@ -2006,7 +2019,8 @@
             }
           ],
           "point": "`I know what you're saying.`은 '무슨 말인지 안다'는 공감의 표현이에요. 상대 의견에 반대하기 전에 부드럽게 받아 줄 때 자주 써요.",
-          "grammar": "`I know` + 목적어절 `what you're saying` 구조예요. `what`은 '~하는 것'을 뜻하는 관계대명사로, 절 안에서 `saying`의 목적어 역할을 해요."
+          "grammar": "`I know` + 목적어절 `what you're saying` 구조예요. `what`은 '~하는 것'을 뜻하는 관계대명사로, 절 안에서 `saying`의 목적어 역할을 해요.",
+          "answer": "I know what you're saying."
         },
         {
           "id": "st-day15-2",
@@ -2023,7 +2037,8 @@
             }
           ],
           "point": "`confuse A with B`는 'A를 B와 혼동하다'예요. 상대가 잘못 알고 있을 때 '너 지금 ~랑 헷갈리는 것 같아'라고 부드럽게 짚을 수 있어요.",
-          "grammar": "`I think` + 목적어절 `you're confusing it with something` 구조예요. `confusing`은 현재진행형으로 지금 벌어지는 착각을 나타내고, `it`은 앞에 나온 대상을 가리켜요."
+          "grammar": "`I think` + 목적어절 `you're confusing it with something` 구조예요. `confusing`은 현재진행형으로 지금 벌어지는 착각을 나타내고, `it`은 앞에 나온 대상을 가리켜요.",
+          "answer": "I think you're confusing it with something."
         },
         {
           "id": "st-day15-3",
@@ -2040,7 +2055,8 @@
             }
           ],
           "point": "`confuse A with B` 틀에 아무 명사나 넣어 문장을 늘릴 수 있어요. `You're confusing movies with reality.`는 '영화랑 현실을 헷갈린다'는 뜻이에요.",
-          "grammar": "주어 `You` + `are`의 축약 `You're` + 현재분사 `confusing` + 목적어 `movies` + 전치사구 `with reality` 구조예요. `with` 뒤에 비교 대상이 와서 '~와 혼동하다'를 완성해요."
+          "grammar": "주어 `You` + `are`의 축약 `You're` + 현재분사 `confusing` + 목적어 `movies` + 전치사구 `with reality` 구조예요. `with` 뒤에 비교 대상이 와서 '~와 혼동하다'를 완성해요.",
+          "answer": "You're confusing movies with reality."
         }
       ]
     },
@@ -2070,7 +2086,8 @@
             }
           ],
           "point": "`This is what I heard.`는 '이건 내가 들은 거야'라는 뜻이에요. 소문이나 전해 들은 말을 옮길 때 써요.",
-          "grammar": "`This is` + 관계대명사절 `what I heard` 구조예요. `what`은 '~한 것'이라는 뜻으로 절의 목적어 역할을 하고, 시제는 과거 `heard`를 써요."
+          "grammar": "`This is` + 관계대명사절 `what I heard` 구조예요. `what`은 '~한 것'이라는 뜻으로 절의 목적어 역할을 하고, 시제는 과거 `heard`를 써요.",
+          "answer": "This is what I heard."
         },
         {
           "id": "st-day16-2",
@@ -2087,7 +2104,8 @@
             }
           ],
           "point": "`what I` 뒤의 동사만 바꾸면 '내가 본 것·한 것·하는 것'으로 그대로 확장돼요.",
-          "grammar": "`This is what I saw`는 2형식 `This is` + 보어절 `what I saw` 구조예요. `saw`는 `see`의 과거형으로, 절 안에서 목적어가 빠진 자리를 `what`이 채워요."
+          "grammar": "`This is what I saw`는 2형식 `This is` + 보어절 `what I saw` 구조예요. `saw`는 `see`의 과거형으로, 절 안에서 목적어가 빠진 자리를 `what`이 채워요.",
+          "answer": "This is what I saw."
         },
         {
           "id": "st-day16-3",
@@ -2104,7 +2122,8 @@
             }
           ],
           "point": "`Is this what you want?`는 '이게 네가 원하는 거야?'라는 확인 질문이에요. `you`를 넣으면 상대가 원하는 것을 묻는 문장이 돼요.",
-          "grammar": "`Is` + 주어 `this` + 보어절 `what you want` 구조의 의문문이에요. `be`동사가 문장 앞으로 나가고, `what`절 안에는 주어 `you` + 동사 `want`가 와요."
+          "grammar": "`Is` + 주어 `this` + 보어절 `what you want` 구조의 의문문이에요. `be`동사가 문장 앞으로 나가고, `what`절 안에는 주어 `you` + 동사 `want`가 와요.",
+          "answer": "Is this what you want?"
         }
       ]
     },
@@ -2134,7 +2153,8 @@
             }
           ],
           "point": "`That was a lie.`는 '그건 거짓말이었어'라는 뜻이에요. 방금 전에 한 말이 사실이 아니었다고 짚을 때 써요.",
-          "grammar": "주어 `That` + `be`동사 과거형 `was` + 관사 `a` + 명사 `lie` 구조의 2형식 문장이에요. 과거형 `was`를 써서 이미 지나간 말을 가리켜요."
+          "grammar": "주어 `That` + `be`동사 과거형 `was` + 관사 `a` + 명사 `lie` 구조의 2형식 문장이에요. 과거형 `was`를 써서 이미 지나간 말을 가리켜요.",
+          "answer": "That was a lie."
         },
         {
           "id": "st-day17-2",
@@ -2151,7 +2171,8 @@
             }
           ],
           "point": "`I'm trying to + 동사원형`은 '~하려고 노력 중이야'예요. 지금 진행 중인 시도를 말할 때 써요.",
-          "grammar": "현재진행 `I'm trying` + `to부정사` 구조예요. `try to`는 '~하려고 애쓰다'라는 뜻으로, 뒤에 동사원형이 와요."
+          "grammar": "현재진행 `I'm trying` + `to부정사` 구조예요. `try to`는 '~하려고 애쓰다'라는 뜻으로, 뒤에 동사원형이 와요.",
+          "answer": "I'm trying to understand."
         },
         {
           "id": "st-day17-3",
@@ -2168,7 +2189,8 @@
             }
           ],
           "point": "`I'm trying to concentrate.`는 '집중하려고 노력 중'이라는 뜻이에요. 누가 옆에서 시끄럽게 할 때 자주 쓰는 말이에요.",
-          "grammar": "`I'm trying` + `to concentrate` 구조로, `try to` 뒤에 동사원형이 와요. 목적어를 밝히려면 `concentrate on + 명사` 형태로 써요."
+          "grammar": "`I'm trying` + `to concentrate` 구조로, `try to` 뒤에 동사원형이 와요. 목적어를 밝히려면 `concentrate on + 명사` 형태로 써요.",
+          "answer": "I'm trying to concentrate."
         }
       ]
     },
@@ -2194,7 +2216,8 @@
             }
           ],
           "point": "`I just don't get it.`은 '아무리 봐도 이해가 안 된다'는 뜻이에요. 상대 말이 납득이 안 될 때 자주 쓰는 표현이에요.",
-          "grammar": "주어 `I` + 부사 `just` + 부정 조동사 `don't` + 동사 `get` + 목적어 `it` 구조예요. `get`은 여기서 '이해하다'라는 뜻의 구동사로 쓰였어요."
+          "grammar": "주어 `I` + 부사 `just` + 부정 조동사 `don't` + 동사 `get` + 목적어 `it` 구조예요. `get`은 여기서 '이해하다'라는 뜻의 구동사로 쓰였어요.",
+          "answer": "I just don't get it."
         },
         {
           "id": "st-day18-2",
@@ -2207,7 +2230,8 @@
             }
           ],
           "point": "`make no sense`는 '말이 안 되다, 이해가 안 되다'라는 뜻이에요. `That makes no sense.`로 자주 써요.",
-          "grammar": "주어 `That` + 동사 `makes` + 목적어 `no sense` 구조예요. `sense`는 셀 수 없는 명사라 `a`를 붙이지 않아요."
+          "grammar": "주어 `That` + 동사 `makes` + 목적어 `no sense` 구조예요. `sense`는 셀 수 없는 명사라 `a`를 붙이지 않아요.",
+          "answer": "That makes no sense."
         },
         {
           "id": "st-day18-3",
@@ -2220,7 +2244,8 @@
             }
           ],
           "point": "`I got it.`은 '알겠어, 이해했어'라는 뜻이에요. 상대 설명을 들은 뒤 짧게 확인할 때 써요.",
-          "grammar": "`I got it`은 `get`의 과거형 `got`을 쓴 구어 표현이에요. 문자 그대로 '받았다'가 아니라 '이해했다'는 뜻으로 굳어진 말이에요."
+          "grammar": "`I got it`은 `get`의 과거형 `got`을 쓴 구어 표현이에요. 문자 그대로 '받았다'가 아니라 '이해했다'는 뜻으로 굳어진 말이에요.",
+          "answer": "I got it."
         }
       ]
     },
@@ -2246,7 +2271,8 @@
             }
           ],
           "point": "`That's annoying.`은 '그거 짜증나'라는 뜻이에요. 어떤 행동이나 상황이 신경을 거슬릴 때 짧게 던져요.",
-          "grammar": "`That` + `is`의 축약 `That's` + 형용사 `annoying` 구조의 2형식 문장이에요. `annoying`은 동사 `annoy`에 `-ing`를 붙여 만든 형용사예요."
+          "grammar": "`That` + `is`의 축약 `That's` + 형용사 `annoying` 구조의 2형식 문장이에요. `annoying`은 동사 `annoy`에 `-ing`를 붙여 만든 형용사예요.",
+          "answer": "That's annoying."
         },
         {
           "id": "st-day19-2",
@@ -2259,7 +2285,8 @@
             }
           ],
           "point": "인터뷰에서 자주 나오는 질문이에요. `personality trait`는 '성격적 특징'이라는 뜻이에요.",
-          "grammar": "의문사 `What` + `is`의 축약 `What's` + 소유격 `your` + 최상급 형용사 `most annoying` + 명사 `personality trait` 구조예요."
+          "grammar": "의문사 `What` + `is`의 축약 `What's` + 소유격 `your` + 최상급 형용사 `most annoying` + 명사 `personality trait` 구조예요.",
+          "answer": "What's your most annoying personality trait?"
         },
         {
           "id": "st-day19-3",
@@ -2272,7 +2299,8 @@
             }
           ],
           "point": "`You're so annoying.`은 가까운 사이에서 '너 진짜 짜증나'라고 투덜거릴 때 쓰는 말이에요.",
-          "grammar": "주어 `You` + `are`의 축약 `You're` + 강조 부사 `so` + 형용사 `annoying` 구조예요. `so`가 형용사를 강조해요."
+          "grammar": "주어 `You` + `are`의 축약 `You're` + 강조 부사 `so` + 형용사 `annoying` 구조예요. `so`가 형용사를 강조해요.",
+          "answer": "You're so annoying."
         }
       ]
     }
