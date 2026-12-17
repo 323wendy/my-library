@@ -478,11 +478,37 @@ dayId, qid) { return 'review_' + dayId + '_' + qid; }
     var list = $('day-list');
     if (!list) return;
     list.textContent = '';
-    var doneCount = 0;
+    var todoDays = [];
+    var doneDays = [];
 
     state.days.forEach(function (day) {
+      if (isDone(day.id)) doneDays.push(day);
+      else todoDays.push(day);
+    });
+
+    var filter = state.listFilter === 'done' ? 'done' : 'todo';
+    var todoTab = $('tab-todo');
+    var doneTab = $('tab-done');
+    if (todoTab) todoTab.setAttribute('aria-selected', filter === 'todo' ? 'true' : 'false');
+    if (doneTab) doneTab.setAttribute('aria-selected', filter === 'done' ? 'true' : 'false');
+    if ($('todo-count')) $('todo-count').textContent = String(todoDays.length);
+    if ($('done-count')) $('done-count').textContent = String(doneDays.length);
+
+    var target = filter === 'done' ? doneDays : todoDays;
+    var emptyEl = $('day-list-empty');
+    if (emptyEl) {
+      if (!target.length) {
+        emptyEl.hidden = false;
+        emptyEl.textContent = filter === 'done'
+          ? '아직 완료한 강의가 없어요.'
+          : '올라온 강의를 모두 완료했어요! 🎉';
+      } else {
+        emptyEl.hidden = true;
+      }
+    }
+
+    target.forEach(function (day) {
       var done = isDone(day.id);
-      if (done) doneCount++;
       var t = dayTotals(day);
 
       var item = el('button', 'day-list-item' + (done ? ' done' : ''));
@@ -514,10 +540,6 @@ dayId, qid) { return 'review_' + dayId + '_' + qid; }
       list.appendChild(item);
     });
 
-    var stats = $('list-stats');
-    if (stats) {
-      stats.textContent = '전체 ' + state.days.length + '강 · 완료 ' + doneCount + '강';
-    }
     var summary = $('day-summary');
     if (summary) summary.textContent = '목록에서 강의를 눌러 학습을 열어요';
 
@@ -1836,6 +1858,14 @@ dayId, qid) { return 'review_' + dayId + '_' + qid; }
 
     /* 목록 */
     $('btn-back').addEventListener('click', showList);
+    if ($('tab-todo')) $('tab-todo').addEventListener('click', function () {
+      state.listFilter = 'todo';
+      renderList();
+    });
+    if ($('tab-done')) $('tab-done').addEventListener('click', function () {
+      state.listFilter = 'done';
+      renderList();
+    });
 
     /* 체크 문장 테스트 */
     $('cal-review-test').addEventListener('click', openTest);

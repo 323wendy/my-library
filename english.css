@@ -394,10 +394,44 @@
 }
 #view-english .list-head-row {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
   margin: 0 0 10px;
+}
+#view-english .list-filter {
+  display: inline-flex;
+  gap: 4px;
+  padding: 3px;
+  border-radius: 12px;
+  background: var(--surface-2);
+}
+#view-english .list-tab {
+  border: 0;
+  border-radius: 9px;
+  padding: 6px 11px;
+  background: transparent;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-2);
+  cursor: pointer;
+}
+#view-english .list-tab span {
+  font-size: 11px;
+  opacity: .75;
+  margin-left: 2px;
+}
+#view-english .list-tab[aria-selected="true"] {
+  background: #fff;
+  color: var(--accent-ink);
+  box-shadow: 0 1px 3px rgba(70, 54, 86, .12);
+}
+#view-english .day-list-empty {
+  margin: 24px 0;
+  text-align: center;
+  font-size: 13px;
+  color: var(--ink-3);
 }
 #view-english .list-head-row .cal-stats {
   margin: 0;

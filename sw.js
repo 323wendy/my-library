@@ -5,7 +5,7 @@
    english-days.json · *.enc.json)는 항상 새로 확인합니다.
    비밀 보관함(secret-webtoons.json)은 앱이 GitHub API로 직접 다루고(암호문),
    이 캐시는 건드리지 않습니다. */
-const CACHE = 'shelf-v41';
+const CACHE = 'shelf-v42';
 const SHELL = [
   './',
   './index.html',

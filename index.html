@@ -16,7 +16,7 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="stylesheet" href="styles.css?v=39">
-<link rel="stylesheet" href="english.css?v=41">
+<link rel="stylesheet" href="english.css?v=42">
 <link rel="stylesheet" href="stocks.css?v=39">
 </head>
 <body class="is-locked">
@@ -232,7 +232,10 @@
       <!-- ===================== 강의 목록 (첫 화면) ===================== -->
       <section class="cal-view" id="en-cal-view" aria-label="영어 강의 목록">
         <div class="list-head-row">
-          <p class="cal-stats" id="en-list-stats"></p>
+          <div class="list-filter" role="tablist" aria-label="강의 보기 전환">
+            <button type="button" class="list-tab" id="en-tab-todo" role="tab" aria-selected="true">학습 중 <span id="en-todo-count">0</span></button>
+            <button type="button" class="list-tab" id="en-tab-done" role="tab" aria-selected="false">✓ 완료 <span id="en-done-count">0</span></button>
+          </div>
           <button type="button" class="cal-review-test" id="en-cal-review-test" data-empty="true">
             <span id="en-cal-review-test-label">★ 체크 문장 테스트 (0개)</span>
             <span class="arr" aria-hidden="true">→</span>
@@ -240,6 +243,7 @@
         </div>
 
         <div class="day-list" id="en-day-list" aria-label="강의 목록"></div>
+        <p class="day-list-empty" id="en-day-list-empty" hidden></p>
       </section>
 
       <!-- ===================== 체크 문장 테스트 ===================== -->
@@ -1452,8 +1456,8 @@
 <script src="vault.js?v=39"></script>
 <script src="sync.js?v=39"></script>
 <script src="secret.js?v=39"></script>
-<script src="diary.js?v=41"></script>
-<script src="english.js?v=41"></script>
+<script src="diary.js?v=42"></script>
+<script src="english.js?v=42"></script>
 <script src="stocks-core.js?v=39"></script>
 <script src="stocks-quotes.js?v=39"></script>
 <script src="stocks.js?v=39"></script>
