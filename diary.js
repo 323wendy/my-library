@@ -6,9 +6,9 @@
    · 스티커는 `😊 스티커` 버튼을 눌러 연 패널에서 고릅니다 — 캐릭터 25종(stickers/char-*.webp),
      손그림 7종(헬스 · 필테 · 생리 · 감기 · 소화불량 · 모임 · 유튜브), 이모지 63종.
    · 패널 위 검색창에 한국어 낱말(엄지·눈물·고양이…)을 넣으면 emoji-ko.json의 전체 이모지
-     1,923종을 찾아 바로 붙일 수 있습니다. 피부톤은 기본이 밝은 피부톤(🏻)이고 5단계 중에서
-     고르며, 피부톤을 받는 이모지에는 고른 톤을 자동으로 입혀 미리보기·캔버스에 붙입니다.
-     검색으로 붙인 이모지도 기존처럼 'e:' + 이모지 로 저장되어 기록과 100% 호환됩니다.
+     1,923종을 찾아 바로 붙일 수 있습니다. 피부톤을 받는 이모지는 늘 제일 밝은 피부톤(🏻)
+     으로 미리보기·캔버스에 붙입니다(피부톤 선택 UI 없음). 검색으로 붙인 이모지도 기존처럼
+     'e:' + 이모지 로 저장되어 기록과 100% 호환됩니다.
    · 스티커를 누르면 오른쪽 아래 ↘ 손잡이를 끌거나 −/+ 로 크기를 바꿉니다.
      크기(scale 0.5~2.6)는 확대 보드와 달력 칸에 같은 비율로 저장됩니다.
    · 기록은 금고 열쇠로 암호화해 diary.enc.json 에 저장합니다(공개 저장소여도 내용은 안 보임).
@@ -211,16 +211,9 @@
   var EMOJI_FILE = 'emoji-ko.json';
   var SEARCH_MAX = 120;      /* 한 번에 그리는 검색 결과 수 — 모바일에서 버벅이지 않게 */
   var SEARCH_DELAY = 120;    /* 입력을 멈춘 뒤 검색하는 시간(ms) */
-  /* 피부톤 5단계 — 0번(밝은 피부톤 🏻)이 기본값입니다. color는 스와치 동그라미 색입니다. */
-  var SKIN_TONES = [
-    { m: '🏻', label: '밝은 피부톤', color: '#f6d9c6' },
-    { m: '🏼', label: '연한 갈색 피부톤', color: '#e9c1a4' },
-    { m: '🏽', label: '갈색 피부톤', color: '#cd9b79' },
-    { m: '🏾', label: '진한 갈색 피부톤', color: '#a1704f' },
-    { m: '🏿', label: '어두운 피부톤', color: '#6c4a35' }
-  ];
-  var SKIN_KEY = 'shelf.diary.skinTone';
-
+  /* 피부톤을 받는 이모지(emoji-ko.json의 skins 5종)는 늘 제일 밝은 톤(🏻, 0번째)으로만
+     미리보기·캔버스에 붙입니다. 고르는 UI와 저장값(localStorage)은 없앴고,
+     이미 저장된 스티커의 kind 는 그대로 둡니다. */
   var emojiIndex = null;     /* 불러온 전체 이모지 [{ e, label, tags, group, skins, … }] */
   var emojiToned = {};       /* 이모지(기준형·톤형 모두) → [🏻, 🏼, 🏽, 🏾, 🏿] */
   var emojiLoad = null;      /* 불러오기 약속(한 번만 부름) */
@@ -276,7 +269,6 @@
     drag: null,
     resize: null,
     selected: null,
-    skinTone: loadSkinTone(),   /* 피부톤 0~4 — 기본 0(밝은 피부톤 🏻) */
     text: '',             /* 자판 기록 — 보드 위 글상자의 글 */
     textPos: { x: TEXT_DEFAULT.x, y: TEXT_DEFAULT.y, scale: TEXT_DEFAULT.scale }
   };
@@ -875,32 +867,18 @@
     return s && s.img ? s.img : '';
   }
 
-  /* ---------------- 이모지 전체 검색 · 피부톤 ---------------- */
-
-  function loadSkinTone() {
-    try {
-      var raw = root.localStorage ? root.localStorage.getItem(SKIN_KEY) : null;
-      var n = parseInt(raw, 10);
-      if (isFinite(n) && n >= 0 && n < SKIN_TONES.length) return n;
-    } catch (e) { /* 저장소를 못 쓰는 브라우저면 기본값 */ }
-    return 0;   /* 기본은 밝은 피부톤(🏻) */
-  }
-
-  function saveSkinTone(v) {
-    try { if (root.localStorage) root.localStorage.setItem(SKIN_KEY, String(v)); } catch (e) { /* noop */ }
-  }
+  /* ---------------- 이모지 전체 검색 ---------------- */
 
   function normalizeSearch(q) {
     return String(q == null ? '' : q).toLowerCase().replace(/\s+/g, ' ').trim();
   }
 
-  /* 이모지 하나에 고른 피부톤을 입힌 결과. 피부톤을 받지 않는 이모지는 그대로 돌려줍니다.
-     이미 톤이 붙은 이모지(👍🏻 등)도 기준형의 같은 단계(👍🏼 …)로 바꿔 줍니다. */
+  /* 이모지를 늘 제일 밝은 피부톤(🏻)으로 돌려줍니다. 피부톤을 받지 않는 이모지는 그대로이고,
+     이미 톤이 붙은 이모지(👍🏼 등)도 기준형의 제일 밝은 톤(👍🏻)으로 맞춥니다.
+     예전에 저장된 스티커는 kind 를 그대로 그리므로(renderStickers) 바뀌지 않습니다. */
   function toneEmoji(em) {
     var arr = emojiToned[em];
-    if (!arr) return em;
-    var t = ed && ed.skinTone >= 0 && ed.skinTone < arr.length ? ed.skinTone : 0;
-    return arr[t] || em;
+    return (arr && arr[0]) ? arr[0] : em;
   }
 
   /* emoji-ko.json을 항목별로 색인합니다. 항목: [이모지, 이름, 키워드(공백 구분), 묶음 번호, (피부톤 5종)] */
@@ -1015,20 +993,6 @@
     else inner = '<span class="dstk-em" aria-hidden="true">' + esc(emoji) + '</span>';
     return '<button type="button" class="dstk-pick" data-sticker="' + esc(id) + '" aria-label="' + esc(label) + '" title="' + esc(label) + '">'
       + inner + '</button>';
-  }
-
-  function drawToneRow() {
-    if (!els.stkTones) return;
-    els.stkTones.innerHTML = SKIN_TONES.map(function (t, i) {
-      var on = i === ed.skinTone;
-      return '<button type="button" class="dstk-tone' + (on ? ' is-active' : '') + '" data-tone="' + i
-        + '" aria-pressed="' + (on ? 'true' : 'false') + '" aria-label="' + esc(t.label)
-        + '" title="' + esc(t.label) + '"><span class="dstk-tone-dot" style="background:' + t.color + '" aria-hidden="true"></span></button>';
-    }).join('');
-    if (els.stkToneName) {
-      var cur = SKIN_TONES[ed.skinTone] || SKIN_TONES[0];
-      els.stkToneName.textContent = cur.label;
-    }
   }
 
   function findSticker(id) {
@@ -1482,7 +1446,6 @@
      검색어가 있으면 전체 이모지(emoji-ko.json)에서 찾아 보여 줍니다. */
   function drawStickerPanel() {
     if (!els.stkGrid) return;
-    drawToneRow();
     var q = normalizeSearch(emojiQuery);
     var html = '';
     var note = '';
@@ -1968,8 +1931,6 @@
       stkGrid: $('diary-sticker-grid'),
       stkSearch: $('diary-sticker-search'),
       stkClear: $('diary-sticker-search-clear'),
-      stkTones: $('diary-sticker-tones'),
-      stkToneName: $('diary-sticker-tonename'),
       stkNote: $('diary-sticker-note'),
       text: $('diary-text'),
       save: $('diary-save'),
@@ -2065,18 +2026,6 @@
         emojiQuery = '';
         els.stkClear.hidden = true;
         if (emojiTimer) { clearTimeout(emojiTimer); emojiTimer = null; }
-        drawStickerPanel();
-      });
-    }
-    /* 피부톤 고르기 — 기본은 0번(밝은 피부톤 🏻)이고 고른 톤은 이 기기에 기억해 둡니다. */
-    if (els.stkTones) {
-      els.stkTones.addEventListener('click', function (e) {
-        var b = e.target.closest('[data-tone]');
-        if (!b) return;
-        var idx = Number(b.getAttribute('data-tone'));
-        if (!(idx >= 0 && idx < SKIN_TONES.length)) return;
-        ed.skinTone = idx;
-        saveSkinTone(idx);
         drawStickerPanel();
       });
     }
