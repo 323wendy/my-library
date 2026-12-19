@@ -2749,6 +2749,146 @@ body.is-locked .app { display: none !important; }
 .dstk-grid::-webkit-scrollbar { width: 4px; }
 .dstk-grid::-webkit-scrollbar-thumb { background: #e7dbd3; border-radius: 999px; }
 
+/* 이모지 전체 검색 · 피부톤 고르기 (스티커 패널 위) */
+.dstk-tools {
+  margin: 0 0 6px;
+  padding: 0 0 7px;
+  border-bottom: 1px solid var(--line);
+}
+.dstk-searchrow {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.dstk-searchicon {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 13px;
+  line-height: 1;
+  pointer-events: none;
+  opacity: .8;
+}
+.dstk-search {
+  width: 100%;
+  height: 36px;
+  padding: 0 34px 0 32px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: #fffefb;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -.2px;
+  outline: none;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.dstk-search::placeholder { color: #b3a49a; font-weight: 500; }
+.dstk-search:focus { border-color: var(--accent); background: #fff; }
+.dstk-search::-webkit-search-cancel-button,
+.dstk-search::-webkit-search-decoration { -webkit-appearance: none; appearance: none; display: none; }
+.dstk-searchclear {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #f3ebe5;
+  color: #8a7d75;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1;
+}
+.dstk-searchclear[hidden] { display: none; }
+.dstk-tonerow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  padding: 0 2px;
+}
+.dstk-tonelabel {
+  flex: none;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: -.2px;
+  color: var(--ink-2);
+}
+.dstk-tones {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  flex-wrap: wrap;
+}
+.dstk-tone {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 1.5px solid transparent;
+  border-radius: 50%;
+  background: transparent;
+  line-height: 1;
+  transition: background .12s ease, border-color .12s ease, transform .1s ease;
+}
+.dstk-tone-dot {
+  display: block;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  border: 1px solid rgba(120, 96, 84, .22);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35);
+  pointer-events: none;
+}
+.dstk-tone:active { transform: scale(.92); }
+.dstk-tone.is-active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.dstk-tonename {
+  flex: 1;
+  min-width: 0;
+  padding-left: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: -.2px;
+  color: #9a8478;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.dstk-note {
+  padding: 6px 4px 2px;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: -.2px;
+  color: #9a8478;
+  text-align: center;
+  line-height: 1.45;
+  word-break: keep-all;
+}
+.dstk-note[hidden] { display: none; }
+.dstk-empty {
+  grid-column: 1 / -1;
+  padding: 18px 10px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #9a8478;
+  text-align: center;
+  line-height: 1.5;
+  word-break: keep-all;
+}
+
 .diary-textlabel {
   display: block;
   margin: 12px 0 6px;

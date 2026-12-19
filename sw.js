@@ -5,7 +5,7 @@
    english-days.json · *.enc.json)는 항상 새로 확인합니다.
    비밀 보관함(secret-webtoons.json)은 앱이 GitHub API로 직접 다루고(암호문),
    이 캐시는 건드리지 않습니다. */
-const CACHE = 'shelf-v49';
+const CACHE = 'shelf-v50';
 const SHELL = [
   './',
   './index.html',
@@ -22,6 +22,7 @@ const SHELL = [
   './stocks.js',
   './stocks.css',
   './app.js',
+  './emoji-ko.json',
   './manifest.webmanifest',
   './icon.svg',
   './icons/icon-192.png',
@@ -42,7 +43,8 @@ SHELL.push('./stickers/goal.webp');
 SHELL.push('./stickers/not-easy.webp');
 SHELL.push('./stickers/paseuseu.webp');
 const DATA_FILES = ['/books.json', '/videos.json', '/webtoons.json', '/vault.enc.json',
-  '/diary.enc.json', '/english-days.json', '/english-answers.enc.json', '/stocks.enc.json'];
+  '/diary.enc.json', '/english-days.json', '/english-answers.enc.json', '/stocks.enc.json',
+  '/emoji-ko.json'];
 
 /* 화면·코드·스타일은 네트워크 우선(새로 올린 코드가 캐시에 묻히지 않게) */
 function isShellRequest(request, url) {

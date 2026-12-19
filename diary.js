@@ -4,7 +4,11 @@
    · 날짜 칸에 자판 글 · 손글씨/그림 · 스티커를 남깁니다.
    · S펜/터치로 캔버스에 그리고 색칠하고, 지우개·실행 취소·전체 지우기를 씁니다.
    · 스티커는 `😊 스티커` 버튼을 눌러 연 패널에서 고릅니다 — 캐릭터 25종(stickers/char-*.webp),
-     손그림 7종(헬스 · 필테 · 생리 · 감기 · 소화불량 · 모임 · 유튜브), 이모지 55종.
+     손그림 7종(헬스 · 필테 · 생리 · 감기 · 소화불량 · 모임 · 유튜브), 이모지 63종.
+   · 패널 위 검색창에 한국어 낱말(엄지·눈물·고양이…)을 넣으면 emoji-ko.json의 전체 이모지
+     1,923종을 찾아 바로 붙일 수 있습니다. 피부톤은 기본이 밝은 피부톤(🏻)이고 5단계 중에서
+     고르며, 피부톤을 받는 이모지에는 고른 톤을 자동으로 입혀 미리보기·캔버스에 붙입니다.
+     검색으로 붙인 이모지도 기존처럼 'e:' + 이모지 로 저장되어 기록과 100% 호환됩니다.
    · 스티커를 누르면 오른쪽 아래 ↘ 손잡이를 끌거나 −/+ 로 크기를 바꿉니다.
      크기(scale 0.5~2.6)는 확대 보드와 달력 칸에 같은 비율로 저장됩니다.
    · 기록은 금고 열쇠로 암호화해 diary.enc.json 에 저장합니다(공개 저장소여도 내용은 안 보임).
@@ -202,6 +206,29 @@
   var STICKER_MAP = {};
   STICKERS.forEach(function (s) { STICKER_MAP[s.id] = s; });
 
+  /* 이모지 전체 검색 — emoji-ko.json(emojibase-data 한국어, 1,923종)은 패널을 처음 열 때 한 번
+     불러와 기억해 두고, 검색어를 넣으면 한국어 이름·키워드로 찾습니다. 외부 API는 쓰지 않습니다. */
+  var EMOJI_FILE = 'emoji-ko.json';
+  var SEARCH_MAX = 120;      /* 한 번에 그리는 검색 결과 수 — 모바일에서 버벅이지 않게 */
+  var SEARCH_DELAY = 120;    /* 입력을 멈춘 뒤 검색하는 시간(ms) */
+  /* 피부톤 5단계 — 0번(밝은 피부톤 🏻)이 기본값입니다. color는 스와치 동그라미 색입니다. */
+  var SKIN_TONES = [
+    { m: '🏻', label: '밝은 피부톤', color: '#f6d9c6' },
+    { m: '🏼', label: '연한 갈색 피부톤', color: '#e9c1a4' },
+    { m: '🏽', label: '갈색 피부톤', color: '#cd9b79' },
+    { m: '🏾', label: '진한 갈색 피부톤', color: '#a1704f' },
+    { m: '🏿', label: '어두운 피부톤', color: '#6c4a35' }
+  ];
+  var SKIN_KEY = 'shelf.diary.skinTone';
+
+  var emojiIndex = null;     /* 불러온 전체 이모지 [{ e, label, tags, group, skins, … }] */
+  var emojiToned = {};       /* 이모지(기준형·톤형 모두) → [🏻, 🏼, 🏽, 🏾, 🏿] */
+  var emojiLoad = null;      /* 불러오기 약속(한 번만 부름) */
+  var emojiFailed = false;
+  var emojiQuery = '';
+  var emojiTimer = null;
+  var emojiDrawnQuery = null;   /* 마지막으로 그린 검색어 — 같은 검색어면 스크롤을 유지합니다. */
+
   var COLORS = ['#3b3532', '#d98d83', '#e0a85c', '#88a86c', '#6f9bbf', '#8f7bb5', '#c9a0a8', '#ffffff'];
   var WIDTHS = [
     { id: 'thin', label: '가는 펜', w: 2.4 },
@@ -249,6 +276,7 @@
     drag: null,
     resize: null,
     selected: null,
+    skinTone: loadSkinTone(),   /* 피부톤 0~4 — 기본 0(밝은 피부톤 🏻) */
     text: '',             /* 자판 기록 — 보드 위 글상자의 글 */
     textPos: { x: TEXT_DEFAULT.x, y: TEXT_DEFAULT.y, scale: TEXT_DEFAULT.scale }
   };
@@ -847,6 +875,162 @@
     return s && s.img ? s.img : '';
   }
 
+  /* ---------------- 이모지 전체 검색 · 피부톤 ---------------- */
+
+  function loadSkinTone() {
+    try {
+      var raw = root.localStorage ? root.localStorage.getItem(SKIN_KEY) : null;
+      var n = parseInt(raw, 10);
+      if (isFinite(n) && n >= 0 && n < SKIN_TONES.length) return n;
+    } catch (e) { /* 저장소를 못 쓰는 브라우저면 기본값 */ }
+    return 0;   /* 기본은 밝은 피부톤(🏻) */
+  }
+
+  function saveSkinTone(v) {
+    try { if (root.localStorage) root.localStorage.setItem(SKIN_KEY, String(v)); } catch (e) { /* noop */ }
+  }
+
+  function normalizeSearch(q) {
+    return String(q == null ? '' : q).toLowerCase().replace(/\s+/g, ' ').trim();
+  }
+
+  /* 이모지 하나에 고른 피부톤을 입힌 결과. 피부톤을 받지 않는 이모지는 그대로 돌려줍니다.
+     이미 톤이 붙은 이모지(👍🏻 등)도 기준형의 같은 단계(👍🏼 …)로 바꿔 줍니다. */
+  function toneEmoji(em) {
+    var arr = emojiToned[em];
+    if (!arr) return em;
+    var t = ed && ed.skinTone >= 0 && ed.skinTone < arr.length ? ed.skinTone : 0;
+    return arr[t] || em;
+  }
+
+  /* emoji-ko.json을 항목별로 색인합니다. 항목: [이모지, 이름, 키워드(공백 구분), 묶음 번호, (피부톤 5종)] */
+  function buildEmojiIndex(data) {
+    var items = (data && data.items) || [];
+    var groups = (data && data.groups) || [];
+    var idx = [];
+    var toned = {};
+    for (var i = 0; i < items.length; i++) {
+      var it = items[i];
+      var e = it[0], label = it[1] || '', tags = it[2] || '', g = it[3];
+      var skins = (it[4] && it[4].length === 5) ? it[4] : null;
+      var words = String(tags).split(' ').filter(function (w) { return !!w; });
+      var rec = {
+        e: e,
+        label: label,
+        tags: tags,
+        group: g,
+        skins: skins,
+        _l: label.toLowerCase(),
+        _t: String(tags).toLowerCase(),
+        _w: words.map(function (w) { return w.toLowerCase(); }),
+        _g: String(groups[g] || '').toLowerCase()
+      };
+      idx.push(rec);
+      if (skins) {
+        toned[e] = skins;
+        for (var k = 0; k < skins.length; k++) toned[skins[k]] = skins;
+      }
+    }
+    emojiIndex = idx;
+    emojiToned = toned;
+  }
+
+  function ensureEmojiData() {
+    if (emojiIndex) return null;
+    if (emojiLoad) return emojiLoad;
+    emojiFailed = false;
+    var fetcher = root.fetch || (typeof fetch === 'function' ? fetch : null);
+    if (!fetcher) { emojiFailed = true; return null; }
+    emojiLoad = fetcher.call(root, EMOJI_FILE, { credentials: 'same-origin' })
+      .then(function (res) {
+        if (!res || !res.ok) throw new Error('emoji-ko.json ' + (res ? res.status : ''));
+        return res.json();
+      })
+      .then(function (data) {
+        buildEmojiIndex(data);
+        emojiLoad = 'done';
+        if (els.stkPanel && !els.stkPanel.hidden) drawStickerPanel();
+        return emojiIndex;
+      })
+      .catch(function () {
+        emojiFailed = true;
+        emojiLoad = null;
+        if (els.stkPanel && !els.stkPanel.hidden) drawStickerPanel();
+        return null;
+      });
+    return emojiLoad;
+  }
+
+  /* 검색 점수 — 작을수록 위. 이름 정확히(0) → 키워드 정확히(1) → 이름이 이 낱말로 시작(2)
+     → 이름에 포함(3) → 키워드가 이 낱말로 시작(4) → 키워드에 포함(5) → 묶음 이름에 포함(6).
+     여러 낱말을 띄어 쓰면 모든 낱말이 맞는 이모지만 남기고 점수를 더합니다. */
+  function scoreEmoji(rec, tokens) {
+    var total = 0;
+    for (var i = 0; i < tokens.length; i++) {
+      var t = tokens[i];
+      var s = -1;
+      if (rec._l === t) s = 0;
+      else if (rec._w.indexOf(t) >= 0) s = 1;
+      else if (rec._l.indexOf(t) === 0) s = 2;
+      else if (rec._l.indexOf(t) > 0) s = 3;
+      else {
+        var words = rec._w;
+        for (var j = 0; j < words.length; j++) {
+          if (words[j].indexOf(t) === 0) { s = 4; break; }
+        }
+        if (s < 0) {
+          if (rec._t.indexOf(t) >= 0) s = 5;
+          else if (rec._g.indexOf(t) >= 0) s = 6;
+          else return -1;
+        }
+      }
+      total += s;
+    }
+    return total;
+  }
+
+  function searchEmoji(q) {
+    var norm = normalizeSearch(q);
+    if (!norm || !emojiIndex) return null;
+    var tokens = norm.split(' ');
+    var hits = [];
+    for (var i = 0; i < emojiIndex.length; i++) {
+      var s = scoreEmoji(emojiIndex[i], tokens);
+      if (s >= 0) hits.push({ i: i, s: s });
+    }
+    hits.sort(function (a, b) { return a.s - b.s || a.i - b.i; });
+    var out = [];
+    var n = Math.min(hits.length, SEARCH_MAX);
+    for (var k = 0; k < n; k++) out.push(emojiIndex[hits[k].i]);
+    return { total: hits.length, items: out };
+  }
+
+  /* 이모지 고르기 버튼 하나 — 하트 5종은 기존 heartSvg(순수 채움 SVG)로 그려 한결같이 보입니다.
+     누르면 붙는 kind는 기존과 똑같이 'e:' + 이모지 입니다. */
+  function emojiPickHTML(emoji, label) {
+    var id = 'e:' + emoji;
+    var s = STICKER_MAP[id];
+    var inner;
+    if (s && s.svg) inner = '<span class="dstk-svg">' + stickerIcon(id, 'pick') + '</span>';
+    else inner = '<span class="dstk-em" aria-hidden="true">' + esc(emoji) + '</span>';
+    return '<button type="button" class="dstk-pick" data-sticker="' + esc(id) + '" aria-label="' + esc(label) + '" title="' + esc(label) + '">'
+      + inner + '</button>';
+  }
+
+  function drawToneRow() {
+    if (!els.stkTones) return;
+    els.stkTones.innerHTML = SKIN_TONES.map(function (t, i) {
+      var on = i === ed.skinTone;
+      return '<button type="button" class="dstk-tone' + (on ? ' is-active' : '') + '" data-tone="' + i
+        + '" aria-pressed="' + (on ? 'true' : 'false') + '" aria-label="' + esc(t.label)
+        + '" title="' + esc(t.label) + '"><span class="dstk-tone-dot" style="background:' + t.color + '" aria-hidden="true"></span></button>';
+    }).join('');
+    if (els.stkToneName) {
+      var cur = SKIN_TONES[ed.skinTone] || SKIN_TONES[0];
+      els.stkToneName.textContent = cur.label;
+    }
+  }
+
   function findSticker(id) {
     for (var i = 0; i < ed.stickers.length; i++) {
       if (ed.stickers[i].id === id) return ed.stickers[i];
@@ -1293,23 +1477,57 @@
     if (els.undo) els.undo.disabled = ed.undo.length === 0;
   }
 
-  /* 스티커 고르기 — 설명 글자 없이 이모지 그림만 격자로 늘어놓습니다. */
+  /* 스티커 고르기 — 설명 글자 없이 이모지 그림만 격자로 늘어놓습니다.
+     검색어가 없으면 기존 스티커(캐릭터 → 손그림·사진 → 이모지)를 그대로 보여 주고,
+     검색어가 있으면 전체 이모지(emoji-ko.json)에서 찾아 보여 줍니다. */
   function drawStickerPanel() {
     if (!els.stkGrid) return;
+    drawToneRow();
+    var q = normalizeSearch(emojiQuery);
     var html = '';
-    STICKER_GROUPS.forEach(function (group, gi) {
-      if (gi) html += '<span class="dstk-sep" aria-hidden="true"></span>';
-      html += group.map(function (s) {
-        var inner;
-        if (s.img) inner = '<img class="stk-img-pick" src="' + s.img + '" alt="" loading="lazy" decoding="async">';
-        else if (s.svg) inner = '<span class="dstk-svg">' + stickerIcon(s.id, 'pick') + '</span>';
-        else if (s.emoji) inner = '<span class="dstk-em" aria-hidden="true">' + s.emoji + '</span>';
-        else inner = '<span class="dstk-svg">' + stickerIcon(s.id, 'pick') + '</span>';
-        return '<button type="button" class="dstk-pick" data-sticker="' + esc(s.id) + '" aria-label="' + esc(s.label) + '" title="' + esc(s.label) + '">'
-          + inner + '</button>';
-      }).join('');
-    });
+    var note = '';
+    var prevScroll = els.stkGrid.scrollTop;
+    var sameQuery = emojiDrawnQuery === q;
+    if (q) {
+      if (!emojiIndex) {
+        if (emojiFailed) html = '<span class="dstk-empty">이모지 목록을 불러오지 못했어요. 연결을 확인하고 다시 열어 주세요.</span>';
+        else {
+          html = '<span class="dstk-empty">이모지 목록을 불러오는 중…</span>';
+          ensureEmojiData();
+        }
+      } else {
+        var res = searchEmoji(q);
+        if (!res || !res.total) {
+          html = '<span class="dstk-empty">‘' + esc(String(emojiQuery).trim()) + '’ 검색 결과가 없어요. 다른 낱말로 찾아보세요.</span>';
+        } else {
+          html = res.items.map(function (rec) { return emojiPickHTML(toneEmoji(rec.e), rec.label); }).join('');
+          if (res.total > res.items.length) {
+            note = '검색 결과 ' + res.total + '개 중 ' + res.items.length + '개만 보여요. 검색어를 더 넣어 좁혀 보세요.';
+          } else {
+            note = '검색 결과 ' + res.total + '개';
+          }
+        }
+      }
+    } else {
+      STICKER_GROUPS.forEach(function (group, gi) {
+        if (gi) html += '<span class="dstk-sep" aria-hidden="true"></span>';
+        html += group.map(function (s) {
+          if (s.emoji) return emojiPickHTML(toneEmoji(s.emoji), s.label);
+          var inner;
+          if (s.img) inner = '<img class="stk-img-pick" src="' + s.img + '" alt="" loading="lazy" decoding="async">';
+          else inner = '<span class="dstk-svg">' + stickerIcon(s.id, 'pick') + '</span>';
+          return '<button type="button" class="dstk-pick" data-sticker="' + esc(s.id) + '" aria-label="' + esc(s.label) + '" title="' + esc(s.label) + '">'
+            + inner + '</button>';
+        }).join('');
+      });
+    }
     els.stkGrid.innerHTML = html;
+    if (els.stkNote) {
+      els.stkNote.textContent = note;
+      els.stkNote.hidden = !note;
+    }
+    els.stkGrid.scrollTop = (sameQuery && !q) ? prevScroll : 0;
+    emojiDrawnQuery = q;
   }
 
   function setStickerPanel(open) {
@@ -1318,7 +1536,10 @@
     els.stkPanel.hidden = !want;
     els.stkBtn.classList.toggle('is-open', want);
     els.stkBtn.setAttribute('aria-expanded', want ? 'true' : 'false');
-    if (want) drawStickerPanel();
+    if (want) {
+      drawStickerPanel();
+      ensureEmojiData();
+    }
   }
 
   function renderStickers() {
@@ -1745,6 +1966,11 @@
       stkBtn: $('diary-sticker-btn'),
       stkPanel: $('diary-sticker-panel'),
       stkGrid: $('diary-sticker-grid'),
+      stkSearch: $('diary-sticker-search'),
+      stkClear: $('diary-sticker-search-clear'),
+      stkTones: $('diary-sticker-tones'),
+      stkToneName: $('diary-sticker-tonename'),
+      stkNote: $('diary-sticker-note'),
       text: $('diary-text'),
       save: $('diary-save'),
       cancel: $('diary-cancel'),
@@ -1815,6 +2041,43 @@
     if (els.stkBtn) {
       els.stkBtn.addEventListener('click', function () {
         setStickerPanel(els.stkPanel ? els.stkPanel.hidden : false);
+      });
+    }
+    /* 이모지 검색 — 입력이 멈추면 잠깐 뒤(120ms)에 찾아 그립니다. */
+    if (els.stkSearch) {
+      els.stkSearch.addEventListener('input', function () {
+        emojiQuery = els.stkSearch.value;
+        if (els.stkClear) els.stkClear.hidden = !emojiQuery;
+        if (emojiTimer) clearTimeout(emojiTimer);
+        emojiTimer = setTimeout(function () { emojiTimer = null; drawStickerPanel(); }, SEARCH_DELAY);
+      });
+      els.stkSearch.addEventListener('keydown', function (e) {
+        if (e.key !== 'Enter') return;
+        e.preventDefault();
+        if (emojiTimer) { clearTimeout(emojiTimer); emojiTimer = null; }
+        emojiQuery = els.stkSearch.value;
+        drawStickerPanel();
+      });
+    }
+    if (els.stkClear) {
+      els.stkClear.addEventListener('click', function () {
+        if (els.stkSearch) { els.stkSearch.value = ''; els.stkSearch.focus(); }
+        emojiQuery = '';
+        els.stkClear.hidden = true;
+        if (emojiTimer) { clearTimeout(emojiTimer); emojiTimer = null; }
+        drawStickerPanel();
+      });
+    }
+    /* 피부톤 고르기 — 기본은 0번(밝은 피부톤 🏻)이고 고른 톤은 이 기기에 기억해 둡니다. */
+    if (els.stkTones) {
+      els.stkTones.addEventListener('click', function (e) {
+        var b = e.target.closest('[data-tone]');
+        if (!b) return;
+        var idx = Number(b.getAttribute('data-tone'));
+        if (!(idx >= 0 && idx < SKIN_TONES.length)) return;
+        ed.skinTone = idx;
+        saveSkinTone(idx);
+        drawStickerPanel();
       });
     }
     /* 자판 기록 — 입력하는 대로 보드 위 글상자에 바로 나타납니다. */
