@@ -4,8 +4,9 @@
    · 날짜 칸에 자판 글 · 손글씨/그림 · 스티커를 남깁니다.
    · S펜/터치로 캔버스에 그리고 색칠하고, 지우개·실행 취소·전체 지우기를 씁니다.
    · 스티커는 `😊 스티커` 버튼을 눌러 연 패널에서 고릅니다 — 캐릭터 25종(stickers/char-*.webp),
-     손그림 7종(헬스 · 필테 · 생리 · 감기 · 소화불량 · 모임 · 유튜브), 이모지 63종.
-   · 패널 위 검색창에 한국어 낱말(엄지·눈물·고양이…)을 넣으면 emoji-ko.json의 전체 이모지
+     손그림 7종(헬스 · 필테 · 생리 · 감기 · 소화불량 · 모임 · 유튜브),
+     COMPLETION 도장(stickers/completion.webp), 이모지 63종.
+   · 패널 위 검색창에 한국어 낱말(엄지·눈물·고양이…·도장…)을 넣으면 emoji-ko.json의 전체 이모지
      1,923종을 찾아 바로 붙일 수 있습니다. 피부톤을 받는 이모지는 늘 제일 밝은 피부톤(🏻)
      으로 미리보기·캔버스에 붙입니다(피부톤 선택 UI 없음). 검색으로 붙인 이모지도 기존처럼
      'e:' + 이모지 로 저장되어 기록과 100% 호환됩니다.
@@ -127,6 +128,12 @@
         + '<rect x="6.6" y="8.6" width="26.8" height="15.8" rx="1.8" fill="#f6f8fc"/>'
         + '<rect x="13.6" y="12.2" width="12.8" height="8.8" rx="2.7" fill="#ef4b45"/>'
         + '<path d="M18.2 13.9 24 16.6 18.2 19.3z" fill="#ffffff"/>'
+    },
+    {
+      /* COMPLETION 도장 — 파랑→보라 빈티지 원형 스탬프(배경 투명 WebP 320px) */
+      id: 'COMPLETION 도장', label: 'COMPLETION 도장', tone: '#dfe3ff',
+      img: 'stickers/completion.webp',
+      keywords: ['도장', '완료', 'completion', '스탬프', '컴플리션']
     }
   ];
 
@@ -983,6 +990,35 @@
     return { total: hits.length, items: out };
   }
 
+  /* 그림 스티커(캐릭터·손그림·사진)를 이름과 검색어(keywords)로 찾습니다.
+     이모지는 emoji-ko.json 전체 검색이 따로 맡으므로 여기서는 건너뜁니다. */
+  function searchStickerDefs(q) {
+    var norm = normalizeSearch(q);
+    if (!norm) return [];
+    var tokens = norm.split(' ');
+    var out = [];
+    for (var i = 0; i < STICKERS.length; i++) {
+      var s = STICKERS[i];
+      if (s.emoji) continue;
+      var hay = (s.label + ' ' + s.id + ' ' + ((s.keywords || []).join(' '))).toLowerCase();
+      var ok = true;
+      for (var j = 0; j < tokens.length; j++) {
+        if (hay.indexOf(tokens[j]) < 0) { ok = false; break; }
+      }
+      if (ok) out.push(s);
+    }
+    return out;
+  }
+
+  /* 그림 스티커 고르기 버튼 하나 — 패널 기본 목록과 검색 결과가 같은 모양을 씁니다. */
+  function stickerPickHTML(s) {
+    var inner;
+    if (s.img) inner = '<img class="stk-img-pick" src="' + s.img + '" alt="" loading="lazy" decoding="async">';
+    else inner = '<span class="dstk-svg">' + stickerIcon(s.id, 'pick') + '</span>';
+    return '<button type="button" class="dstk-pick" data-sticker="' + esc(s.id) + '" aria-label="' + esc(s.label) + '" title="' + esc(s.label) + '">'
+      + inner + '</button>';
+  }
+
   /* 이모지 고르기 버튼 하나 — 하트 5종은 기존 heartSvg(순수 채움 SVG)로 그려 한결같이 보입니다.
      누르면 붙는 kind는 기존과 똑같이 'e:' + 이모지 입니다. */
   function emojiPickHTML(emoji, label) {
@@ -1452,22 +1488,33 @@
     var prevScroll = els.stkGrid.scrollTop;
     var sameQuery = emojiDrawnQuery === q;
     if (q) {
+      var locals = searchStickerDefs(q);
+      var localHtml = locals.map(stickerPickHTML).join('');
       if (!emojiIndex) {
-        if (emojiFailed) html = '<span class="dstk-empty">이모지 목록을 불러오지 못했어요. 연결을 확인하고 다시 열어 주세요.</span>';
-        else {
-          html = '<span class="dstk-empty">이모지 목록을 불러오는 중…</span>';
+        if (emojiFailed) {
+          if (locals.length) {
+            html = localHtml;
+            note = '검색 결과 ' + locals.length + '개';
+          } else {
+            html = '<span class="dstk-empty">이모지 목록을 불러오지 못했어요. 연결을 확인하고 다시 열어 주세요.</span>';
+          }
+        } else {
+          html = localHtml + '<span class="dstk-empty">이모지 목록을 불러오는 중…</span>';
           ensureEmojiData();
         }
       } else {
         var res = searchEmoji(q);
-        if (!res || !res.total) {
+        var total = locals.length + (res ? res.total : 0);
+        if (!total) {
           html = '<span class="dstk-empty">‘' + esc(String(emojiQuery).trim()) + '’ 검색 결과가 없어요. 다른 낱말로 찾아보세요.</span>';
         } else {
-          html = res.items.map(function (rec) { return emojiPickHTML(toneEmoji(rec.e), rec.label); }).join('');
-          if (res.total > res.items.length) {
-            note = '검색 결과 ' + res.total + '개 중 ' + res.items.length + '개만 보여요. 검색어를 더 넣어 좁혀 보세요.';
+          var emojiHtml = res ? res.items.map(function (rec) { return emojiPickHTML(toneEmoji(rec.e), rec.label); }).join('') : '';
+          var shown = locals.length + (res ? res.items.length : 0);
+          html = localHtml + emojiHtml;
+          if (total > shown) {
+            note = '검색 결과 ' + total + '개 중 ' + shown + '개만 보여요. 검색어를 더 넣어 좁혀 보세요.';
           } else {
-            note = '검색 결과 ' + res.total + '개';
+            note = '검색 결과 ' + total + '개';
           }
         }
       }
@@ -1476,11 +1523,7 @@
         if (gi) html += '<span class="dstk-sep" aria-hidden="true"></span>';
         html += group.map(function (s) {
           if (s.emoji) return emojiPickHTML(toneEmoji(s.emoji), s.label);
-          var inner;
-          if (s.img) inner = '<img class="stk-img-pick" src="' + s.img + '" alt="" loading="lazy" decoding="async">';
-          else inner = '<span class="dstk-svg">' + stickerIcon(s.id, 'pick') + '</span>';
-          return '<button type="button" class="dstk-pick" data-sticker="' + esc(s.id) + '" aria-label="' + esc(s.label) + '" title="' + esc(s.label) + '">'
-            + inner + '</button>';
+          return stickerPickHTML(s);
         }).join('');
       });
     }
