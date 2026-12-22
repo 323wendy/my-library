@@ -2395,7 +2395,7 @@ body.is-locked .app { display: none !important; }
   font-weight: 600;
   line-height: 1.28;
   letter-spacing: -.01em;
-  color: #3b3532;
+  color: var(--tcol, #3b3532);
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   text-align: left;
@@ -2456,26 +2456,68 @@ body.is-locked .app { display: none !important; }
 .diary-sheet { background: #fffcf9; }
 
 .diary-tools { flex: none; padding: 0 16px 6px; }
+/* 색 고르기 — 스펙트럼 띠(위) + 밝기·채도 띠(아래), 왼쪽에 지금 고른 색 점 하나만.
+   예전 8색 프리셋 동그라미는 없앴고, 고른 색은 늘 '#rrggbb' hex 로만 다룹니다. */
 .diary-colors {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   padding: 4px 2px 8px;
-  overflow-x: auto;
-  scrollbar-width: none;
 }
-.diary-colors::-webkit-scrollbar { display: none; }
-.dcol {
+.dcol-chip {
   flex: none;
   width: 26px;
   height: 26px;
   border: 2px solid #fff;
   border-radius: 50%;
-  background: var(--c);
-  box-shadow: 0 0 0 1px var(--line), 0 1px 3px rgba(0, 0, 0, .1);
-  transition: transform .12s ease, box-shadow .15s ease;
+  background: #3b3532;
+  box-shadow: 0 0 0 1px var(--line), 0 1px 3px rgba(0, 0, 0, .12);
 }
-.dcol.is-active { transform: scale(1.12); box-shadow: 0 0 0 2px var(--accent), 0 1px 3px rgba(0, 0, 0, .12); }
+.dcol-strips {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0 7px 0 3px;
+}
+.dspec, .dval {
+  position: relative;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px rgba(70, 50, 40, .14), 0 1px 2px rgba(120, 96, 84, .12);
+  touch-action: none;
+  cursor: crosshair;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.dspec {
+  height: 22px;
+  background-color: #ff0000;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+}
+.dval {
+  height: 26px;
+  background-color: #888;
+  background-repeat: no-repeat;
+}
+.dspec:focus-visible, .dval:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.dpick-marker {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 18px;
+  height: 18px;
+  border: 2.5px solid #fff;
+  border-radius: 50%;
+  background: #3b3532;
+  box-shadow: 0 0 0 1px rgba(60, 45, 38, .26), 0 1px 4px rgba(0, 0, 0, .3);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
 .diary-toolrow {
   display: flex;
   align-items: center;

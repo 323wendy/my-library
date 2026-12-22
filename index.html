@@ -15,7 +15,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<link rel="stylesheet" href="styles.css?v=41">
+<link rel="stylesheet" href="styles.css?v=42">
 <link rel="stylesheet" href="english.css?v=42">
 <link rel="stylesheet" href="stocks.css?v=39">
 </head>
@@ -1418,7 +1418,13 @@
       <button type="button" class="icon-btn" id="diary-close" aria-label="닫기">×</button>
     </div>
     <div class="diary-tools">
-      <div class="diary-colors" id="diary-colors" role="group" aria-label="펜 색"></div>
+      <div class="diary-colors" id="diary-colors" role="group" aria-label="펜 색">
+        <span class="dcol-chip" id="diary-color-chip" title="현재 색" aria-hidden="true"></span>
+        <div class="dcol-strips">
+          <div class="dspec" id="diary-spectrum" role="slider" tabindex="0" aria-label="색 스펙트럼 띠" aria-valuemin="0" aria-valuemax="360" aria-valuenow="0" title="끌어서 색 고르기"><i class="dpick-marker" id="diary-spectrum-marker" aria-hidden="true"></i></div>
+          <div class="dval" id="diary-brightness" role="slider" tabindex="0" aria-label="밝기·채도 띠" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" title="가로: 어둡게 ↔ 선명하게 ↔ 밝게 · 세로: 위는 선명하게, 아래는 회색"><i class="dpick-marker" id="diary-brightness-marker" aria-hidden="true"></i></div>
+        </div>
+      </div>
       <div class="diary-toolrow">
         <div class="diary-widths" id="diary-widths" role="group" aria-label="펜 굵기"></div>
         <button type="button" class="diary-tool" id="diary-eraser" aria-pressed="false">🧽 지우개</button>
@@ -1464,7 +1470,7 @@
 <script src="vault.js?v=39"></script>
 <script src="sync.js?v=39"></script>
 <script src="secret.js?v=39"></script>
-<script src="diary.js?v=45"></script>
+<script src="diary.js?v=46"></script>
 <script src="english.js?v=42"></script>
 <script src="stocks-core.js?v=39"></script>
 <script src="stocks-quotes.js?v=39"></script>

@@ -229,7 +229,8 @@
   var emojiTimer = null;
   var emojiDrawnQuery = null;   /* 마지막으로 그린 검색어 — 같은 검색어면 스크롤을 유지합니다. */
 
-  var COLORS = ['#3b3532', '#d98d83', '#e0a85c', '#88a86c', '#6f9bbf', '#8f7bb5', '#c9a0a8', '#ffffff'];
+  /* 펜·글상자 기본 잉크색 — 예전 8색 프리셋의 첫 색과 같습니다. */
+  var DEFAULT_INK = '#3b3532';
   var WIDTHS = [
     { id: 'thin', label: '가는 펜', w: 2.4 },
     { id: 'mid', label: '중간 펜', w: 5.5 },
@@ -265,7 +266,7 @@
     photo: '',            /* 배경 사진(data URL) — 보드·달력 칸 모두 맨 아래에 깔립니다. */
     photoBusy: false,
     tool: 'pen',          /* pen | eraser */
-    color: '#3b3532',
+    color: DEFAULT_INK,
     widthId: 'mid',
     width: 5.5,
     alpha: 1,
@@ -315,6 +316,126 @@
 
   function toast(msg) {
     if (typeof hooks.toast === 'function') { try { hooks.toast(msg); } catch (e) { /* noop */ } }
+  }
+
+  /* ---------------- 색 고르기 (스펙트럼 띠 · 밝기/채도 띠) ----------------
+     · 위 띠: 색상(H) 0~360° 그라데이션 — 찍은 지점의 색 그대로(채도 100%, 밝기 50%).
+     · 아래 띠: 가로 = 밝기(L 0~100%), 세로 = 채도(위는 선명 100%, 아래는 회색 0%).
+       왼쪽 끝은 검정, 오른쪽 끝은 흰색, 가운데 아래쪽은 회색입니다.
+     · 고른 색은 늘 '#rrggbb' 여섯 자리 hex 하나로만 다룹니다(저장·동기화 형식 그대로). */
+  var LAST_COLOR_KEY = 'my_library_pen_color_v1';
+  var TONE_SAT_TOP = 0.55;   /* 아래 띠의 위 55%는 선명도 100% */
+  var TONE_GRAY_FROM = 0.85; /* 85%~아래는 완전한 회색(채도 0) — 손가락으로 집기 쉽게 */
+  var TONE_BANDS = 12;
+  var TONE_STOPS = 7;
+  var pick = { h: 0, s: 0, l: 0 };   /* 지금 색의 HSL(색상 0~360, 채도·밝기 0~100) */
+  var toneTouched = false;           /* 아래 띠를 만졌는지 — 안 만졌으면 위 띠를 찍을 때 선명한 색으로 */
+  var colorDrag = { kind: '', id: null };
+
+  function isHex6(s) {
+    return typeof s === 'string' && /^#[0-9a-fA-F]{6}$/.test(s);
+  }
+
+  function clamp01n(v) { return Math.min(1, Math.max(0, v)); }
+
+  function hexToHsl(hex) {
+    var m = /^#?([0-9a-fA-F]{6})$/.exec(String(hex || ''));
+    if (!m) return { h: 0, s: 0, l: 0 };
+    var n = parseInt(m[1], 16);
+    var r = ((n >> 16) & 255) / 255, g = ((n >> 8) & 255) / 255, b = (n & 255) / 255;
+    var mx = Math.max(r, g, b), mn = Math.min(r, g, b);
+    var l = (mx + mn) / 2;
+    var d = mx - mn;
+    var s = 0, h = 0;
+    if (d) {
+      s = l > 0.5 ? d / (2 - mx - mn) : d / (mx + mn);
+      if (mx === r) h = (g - b) / d + (g < b ? 6 : 0);
+      else if (mx === g) h = (b - r) / d + 2;
+      else h = (r - g) / d + 4;
+      h *= 60;
+    }
+    return { h: h, s: s * 100, l: l * 100 };
+  }
+
+  function hslToHex(h, s, l) {
+    h = ((h % 360) + 360) % 360;
+    s = Math.min(100, Math.max(0, s)) / 100;
+    l = Math.min(100, Math.max(0, l)) / 100;
+    var c = (1 - Math.abs(2 * l - 1)) * s;
+    var x = c * (1 - Math.abs((h / 60) % 2 - 1));
+    var m = l - c / 2;
+    var r = 0, g = 0, b = 0;
+    if (h < 60) { r = c; g = x; }
+    else if (h < 120) { r = x; g = c; }
+    else if (h < 180) { g = c; b = x; }
+    else if (h < 240) { g = x; b = c; }
+    else if (h < 300) { r = x; b = c; }
+    else { r = c; b = x; }
+    function toHex(v) {
+      var q = Math.round((v + m) * 255);
+      var t = Math.max(0, Math.min(255, q)).toString(16);
+      return t.length < 2 ? '0' + t : t;
+    }
+    return '#' + toHex(r) + toHex(g) + toHex(b);
+  }
+
+  function readLastColor() {
+    try {
+      var c = root.localStorage.getItem(LAST_COLOR_KEY);
+      return isHex6(c) ? c.toLowerCase() : '';
+    } catch (e) { return ''; }
+  }
+
+  function saveLastColor(hex) {
+    try { if (isHex6(hex)) root.localStorage.setItem(LAST_COLOR_KEY, hex.toLowerCase()); } catch (e) { /* noop */ }
+  }
+
+  function syncPickFromColor(hex) {
+    var hsl = hexToHsl(isHex6(hex) ? hex : DEFAULT_INK);
+    pick.h = hsl.h; pick.s = hsl.s; pick.l = hsl.l;
+  }
+
+  /* 위 띠의 그라데이션 — 15° 간격의 HSL 색을 그대로 꽂아 누른 지점의 색과 맞춥니다. */
+  function hueGradientCSS() {
+    var stops = [];
+    for (var d = 0; d <= 360; d += 15) {
+      stops.push(hslToHex(d, 100, 50) + ' ' + (d / 360 * 100).toFixed(2) + '%');
+    }
+    return 'linear-gradient(90deg,' + stops.join(',') + ')';
+  }
+
+  /* 아래 띠의 세로 위치(0~1) → 채도(0~100). 위 55%는 늘 100, 아래 15%는 늘 0(회색),
+     그 사이는 부드럽게 줄어듭니다. 그리는 줄과 손가락이 찍는 곳이 같은 식을 씁니다. */
+  function satAtY(y) {
+    if (y <= TONE_SAT_TOP) return 100;
+    if (y >= TONE_GRAY_FROM) return 0;
+    return 100 * (1 - (y - TONE_SAT_TOP) / (TONE_GRAY_FROM - TONE_SAT_TOP));
+  }
+
+  /* 아래 띠의 가로 위치(0~1) → 밝기(0~100). 양 끝 2%는 검정·흰색으로 꽂습니다. */
+  function lightnessAtX(x) {
+    if (x <= 0.02) return 0;
+    if (x >= 0.98) return 100;
+    return x * 100;
+  }
+
+  /* 아래 띠는 가로(밝기) × 세로(채도) 2D 색판을 얇은 가로띠 여러 줄로 그립니다.
+     각 줄은 그 채도에서 밝기 0→100% 그라데이션입니다. */
+  function toneGradientLayers(h) {
+    var images = [], sizes = [], positions = [];
+    for (var i = 0; i < TONE_BANDS; i++) {
+      var y = (i + 0.5) / TONE_BANDS;
+      var sat = satAtY(y);
+      var stops = [];
+      for (var j = 0; j < TONE_STOPS; j++) {
+        var light = j / (TONE_STOPS - 1) * 100;
+        stops.push(hslToHex(h, sat, light) + ' ' + light.toFixed(1) + '%');
+      }
+      images.push('linear-gradient(90deg,' + stops.join(',') + ')');
+      sizes.push('100% ' + (100 / TONE_BANDS).toFixed(3) + '%');
+      positions.push('0 ' + (i / (TONE_BANDS - 1) * 100).toFixed(2) + '%');
+    }
+    return { image: images.join(','), size: sizes.join(','), pos: positions.join(',') };
   }
 
   function vault() { return root.ShelfVault; }
@@ -455,6 +576,8 @@
     return {
       date: date,
       text: text,
+      /* 글상자 색 — 저장하지 않은 옛 기록은 기본 잉크색(#3b3532) 그대로입니다. */
+      textColor: isHex6(raw.textColor) ? raw.textColor.toLowerCase() : DEFAULT_INK,
       /* 글만 있고 자리를 저장하지 않은 옛 기록은 보드 가운데·100%로 그대로 이어집니다. */
       textPos: textPosOf(raw.textPos),
       drawing: drawing,
@@ -486,6 +609,7 @@
       (e.photo || '').length,
       (e.drawing || '').length,
       (e.text || '').length,
+      e.textColor || '',
       /* 글은 길이만 같아도 자리나 크기를 옮기면 다른 기록입니다. */
       e.textPos ? Math.round(e.textPos.x * 1000) + ',' + Math.round(e.textPos.y * 1000) + ',' + Math.round(clampScale(e.textPos.scale) * 100) : '',
       (e.stickers || []).length
@@ -1111,14 +1235,15 @@
 
   /* 자판 기록 글상자 — 확대 보드에서는 스티커처럼 끌어 옮기고 ↘/−·+로 크기를 바꾸고,
      달력 칸에서는 보드와 똑같은 자리·비율로 보기만 합니다(칸을 누르면 확대 보드가 열립니다). */
-  function textItemHTML(text, pos, viewOnly, hasBg) {
+  function textItemHTML(text, pos, viewOnly, hasBg, color) {
     var p = textPosOf(pos);
+    var tcol = isHex6(color) ? color.toLowerCase() : DEFAULT_INK;
     var cls = 'dstk-item dtxt-item'
       + (viewOnly ? ' is-static' : '')
       + (hasBg ? ' has-bg' : '')
       + (!viewOnly && ed.selected === TEXT_ID ? ' is-selected' : '');
     var html = '<div class="' + cls + '" data-stk-id="' + TEXT_ID + '" data-scale="' + p.scale + '"'
-      + ' style="left:' + (p.x * 100) + '%;top:' + (p.y * 100) + '%;--tsc:' + p.scale + '">'
+      + ' style="left:' + (p.x * 100) + '%;top:' + (p.y * 100) + '%;--tsc:' + p.scale + ';--tcol:' + tcol + '">'
       + '<span class="dtxt-body">' + esc(text) + '</span>';
     if (viewOnly) return html + '</div>';
     return html
@@ -1181,7 +1306,7 @@
 
     /* 자판 기록 — 카드 안에 같은 자리·비율로 겹쳐 그립니다(칸 크기를 밀지 않습니다). */
     if (e && e.text && String(e.text).trim()) {
-      card += textItemHTML(e.text, e.textPos, true, !!e.photo);
+      card += textItemHTML(e.text, e.textPos, true, !!e.photo, e.textColor);
     }
     return '<button type="button" class="' + cls + '" data-date="' + date + '"'
       + ' aria-label="' + y + '년 ' + m + '월 ' + d + '일' + (hol ? ' ' + esc(hol) : '') + ' 열기"'
@@ -1458,12 +1583,101 @@
     });
   }
 
-  function drawToolbar() {
-    if (els.colors) {
-      els.colors.innerHTML = COLORS.map(function (c) {
-        return '<button type="button" class="dcol' + (c === ed.color ? ' is-active' : '') + '" data-color="' + c + '" aria-label="색 ' + c + '" style="--c:' + c + '"></button>';
-      }).join('');
+  /* 색 고르기 띠의 모습(현재 색 점·핸들·그라데이션)을 지금 색에 맞춥니다.
+     띠를 끌 때마다 불리므로 DOM을 새로 그리지 않고 스타일만 바꿉니다. */
+  function drawColorPicker() {
+    if (els.chip) {
+      els.chip.style.background = ed.color;
+      els.chip.setAttribute('title', '현재 색 ' + ed.color);
     }
+    if (els.spec) {
+      if (!els.spec.getAttribute('data-ready')) {
+        els.spec.style.backgroundImage = hueGradientCSS();
+        els.spec.setAttribute('data-ready', '1');
+      }
+      els.spec.setAttribute('aria-valuenow', String(Math.round(pick.h)));
+      els.spec.setAttribute('aria-valuetext', '색상 ' + Math.round(pick.h) + '도, ' + ed.color);
+    }
+    if (els.specMarker) {
+      els.specMarker.style.left = (clamp01n(pick.h / 360) * 100).toFixed(2) + '%';
+      els.specMarker.style.background = ed.color;
+    }
+    if (els.tone) {
+      var g = toneGradientLayers(pick.h);
+      els.tone.style.backgroundImage = g.image;
+      els.tone.style.backgroundSize = g.size;
+      els.tone.style.backgroundPosition = g.pos;
+      els.tone.setAttribute('aria-valuenow', String(Math.round(pick.l)));
+      els.tone.setAttribute('aria-valuetext', '밝기 ' + Math.round(pick.l) + '%, 선명도 ' + Math.round(pick.s) + '%');
+    }
+    if (els.toneMarker) {
+      els.toneMarker.style.left = (clamp01n(pick.l / 100) * 100).toFixed(2) + '%';
+      els.toneMarker.style.top = (clamp01n(1 - pick.s / 100) * 100).toFixed(2) + '%';
+      els.toneMarker.style.background = ed.color;
+    }
+  }
+
+  /* 글상자 색을 끌고 있는 동안 바로 바꿉니다(레이어를 다시 그리지 않아 매끄럽습니다). */
+  function applyTextColor() {
+    if (!els.layer) return;
+    var node = els.layer.querySelector('.dtxt-item');
+    if (node) node.style.setProperty('--tcol', ed.color);
+  }
+
+  function applyPickerColor() {
+    ed.color = hslToHex(pick.h, pick.s, pick.l);
+    if (ed.tool !== 'pen') {
+      ed.tool = 'pen';
+      if (els.eraser) {
+        els.eraser.classList.remove('is-active');
+        els.eraser.setAttribute('aria-pressed', 'false');
+      }
+    }
+    drawColorPicker();
+    applyTextColor();
+  }
+
+  function pickerPos(el, ev) {
+    var r = el.getBoundingClientRect();
+    return {
+      x: clamp01n(r.width ? (ev.clientX - r.left) / r.width : 0),
+      y: clamp01n(r.height ? (ev.clientY - r.top) / r.height : 0)
+    };
+  }
+
+  /* 위 띠: 색상만 바꿉니다. 아래 띠를 아직 안 만졌으면 선명한 색(채도 100·밝기 50)으로,
+     이미 만졌으면 그 밝기·채도를 그대로 둔 채 색상만 바뀝니다. */
+  function setHueAt(ev) {
+    var p = pickerPos(els.spec, ev);
+    pick.h = Math.min(359.99, p.x * 360);
+    if (!toneTouched) { pick.s = 100; pick.l = 50; }
+    applyPickerColor();
+  }
+
+  /* 아래 띠: 가로 = 밝기, 세로 = 채도(위는 선명하게, 아래는 회색). */
+  function setToneAt(ev) {
+    var p = pickerPos(els.tone, ev);
+    pick.l = lightnessAtX(p.x);
+    pick.s = satAtY(p.y);
+    applyPickerColor();
+  }
+
+  function nudgeHue(delta) {
+    pick.h = ((pick.h + delta) % 360 + 360) % 360;
+    if (!toneTouched) { pick.s = 100; pick.l = 50; }
+    applyPickerColor();
+    saveLastColor(ed.color);
+  }
+
+  function nudgeTone(dl, ds) {
+    pick.l = Math.min(100, Math.max(0, pick.l + dl));
+    pick.s = Math.min(100, Math.max(0, pick.s + ds));
+    applyPickerColor();
+    saveLastColor(ed.color);
+  }
+
+  function drawToolbar() {
+    drawColorPicker();
     if (els.widths) {
       els.widths.innerHTML = WIDTHS.map(function (w) {
         var dot = Math.min(22, 6 + w.w);
@@ -1551,7 +1765,7 @@
   function renderStickers() {
     if (!els.layer) return;
     /* 자판 기록은 스티커보다 아래(z-index 2)에 깔아, 작은 스티커가 글을 덮지 않게 합니다. */
-    var html = (ed.text && ed.text.trim()) ? textItemHTML(ed.text, ed.textPos, false, !!ed.photo) : '';
+    var html = (ed.text && ed.text.trim()) ? textItemHTML(ed.text, ed.textPos, false, !!ed.photo, ed.color) : '';
     html += ed.stickers.map(function (s) {
       /* 그림 스티커는 안쪽 여백이 있어 조금 크게 붙여 이모지와 비슷한 크기로 보이게 합니다. */
       var sc = clampScale(s.scale);
@@ -1667,7 +1881,14 @@
     ed.drag = null;
     ed.resize = null;
     ed.tool = 'pen';
-    ed.color = COLORS[0];
+    /* 글상자가 있는 날은 그 글자 색에서 시작해 글 색이 바뀌지 않게 하고,
+       글상자가 없으면 지난번에 고른 색(없으면 기본 잉크색)에서 시작합니다. */
+    var hasText = !!(e && e.text && String(e.text).trim());
+    ed.color = hasText
+      ? (isHex6(e.textColor) ? e.textColor.toLowerCase() : DEFAULT_INK)
+      : (readLastColor() || DEFAULT_INK);
+    syncPickFromColor(ed.color);
+    toneTouched = ed.color.toLowerCase() !== DEFAULT_INK;
     ed.widthId = 'mid';
     ed.width = 5.5;
     ed.alpha = 1;
@@ -1746,6 +1967,8 @@
     st.entries[date] = {
       date: date,
       text: text,
+      /* 글상자 색 — 고른 색을 '#rrggbb' hex 로 저장해 다시 열어도 그대로입니다. */
+      textColor: ed.color,
       /* 글상자를 옮기고 키운 자리·크기도 함께 저장합니다 — 달력 칸에 1:1로 들어갑니다. */
       textPos: { x: ed.textPos.x, y: ed.textPos.y, scale: clampScale(ed.textPos.scale) },
       drawing: drawing || '',
@@ -1965,6 +2188,11 @@
       canvas: $('diary-canvas'),
       layer: $('diary-layer'),
       colors: $('diary-colors'),
+      chip: $('diary-color-chip'),
+      spec: $('diary-spectrum'),
+      specMarker: $('diary-spectrum-marker'),
+      tone: $('diary-brightness'),
+      toneMarker: $('diary-brightness-marker'),
       widths: $('diary-widths'),
       eraser: $('diary-eraser'),
       undo: $('diary-undo'),
@@ -2111,13 +2339,59 @@
       if (els.stkBtn && els.stkBtn.contains(e.target)) return;
       setStickerPanel(false);
     }, true);
-    if (els.colors) {
-      els.colors.addEventListener('click', function (e) {
-        var b = e.target.closest('[data-color]');
-        if (!b) return;
-        ed.color = b.getAttribute('data-color');
-        ed.tool = 'pen';
-        drawToolbar();
+    /* 색 고르기 — 위 스펙트럼 띠와 아래 밝기·채도 띠.
+       포인터(마우스·터치·S펜)로 누르거나 끌면 그 지점의 색이 바로 펜·글상자 색이 됩니다. */
+    if (els.spec) {
+      els.spec.addEventListener('pointerdown', function (e) {
+        if (typeof e.button === 'number' && e.button !== 0) return;
+        e.preventDefault();
+        try { els.spec.setPointerCapture(e.pointerId); } catch (err) { /* noop */ }
+        colorDrag.kind = 'hue'; colorDrag.id = e.pointerId;
+        setHueAt(e);
+      });
+      els.spec.addEventListener('pointermove', function (e) {
+        if (colorDrag.kind !== 'hue' || colorDrag.id !== e.pointerId) return;
+        e.preventDefault();
+        setHueAt(e);
+      });
+      var endHue = function (e) {
+        if (colorDrag.kind !== 'hue' || (e && colorDrag.id !== e.pointerId)) return;
+        colorDrag.kind = ''; colorDrag.id = null;
+        saveLastColor(ed.color);
+      };
+      els.spec.addEventListener('pointerup', endHue);
+      els.spec.addEventListener('pointercancel', endHue);
+      els.spec.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowLeft') { e.preventDefault(); nudgeHue(-5); }
+        else if (e.key === 'ArrowRight') { e.preventDefault(); nudgeHue(5); }
+      });
+    }
+    if (els.tone) {
+      els.tone.addEventListener('pointerdown', function (e) {
+        if (typeof e.button === 'number' && e.button !== 0) return;
+        e.preventDefault();
+        try { els.tone.setPointerCapture(e.pointerId); } catch (err) { /* noop */ }
+        colorDrag.kind = 'tone'; colorDrag.id = e.pointerId;
+        toneTouched = true;
+        setToneAt(e);
+      });
+      els.tone.addEventListener('pointermove', function (e) {
+        if (colorDrag.kind !== 'tone' || colorDrag.id !== e.pointerId) return;
+        e.preventDefault();
+        setToneAt(e);
+      });
+      var endTone = function (e) {
+        if (colorDrag.kind !== 'tone' || (e && colorDrag.id !== e.pointerId)) return;
+        colorDrag.kind = ''; colorDrag.id = null;
+        saveLastColor(ed.color);
+      };
+      els.tone.addEventListener('pointerup', endTone);
+      els.tone.addEventListener('pointercancel', endTone);
+      els.tone.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowLeft') { e.preventDefault(); toneTouched = true; nudgeTone(-2, 0); }
+        else if (e.key === 'ArrowRight') { e.preventDefault(); toneTouched = true; nudgeTone(2, 0); }
+        else if (e.key === 'ArrowUp') { e.preventDefault(); toneTouched = true; nudgeTone(0, 5); }
+        else if (e.key === 'ArrowDown') { e.preventDefault(); toneTouched = true; nudgeTone(0, -5); }
       });
     }
     if (els.widths) {
@@ -2196,7 +2470,8 @@
         months: st.months.slice(),
         entries: Object.keys(st.entries).length,
         status: st.status,
-        sha: st.sha
+        sha: st.sha,
+        color: ed.color
       };
     }
   };
