@@ -278,6 +278,9 @@
     resize: null,
     selected: null,
     text: '',             /* 자판 기록 — 보드 위 글상자의 글 */
+    /* 자판 글상자의 고정 글자색 — 새 글상자를 만들 때 그때 고른 색으로 한 번 정해집니다.
+       색 선택기의 현재 색(ed.color)과 따로 두어, 나중에 색을 골라도 이미 있는 글씨 색은 그대로입니다. */
+    textColor: '',
     textPos: { x: TEXT_DEFAULT.x, y: TEXT_DEFAULT.y, scale: TEXT_DEFAULT.scale }
   };
 
@@ -1191,6 +1194,11 @@
     return { id: TEXT_ID, x: ed.textPos.x, y: ed.textPos.y, scale: clampScale(ed.textPos.scale) };
   }
 
+  /* 글상자의 고정 글자색 — 값이 없으면 예전 기록의 기본 잉크색(#3b3532) 그대로입니다. */
+  function fixedTextColor() {
+    return isHex6(ed.textColor) ? ed.textColor.toLowerCase() : DEFAULT_INK;
+  }
+
   /* 스티커든 글상자든 같은 방식으로 다루기 위한 하나의 문 — id로 자리·크기를 꺼냅니다. */
   function itemInfo(id) {
     return id === TEXT_ID ? textItemInfo() : findSticker(id);
@@ -1617,13 +1625,9 @@
     }
   }
 
-  /* 글상자 색을 끌고 있는 동안 바로 바꿉니다(레이어를 다시 그리지 않아 매끄럽습니다). */
-  function applyTextColor() {
-    if (!els.layer) return;
-    var node = els.layer.querySelector('.dtxt-item');
-    if (node) node.style.setProperty('--tcol', ed.color);
-  }
-
+  /* 색 선택기가 바꾸는 것은 펜 획 색(ed.color)과 **앞으로 새로 만들 글상자**의 색뿐입니다.
+     이미 보드에 있는 글상자의 글자색(--tcol)은 만들 때 정해진 ed.textColor 에 고정되어 있어,
+     글을 써 둔 날에 다른 색을 골라도 그 글씨 색은 함께 바뀌지 않습니다. */
   function applyPickerColor() {
     ed.color = hslToHex(pick.h, pick.s, pick.l);
     if (ed.tool !== 'pen') {
@@ -1634,7 +1638,6 @@
       }
     }
     drawColorPicker();
-    applyTextColor();
   }
 
   function pickerPos(el, ev) {
@@ -1765,7 +1768,7 @@
   function renderStickers() {
     if (!els.layer) return;
     /* 자판 기록은 스티커보다 아래(z-index 2)에 깔아, 작은 스티커가 글을 덮지 않게 합니다. */
-    var html = (ed.text && ed.text.trim()) ? textItemHTML(ed.text, ed.textPos, false, !!ed.photo, ed.color) : '';
+    var html = (ed.text && ed.text.trim()) ? textItemHTML(ed.text, ed.textPos, false, !!ed.photo, fixedTextColor()) : '';
     html += ed.stickers.map(function (s) {
       /* 그림 스티커는 안쪽 여백이 있어 조금 크게 붙여 이모지와 비슷한 크기로 보이게 합니다. */
       var sc = clampScale(s.scale);
@@ -1881,12 +1884,13 @@
     ed.drag = null;
     ed.resize = null;
     ed.tool = 'pen';
-    /* 글상자가 있는 날은 그 글자 색에서 시작해 글 색이 바뀌지 않게 하고,
-       글상자가 없으면 지난번에 고른 색(없으면 기본 잉크색)에서 시작합니다. */
+    /* 글상자 색은 만들 때 정해진 그 색(textColor, 없으면 기본 잉크색)으로 고정합니다.
+       글상자가 있는 날은 색 선택기도 그 글자 색에서 시작하고, 없는 날은 지난번에 고른 색(없으면 기본 잉크색)에서 시작합니다. */
     var hasText = !!(e && e.text && String(e.text).trim());
-    ed.color = hasText
+    ed.textColor = hasText
       ? (isHex6(e.textColor) ? e.textColor.toLowerCase() : DEFAULT_INK)
-      : (readLastColor() || DEFAULT_INK);
+      : '';
+    ed.color = hasText ? ed.textColor : (readLastColor() || DEFAULT_INK);
     syncPickFromColor(ed.color);
     toneTouched = ed.color.toLowerCase() !== DEFAULT_INK;
     ed.widthId = 'mid';
@@ -1936,6 +1940,7 @@
     ed.date = '';
     ed.stickers = [];
     ed.text = '';
+    ed.textColor = '';
     ed.textPos = { x: TEXT_DEFAULT.x, y: TEXT_DEFAULT.y, scale: TEXT_DEFAULT.scale };
     ed.photo = '';
     ed.photoBusy = false;
@@ -1967,8 +1972,9 @@
     st.entries[date] = {
       date: date,
       text: text,
-      /* 글상자 색 — 고른 색을 '#rrggbb' hex 로 저장해 다시 열어도 그대로입니다. */
-      textColor: ed.color,
+      /* 글상자 색 — 새 글상자를 만들 때 고른 색을 '#rrggbb' hex 로 고정해 저장합니다.
+         글을 한 글자도 안 썼으면 색도 없습니다. */
+      textColor: text ? fixedTextColor() : '',
       /* 글상자를 옮기고 키운 자리·크기도 함께 저장합니다 — 달력 칸에 1:1로 들어갑니다. */
       textPos: { x: ed.textPos.x, y: ed.textPos.y, scale: clampScale(ed.textPos.scale) },
       drawing: drawing || '',
@@ -2252,6 +2258,7 @@
           if (did === TEXT_ID) {
             if (els.text) els.text.value = '';
             ed.text = '';
+            ed.textColor = '';
             ed.dirty = true;
             ed.selected = null;
             renderStickers();
@@ -2303,7 +2310,13 @@
     /* 자판 기록 — 입력하는 대로 보드 위 글상자에 바로 나타납니다. */
     if (els.text) {
       els.text.addEventListener('input', function () {
+        var had = !!(ed.text && ed.text.trim());
         ed.text = els.text.value;
+        var has = !!ed.text.trim();
+        /* 빈 자리에 처음 글을 치면 그때 고른 색으로 새 글상자가 만들어집니다.
+           이미 있던 글상자의 글은 이어 쓰거나 고쳐 써도 처음 만든 색 그대로입니다. */
+        if (!had && has) ed.textColor = ed.color;
+        else if (had && !has) ed.textColor = '';
         ed.dirty = true;
         renderStickers();
       });
@@ -2471,7 +2484,8 @@
         entries: Object.keys(st.entries).length,
         status: st.status,
         sha: st.sha,
-        color: ed.color
+        color: ed.color,
+        textColor: ed.textColor
       };
     }
   };
