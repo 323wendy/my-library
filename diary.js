@@ -265,6 +265,11 @@
     stickers: [],
     photo: '',            /* 배경 사진(data URL) — 보드·달력 칸 모두 맨 아래에 깔립니다. */
     photoBusy: false,
+    /* 밑그림(따라 그리기) — 불러온 그림을 보드 캔버스 아래에 연하게 깔아 보기만 합니다.
+       메모리 전용(ObjectURL)이라 저장·동기화 객체에 넣지 않고 ed.dirty 도 건드리지 않습니다. */
+    traceUrl: '',
+    traceOpacity: 30,     /* 연하기(%) 10~100 */
+    traceHidden: false,   /* 보이기/숨기기 토글 */
     tool: 'pen',          /* pen | eraser */
     color: DEFAULT_INK,
     widthId: 'mid',
@@ -1591,6 +1596,72 @@
     });
   }
 
+  /* ---------------- 밑그림(따라 그리기) ----------------
+     고른 그림을 원본 비율 그대로(object-fit: contain) 보드에 연하게 깔아 그 위에 따라 그립니다.
+     ObjectURL 은 메모리에만 있어 저장·동기화되지 않고, 에디터를 닫으면 바로 풀어 줍니다.
+     · 지우개·그림 전체 지우기는 캔버스만 지우므로 밑그림은 그대로 남습니다.
+     · 사진 지우기(clearPhoto)는 ed.photo 만 지우므로 밑그림과 서로 간섭하지 않습니다. */
+
+  function renderTrace() {
+    var img = els.boardTrace;
+    var has = !!ed.traceUrl;
+    var pct = Math.min(100, Math.max(0, Number(ed.traceOpacity) || 0));
+    if (img) {
+      if (has) {
+        if (img.getAttribute('src') !== ed.traceUrl) img.src = ed.traceUrl;
+        img.hidden = !!ed.traceHidden;
+        img.style.opacity = (pct / 100).toFixed(2);
+      } else {
+        img.removeAttribute('src');
+        img.hidden = true;
+        img.style.opacity = '';
+      }
+    }
+    if (els.traceBar) els.traceBar.hidden = !has;
+    if (els.traceBtn) els.traceBtn.classList.toggle('has-trace', has);
+    if (els.traceOpacity) els.traceOpacity.value = String(pct);
+    if (els.tracePct) els.tracePct.textContent = Math.round(pct) + '%';
+    if (els.traceToggle) {
+      els.traceToggle.textContent = ed.traceHidden ? '보이기' : '숨기기';
+      els.traceToggle.setAttribute('aria-pressed', ed.traceHidden ? 'false' : 'true');
+    }
+  }
+
+  function clearTrace() {
+    if (ed.traceUrl) {
+      try { root.URL.revokeObjectURL(ed.traceUrl); } catch (e) { /* noop */ }
+    }
+    ed.traceUrl = '';
+    ed.traceOpacity = 30;
+    ed.traceHidden = false;
+    renderTrace();
+  }
+
+  function onTraceFile(file) {
+    if (!file) return;
+    if (file.type && !/^image\//.test(file.type)) {
+      toast('그림 파일만 밑그림으로 넣을 수 있어요.');
+      return;
+    }
+    var url = root.URL.createObjectURL(file);
+    var probe = new Image();
+    probe.onload = function () {
+      var prev = ed.traceUrl;
+      ed.traceUrl = url;
+      ed.traceHidden = false;
+      renderTrace();
+      if (prev && prev !== url) {
+        try { root.URL.revokeObjectURL(prev); } catch (e) { /* noop */ }
+      }
+      toast('밑그림을 깔았어요. 연하게 보이는 그림 위에 따라 그려 보세요.');
+    };
+    probe.onerror = function () {
+      try { root.URL.revokeObjectURL(url); } catch (e) { /* noop */ }
+      toast('밑그림을 읽지 못했어요. 다른 그림으로 해 보세요.');
+    };
+    probe.src = url;
+  }
+
   /* 색 고르기 띠의 모습(현재 색 점·핸들·그라데이션)을 지금 색에 맞춥니다.
      띠를 끌 때마다 불리므로 DOM을 새로 그리지 않고 스타일만 바꿉니다. */
   function drawColorPicker() {
@@ -1874,6 +1945,7 @@
 
   function openEditor(date) {
     if (!els.modal) return;
+    clearTrace();
     var e = entryOf(date);
     var p = date.split('-');
     ed.date = date;
@@ -1944,6 +2016,7 @@
     ed.textPos = { x: TEXT_DEFAULT.x, y: TEXT_DEFAULT.y, scale: TEXT_DEFAULT.scale };
     ed.photo = '';
     ed.photoBusy = false;
+    clearTrace();
     ed.undo = [];
     ed.drawing = false;
   }
@@ -2188,9 +2261,17 @@
       board: $('diary-board'),
       boardNum: $('diary-board-num'),
       boardPhoto: $('diary-photo'),
+      boardTrace: $('diary-trace'),
       photoBtn: $('diary-photo-btn'),
       photoInput: $('diary-photo-input'),
       photoClear: $('diary-photo-clear'),
+      traceBtn: $('diary-trace-btn'),
+      traceInput: $('diary-trace-input'),
+      traceBar: $('diary-trace-bar'),
+      traceOpacity: $('diary-trace-opacity'),
+      tracePct: $('diary-trace-pct'),
+      traceToggle: $('diary-trace-toggle'),
+      traceClear: $('diary-trace-clear'),
       canvas: $('diary-canvas'),
       layer: $('diary-layer'),
       colors: $('diary-colors'),
@@ -2335,6 +2416,34 @@
         ed.dirty = true;
         renderPhoto();
         toast('배경 사진을 지웠어요. 저장을 눌러야 반영돼요.');
+      });
+    }
+    if (els.traceBtn && els.traceInput) {
+      els.traceBtn.addEventListener('click', function () { els.traceInput.click(); });
+      els.traceInput.addEventListener('change', function () {
+        var f = els.traceInput.files && els.traceInput.files[0];
+        els.traceInput.value = '';
+        if (f) onTraceFile(f);
+      });
+    }
+    if (els.traceOpacity) {
+      els.traceOpacity.addEventListener('input', function () {
+        ed.traceOpacity = Math.min(100, Math.max(0, Number(els.traceOpacity.value) || 0));
+        renderTrace();
+      });
+    }
+    if (els.traceToggle) {
+      els.traceToggle.addEventListener('click', function () {
+        if (!ed.traceUrl) return;
+        ed.traceHidden = !ed.traceHidden;
+        renderTrace();
+      });
+    }
+    if (els.traceClear) {
+      els.traceClear.addEventListener('click', function () {
+        if (!ed.traceUrl) return;
+        clearTrace();
+        toast('밑그림을 지웠어요. 그린 선은 그대로 있어요.');
       });
     }
     if (els.stkGrid) {
@@ -2485,7 +2594,8 @@
         status: st.status,
         sha: st.sha,
         color: ed.color,
-        textColor: ed.textColor
+        textColor: ed.textColor,
+        trace: { on: !!ed.traceUrl, opacity: ed.traceOpacity, hidden: ed.traceHidden }
       };
     }
   };
