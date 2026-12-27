@@ -2350,6 +2350,9 @@ body.is-locked .app { display: none !important; }
   height: 100%;
   object-fit: contain;
   object-position: center;
+  /* 위치·크기 조절 — translate·scale 기준은 밑그림 한가운데입니다(translate % 는 보드와 같은 밑그림 요소 크기 기준). */
+  transform-origin: center center;
+  will-change: transform;
   pointer-events: none;
   user-select: none;
   -webkit-user-select: none;
@@ -2357,6 +2360,57 @@ body.is-locked .app { display: none !important; }
   background: transparent;
 }
 .dtrace[hidden] { display: none; }
+
+/* 밑그림 옮기기·키우기 모드 — 보드 전체를 덮는 투명 레이어가 터치·마우스를 받고,
+   보드에는 은은한 점선 하이라이트와 위쪽 안내 배지가 뜽니다.
+   고정(그리기) 모드에서는 hidden 이라 캔버스로 입력이 그대로 갑니다. */
+.dtrace-handle {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: block;
+  background: transparent;
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.dtrace-handle:active { cursor: grabbing; }
+.dtrace-handle[hidden] { display: none; }
+.dtrace-badge {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  z-index: 4;
+  transform: translateX(-50%);
+  max-width: calc(100% - 16px);
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: rgba(59, 53, 50, .78);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -.2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-shadow: 0 2px 6px rgba(59, 53, 50, .18);
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.dtrace-badge[hidden] { display: none; }
+.diary-board.is-tracing-move::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border: 2px dashed rgba(143, 169, 139, .95);
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 2px rgba(143, 169, 139, .16);
+  pointer-events: none;
+}
 
 /* 손글씨 그림 — 보드와 같은 비율로 꽉 채워 스티커의 상대 위치가 어긋나지 않습니다. */
 .dcard .ddraw {
@@ -2473,7 +2527,13 @@ body.is-locked .app { display: none !important; }
    ============================================================ */
 
 .diary-head { padding-bottom: 2px; }
-.diary-sheet { background: #fffcf9; }
+.diary-sheet {
+  /* 확대 편집 모달은 .app 밖이라 탭 포인트 색(연두)을 모달 안에도 물려줍니다 — 밑그림 컨트롤 바 등이 이 색을 씁니다. */
+  --accent: #8fa98b;
+  --accent-ink: #5c7757;
+  --accent-soft: #e9f1e6;
+  background: #fffcf9;
+}
 
 .diary-tools { flex: none; padding: 0 16px 6px; }
 /* 색 고르기 — 스펙트럼 띠(위) + 밝기·채도 띠(아래), 왼쪽에 지금 고른 색 점 하나만.
@@ -2762,21 +2822,30 @@ body.is-locked .app { display: none !important; }
   color: var(--accent-ink);
 }
 
-/* 밑그림 컨트롤 바 — 밑그림을 불러온 동안에만 보입니다(연하기·보이기/숨기기·지우기). */
+/* 밑그림 컨트롤 바 — 밑그림을 불러온 동안에만 보입니다.
+   1줄 연하기·숨기기 / 2줄 크기·위치/크기(↔고정) / 3줄 원래대로·밑그림 지우기. */
 .diary-tracebar {
   display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 6px 8px;
+  flex-direction: column;
+  gap: 6px;
   margin-top: 8px;
-  padding: 7px 10px;
+  padding: 8px 10px;
   border: 1px solid var(--line);
   border-radius: 13px;
   background: #fff;
   box-shadow: 0 2px 10px rgba(120, 96, 84, .07);
 }
 .diary-tracebar[hidden] { display: none; }
+.dtrace-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  min-width: 0;
+}
 .dtrace-lab {
+  flex: none;
+  min-width: 34px;
   font-size: 11.5px;
   font-weight: 700;
   letter-spacing: -.2px;
@@ -2792,6 +2861,7 @@ body.is-locked .app { display: none !important; }
   accent-color: var(--accent);
 }
 .dtrace-pct {
+  flex: none;
   min-width: 34px;
   font-size: 11.5px;
   font-weight: 800;
@@ -2800,6 +2870,8 @@ body.is-locked .app { display: none !important; }
   font-variant-numeric: tabular-nums;
 }
 .dtrace-toggle,
+.dtrace-lock,
+.dtrace-reset,
 .dtrace-clear {
   display: inline-flex;
   align-items: center;
@@ -2814,16 +2886,28 @@ body.is-locked .app { display: none !important; }
   font-weight: 700;
   letter-spacing: -.2px;
   white-space: nowrap;
-  transition: background .15s ease, border-color .15s ease, transform .12s ease;
+  transition: background .15s ease, border-color .15s ease, color .15s ease, transform .12s ease;
 }
 .dtrace-toggle[aria-pressed="true"] {
   border-color: var(--accent);
   background: var(--accent-soft);
   color: var(--accent-ink);
 }
+/* 위치·크기 조절 모드(🔒 고정 버튼) — 켜져 있을 때 눈에 띄게 강조합니다. */
+.dtrace-lock { margin-left: auto; }
+.dtrace-lock[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 0 2px 6px rgba(143, 169, 139, .35);
+}
 .dtrace-toggle:active,
+.dtrace-lock:active,
+.dtrace-reset:active,
 .dtrace-clear:active { transform: scale(.96); }
+.dtrace-reset { color: #7d6f67; }
 .dtrace-clear { color: #9a8478; margin-left: auto; }
+.dtrace-actions { justify-content: space-between; }
 
 .diary-sticker-panel {
   margin-top: 8px;

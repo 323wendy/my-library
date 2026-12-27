@@ -15,7 +15,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<link rel="stylesheet" href="styles.css?v=43">
+<link rel="stylesheet" href="styles.css?v=44">
 <link rel="stylesheet" href="english.css?v=42">
 <link rel="stylesheet" href="stocks.css?v=39">
 </head>
@@ -1438,6 +1438,8 @@
         <img class="dtrace" id="diary-trace" alt="" hidden>
         <canvas id="diary-canvas" width="800" height="560"></canvas>
         <div class="diary-layer" id="diary-layer"></div>
+        <div class="dtrace-handle" id="diary-trace-handle" hidden></div>
+        <div class="dtrace-badge" id="diary-trace-badge" hidden>끌어서 이동 · 두 손가락 확대/축소</div>
         <span class="dnum dnum-board" id="diary-board-num" aria-hidden="true"></span>
       </div>
       <div class="diary-stkbar">
@@ -1449,11 +1451,22 @@
         <input type="file" id="diary-trace-input" accept="image/*" hidden>
       </div>
       <div class="diary-tracebar" id="diary-trace-bar" hidden>
-        <label class="dtrace-lab" for="diary-trace-opacity">연하기</label>
-        <input type="range" class="dtrace-range" id="diary-trace-opacity" min="10" max="100" step="5" value="30" aria-label="밑그림 연하기">
-        <span class="dtrace-pct" id="diary-trace-pct">30%</span>
-        <button type="button" class="dtrace-toggle" id="diary-trace-toggle" aria-pressed="true" title="밑그림 보이기·숨기기">숨기기</button>
-        <button type="button" class="dtrace-clear" id="diary-trace-clear">밑그림 지우기</button>
+        <div class="dtrace-row">
+          <label class="dtrace-lab" for="diary-trace-opacity">연하기</label>
+          <input type="range" class="dtrace-range" id="diary-trace-opacity" min="10" max="100" step="5" value="30" aria-label="밑그림 연하기">
+          <span class="dtrace-pct" id="diary-trace-pct">30%</span>
+          <button type="button" class="dtrace-toggle" id="diary-trace-toggle" aria-pressed="true" title="밑그림 보이기·숨기기">숨기기</button>
+        </div>
+        <div class="dtrace-row">
+          <label class="dtrace-lab" for="diary-trace-scale">크기</label>
+          <input type="range" class="dtrace-range" id="diary-trace-scale" min="30" max="300" step="5" value="100" aria-label="밑그림 크기">
+          <span class="dtrace-pct" id="diary-trace-scale-pct">100%</span>
+          <button type="button" class="dtrace-lock" id="diary-trace-lock" aria-pressed="false" title="밑그림을 끌어서 옮기거나 크기 바꾸기">✋ 위치/크기</button>
+        </div>
+        <div class="dtrace-row dtrace-actions">
+          <button type="button" class="dtrace-reset" id="diary-trace-reset">원래대로</button>
+          <button type="button" class="dtrace-clear" id="diary-trace-clear">밑그림 지우기</button>
+        </div>
       </div>
       <div class="diary-sticker-panel" id="diary-sticker-panel" hidden>
         <div class="dstk-tools">
@@ -1480,7 +1493,7 @@
 <script src="vault.js?v=39"></script>
 <script src="sync.js?v=39"></script>
 <script src="secret.js?v=39"></script>
-<script src="diary.js?v=48"></script>
+<script src="diary.js?v=49"></script>
 <script src="english.js?v=42"></script>
 <script src="stocks-core.js?v=39"></script>
 <script src="stocks-quotes.js?v=39"></script>

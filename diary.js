@@ -270,6 +270,13 @@
     traceUrl: '',
     traceOpacity: 30,     /* 연하기(%) 10~100 */
     traceHidden: false,   /* 보이기/숨기기 토글 */
+    /* 밑그림 위치·크기 — 보드 크기 대비 이동(traceX·traceY %, 보드 기준이라 화면이 커지거나 작아져도 비율 유지)
+       와 배율(traceScale 0.3~3.0). traceUnlocked: false = 고정(바로 그리기), true = 위치·크기 조절 모드.
+       모두 메모리 전용이라 저장·동기화 객체에 넣지 않고 ed.dirty 도 건드리지 않습니다. */
+    traceX: 0,
+    traceY: 0,
+    traceScale: 1,
+    traceUnlocked: false,
     tool: 'pen',          /* pen | eraser */
     color: DEFAULT_INK,
     widthId: 'mid',
@@ -1602,21 +1609,67 @@
      · 지우개·그림 전체 지우기는 캔버스만 지우므로 밑그림은 그대로 남습니다.
      · 사진 지우기(clearPhoto)는 ed.photo 만 지우므로 밑그림과 서로 간섭하지 않습니다. */
 
+  var TRACE_SCALE_MIN = 0.3;
+  var TRACE_SCALE_MAX = 3.0;
+  var TRACE_SHIFT_MAX = 100;   /* 보드 크기 대비 % — 화면 밖으로 완전히 사라지지 않게 ±100% 안에서만 */
+  var tracePointers = {};      /* 지금 닿고 있는 손가락·포인터: pointerId → { id, x, y } */
+  var traceGesture = null;     /* 끌기·핀치 시작 기준값 */
+
+  function clampTraceScale(v) {
+    v = Number(v);
+    if (!isFinite(v)) v = 1;
+    return Math.min(TRACE_SCALE_MAX, Math.max(TRACE_SCALE_MIN, v));
+  }
+
+  function clampTraceShift(v) {
+    v = Number(v);
+    if (!isFinite(v)) v = 0;
+    return Math.min(TRACE_SHIFT_MAX, Math.max(-TRACE_SHIFT_MAX, v));
+  }
+
+  function resetTracePointers() {
+    tracePointers = {};
+    traceGesture = null;
+  }
+
+  function resetTraceTransform() {
+    ed.traceX = 0;
+    ed.traceY = 0;
+    ed.traceScale = 1;
+    ed.traceUnlocked = false;
+    resetTracePointers();
+  }
+
   function renderTrace() {
     var img = els.boardTrace;
     var has = !!ed.traceUrl;
     var pct = Math.min(100, Math.max(0, Number(ed.traceOpacity) || 0));
+    var sc = clampTraceScale(ed.traceScale);
+    var tx = clampTraceShift(ed.traceX);
+    var ty = clampTraceShift(ed.traceY);
+    ed.traceScale = sc;
+    ed.traceX = tx;
+    ed.traceY = ty;
+    var scPct = Math.round(sc * 100);
+    /* 위치·크기 조절 모드이며 밑그림이 보일 때만 이동 레이어와 안내 배지를 켭니다. */
+    var moving = has && !!ed.traceUnlocked && !ed.traceHidden;
     if (img) {
       if (has) {
         if (img.getAttribute('src') !== ed.traceUrl) img.src = ed.traceUrl;
         img.hidden = !!ed.traceHidden;
         img.style.opacity = (pct / 100).toFixed(2);
+        /* transform-origin: center center — translate % 는 밑그림 요소(보드와 같은 크기) 기준입니다. */
+        img.style.transform = 'translate(' + tx.toFixed(2) + '%, ' + ty.toFixed(2) + '%) scale(' + sc.toFixed(3) + ')';
       } else {
         img.removeAttribute('src');
         img.hidden = true;
         img.style.opacity = '';
+        img.style.transform = '';
       }
     }
+    if (els.board) els.board.classList.toggle('is-tracing-move', moving);
+    if (els.traceHandle) els.traceHandle.hidden = !moving;
+    if (els.traceBadge) els.traceBadge.hidden = !moving;
     if (els.traceBar) els.traceBar.hidden = !has;
     if (els.traceBtn) els.traceBtn.classList.toggle('has-trace', has);
     if (els.traceOpacity) els.traceOpacity.value = String(pct);
@@ -1624,6 +1677,13 @@
     if (els.traceToggle) {
       els.traceToggle.textContent = ed.traceHidden ? '보이기' : '숨기기';
       els.traceToggle.setAttribute('aria-pressed', ed.traceHidden ? 'false' : 'true');
+    }
+    if (els.traceScale) els.traceScale.value = String(scPct);
+    if (els.traceScalePct) els.traceScalePct.textContent = scPct + '%';
+    if (els.traceLock) {
+      els.traceLock.textContent = ed.traceUnlocked ? '🔒 고정' : '✋ 위치/크기';
+      els.traceLock.setAttribute('aria-pressed', ed.traceUnlocked ? 'true' : 'false');
+      els.traceLock.title = ed.traceUnlocked ? '밑그림 위치·크기 고정하고 그리기' : '밑그림을 끌어서 옮기거나 크기 바꾸기';
     }
   }
 
@@ -1634,6 +1694,7 @@
     ed.traceUrl = '';
     ed.traceOpacity = 30;
     ed.traceHidden = false;
+    resetTraceTransform();
     renderTrace();
   }
 
@@ -1649,6 +1710,7 @@
       var prev = ed.traceUrl;
       ed.traceUrl = url;
       ed.traceHidden = false;
+      resetTraceTransform();
       renderTrace();
       if (prev && prev !== url) {
         try { root.URL.revokeObjectURL(prev); } catch (e) { /* noop */ }
@@ -1660,6 +1722,95 @@
       toast('밑그림을 읽지 못했어요. 다른 그림으로 해 보세요.');
     };
     probe.src = url;
+  }
+
+  /* ---------------- 밑그림 위치·크기 제스처 ----------------
+     traceUnlocked === true 일 때만 보드 전체를 덮는 #diary-trace-handle 이 입력을 받습니다.
+     · 1포인터 끌기: 보드 크기 대비 % 로 traceX·traceY 이동
+     · 2포인터 핀치: 두 손가락 거리 비율로 traceScale, 가운데 점의 이동을 위치에 반영
+     · 마우스 휠: 크기를 5%씩 조금씩 바꿉니다(데스크톱 보조). */
+
+  function tracePointerList() {
+    var out = [];
+    for (var k in tracePointers) {
+      if (Object.prototype.hasOwnProperty.call(tracePointers, k)) out.push(tracePointers[k]);
+    }
+    return out;
+  }
+
+  /* 지금 닿아 있는 포인터(1개=끌기, 2개=핀치)를 기준으로 제스처 시작값을 다시 잡습니다. */
+  function traceBaseFromPointers() {
+    var list = tracePointerList();
+    if (!list.length) { traceGesture = null; return; }
+    if (list.length === 1) {
+      traceGesture = { mode: 'drag', pid: list[0].id, sx: list[0].x, sy: list[0].y, x0: ed.traceX, y0: ed.traceY };
+    } else {
+      var a = list[0], c = list[1];
+      var dx = c.x - a.x, dy = c.y - a.y;
+      traceGesture = {
+        mode: 'pinch', idA: a.id, idB: c.id,
+        d0: Math.max(1, Math.sqrt(dx * dx + dy * dy)),
+        mx: (a.x + c.x) / 2, my: (a.y + c.y) / 2,
+        s0: ed.traceScale, x0: ed.traceX, y0: ed.traceY
+      };
+    }
+  }
+
+  function onTraceHandleDown(e) {
+    if (!ed.traceUrl || !ed.traceUnlocked || ed.traceHidden) return;
+    if (e.pointerType === 'mouse' && typeof e.button === 'number' && e.button !== 0) return;
+    var h = els.traceHandle;
+    if (h && h.setPointerCapture) {
+      try { h.setPointerCapture(e.pointerId); } catch (err) { /* noop */ }
+    }
+    tracePointers[e.pointerId] = { id: e.pointerId, x: e.clientX, y: e.clientY };
+    traceBaseFromPointers();
+    e.preventDefault();
+  }
+
+  function onTraceHandleMove(e) {
+    if (!traceGesture || !tracePointers[e.pointerId]) return;
+    tracePointers[e.pointerId].x = e.clientX;
+    tracePointers[e.pointerId].y = e.clientY;
+    var b = els.board ? els.board.getBoundingClientRect() : null;
+    if (!b || !b.width || !b.height) return;
+    var g = traceGesture;
+    if (g.mode === 'drag') {
+      if (e.pointerId !== g.pid) return;
+      ed.traceX = clampTraceShift(g.x0 + (e.clientX - g.sx) / b.width * 100);
+      ed.traceY = clampTraceShift(g.y0 + (e.clientY - g.sy) / b.height * 100);
+    } else {
+      var a = tracePointers[g.idA], c = tracePointers[g.idB];
+      if (!a || !c) return;
+      var dx = c.x - a.x, dy = c.y - a.y;
+      var d = Math.sqrt(dx * dx + dy * dy);
+      ed.traceScale = clampTraceScale(g.s0 * (d / g.d0));
+      var mx = (a.x + c.x) / 2, my = (a.y + c.y) / 2;
+      ed.traceX = clampTraceShift(g.x0 + (mx - g.mx) / b.width * 100);
+      ed.traceY = clampTraceShift(g.y0 + (my - g.my) / b.height * 100);
+    }
+    renderTrace();
+    e.preventDefault();
+  }
+
+  function onTraceHandleUp(e) {
+    if (!tracePointers[e.pointerId]) return;
+    delete tracePointers[e.pointerId];
+    /* 한 손가락이 남으면 그 손가락의 지금 자리에서 끌기를 이어 갑니다. */
+    traceBaseFromPointers();
+    var h = els.traceHandle;
+    try {
+      if (h && h.hasPointerCapture && h.hasPointerCapture(e.pointerId)) h.releasePointerCapture(e.pointerId);
+    } catch (err) { /* noop */ }
+  }
+
+  function onTraceWheel(e) {
+    if (!ed.traceUrl || !ed.traceUnlocked || ed.traceHidden) return;
+    e.preventDefault();
+    /* 한 번 넘길 때 5%씩(슬라이더 step 과 같게) — 트랙패드 관성으로 확 뛰지 않게 합니다. */
+    var step = e.deltaY < 0 ? 0.05 : -0.05;
+    ed.traceScale = clampTraceScale(Math.round((ed.traceScale + step) * 100) / 100);
+    renderTrace();
   }
 
   /* 색 고르기 띠의 모습(현재 색 점·핸들·그라데이션)을 지금 색에 맞춥니다.
@@ -2067,6 +2218,8 @@
   /* ---------------- 캔버스 이벤트 ---------------- */
 
   function onPointerDown(e) {
+    /* 밑그림 위치·크기 조절 중에는 캔버스에 선이 그려지지 않게 막습니다(핸들이 위에서 입력을 받고 있음). */
+    if (ed.traceUnlocked && ed.traceUrl && !ed.traceHidden) return;
     pushUndo();
     /* 그림을 그리기 시작하면 스티커 선택을 풀어 크기 버튼이 보드 위에 남지 않게 합니다. */
     if (ed.selected) { ed.selected = null; renderStickers(); }
@@ -2271,6 +2424,12 @@
       traceOpacity: $('diary-trace-opacity'),
       tracePct: $('diary-trace-pct'),
       traceToggle: $('diary-trace-toggle'),
+      traceScale: $('diary-trace-scale'),
+      traceScalePct: $('diary-trace-scale-pct'),
+      traceLock: $('diary-trace-lock'),
+      traceReset: $('diary-trace-reset'),
+      traceHandle: $('diary-trace-handle'),
+      traceBadge: $('diary-trace-badge'),
       traceClear: $('diary-trace-clear'),
       canvas: $('diary-canvas'),
       layer: $('diary-layer'),
@@ -2436,8 +2595,46 @@
       els.traceToggle.addEventListener('click', function () {
         if (!ed.traceUrl) return;
         ed.traceHidden = !ed.traceHidden;
+        /* 숨긴 채로는 옮기거나 키울 수 없으니 숨길 때는 위치·크기 조절 모드도 끕니다. */
+        if (ed.traceHidden) { ed.traceUnlocked = false; resetTracePointers(); }
         renderTrace();
       });
+    }
+    if (els.traceScale) {
+      els.traceScale.addEventListener('input', function () {
+        ed.traceScale = clampTraceScale((Number(els.traceScale.value) || 100) / 100);
+        renderTrace();
+      });
+    }
+    if (els.traceLock) {
+      els.traceLock.addEventListener('click', function () {
+        if (!ed.traceUrl) return;
+        ed.traceUnlocked = !ed.traceUnlocked;
+        /* 숨김 상태에서 위치/크기를 누르면 자동으로 다시 보이게 합니다. */
+        if (ed.traceHidden) ed.traceHidden = false;
+        resetTracePointers();
+        renderTrace();
+        if (ed.traceUnlocked) toast('밑그림을 끌어서 옮기고, 두 손가락(마우스 휠)으로 크기를 바꿔 보세요. 다 되면 🔒 고정을 누르세요.');
+      });
+    }
+    if (els.traceReset) {
+      els.traceReset.addEventListener('click', function () {
+        if (!ed.traceUrl) return;
+        ed.traceX = 0;
+        ed.traceY = 0;
+        ed.traceScale = 1;
+        traceBaseFromPointers();
+        renderTrace();
+        toast('밑그림을 원래 자리·크기로 되돌렸어요.');
+      });
+    }
+    if (els.traceHandle) {
+      els.traceHandle.addEventListener('pointerdown', onTraceHandleDown);
+      els.traceHandle.addEventListener('pointermove', onTraceHandleMove);
+      els.traceHandle.addEventListener('pointerup', onTraceHandleUp);
+      els.traceHandle.addEventListener('pointercancel', onTraceHandleUp);
+      els.traceHandle.addEventListener('wheel', onTraceWheel, { passive: false });
+      els.traceHandle.addEventListener('contextmenu', function (e) { e.preventDefault(); });
     }
     if (els.traceClear) {
       els.traceClear.addEventListener('click', function () {
@@ -2595,7 +2792,10 @@
         sha: st.sha,
         color: ed.color,
         textColor: ed.textColor,
-        trace: { on: !!ed.traceUrl, opacity: ed.traceOpacity, hidden: ed.traceHidden }
+        trace: {
+          on: !!ed.traceUrl, opacity: ed.traceOpacity, hidden: ed.traceHidden,
+          x: ed.traceX, y: ed.traceY, scale: ed.traceScale, unlocked: ed.traceUnlocked
+        }
       };
     }
   };
