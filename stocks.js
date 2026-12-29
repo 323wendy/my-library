@@ -598,6 +598,36 @@
     return (d.getMonth() + 1) + '/' + d.getDate() + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
   }
 
+  /* ---------------- 네이버 증권 차트(fchart) 링크 ---------------- */
+
+  /* 해외 종목·ETF는 네이버 reutersCode(거래소 접미사 포함)로 차트 주소가 열립니다.
+     접미사는 종목마다 달라(예: QLD·SPY·VOO·GLD·O·KO는 접미사 없음, BRK.B는 BRKb)
+     실제 fchart 페이지가 열리는 값을 하나씩 확인해 적었습니다. */
+  var NAVER_US_CODE = {
+    SOXL: 'SOXL.K', TQQQ: 'TQQQ.O', QQQ: 'QQQ.O', SCHD: 'SCHD.K', JEPQ: 'JEPQ.O',
+    GOOGL: 'GOOGL.O', MSFT: 'MSFT.O', AMZN: 'AMZN.O', NVDA: 'NVDA.O', AVGO: 'AVGO.O',
+    IEF: 'IEF.O', USMV: 'USMV.K', SGOV: 'SGOV.K', VOO: 'VOO', O: 'O',
+    BMNR: 'BMNR.K', ETHT: 'ETHT.K', TSLL: 'TSLL.O', CONL: 'CONL.O', CRCL: 'CRCL.K',
+    MSTR: 'MSTR.O', TSLA: 'TSLA.O', KO: 'KO',
+    QLD: 'QLD', UPRO: 'UPRO.K', SPY: 'SPY', GLD: 'GLD', SCHG: 'SCHG.K', TLT: 'TLT.O',
+    APP: 'APP.O', SPCX: 'SPCX.O', 'BRK.B': 'BRKb'
+  };
+
+  function naverChartUrl(sym) {
+    var s = String(sym || '').trim();
+    if (!s) return '';
+    var up = s.toUpperCase();
+    if (NAVER_US_CODE[up]) {
+      return 'https://m.stock.naver.com/fchart/foreign/stock/' + encodeURIComponent(NAVER_US_CODE[up]);
+    }
+    /* 국내 주식·ETF: 6자리 영숫자 KRX 코드(예: 360200 · 0193T0) */
+    if (/^\d[0-9A-Z]{5}$/.test(up)) {
+      return 'https://m.stock.naver.com/fchart/domestic/stock/' + up;
+    }
+    /* 모르는 해외 티커: 거래소 접미사를 알 수 없으니 네이버 증권 검색 결과로 보내요 */
+    return 'https://m.stock.naver.com/search?query=' + encodeURIComponent(s);
+  }
+
   /* ---------------- 5주선 (주봉 종가 5개 평균) ---------------- */
 
   var MA5_KEY = 'my-library:stocks:ma5buf';
@@ -818,11 +848,14 @@
         var v = r.info.v;
         var tip = r.sym + (r.info.und ? ' → ' + r.info.und : '')
           + ' · 5주선 ' + C.fmtPrice(v.ma, r.info.kind) + ' · 이격도 ' + ma5Pct(v.dev);
-        return '<span class="ma5-item ' + v.state + '" title="' + esc(tip) + '">'
+        return '<a class="ma5-item ' + v.state + '" href="' + esc(naverChartUrl(r.sym)) + '"'
+          + ' target="_blank" rel="noopener noreferrer"'
+          + ' title="' + esc(tip) + ' · 네이버 증권 차트 열기">'
           + '<i class="arw" aria-hidden="true">' + openSec.arrow + '</i>'
           + '<b>' + esc(r.sym) + '</b>'
           + (r.info.und ? '<small>' + esc(r.info.und) + '</small>' : '')
-          + '<em>' + esc(ma5Pct(v.dev)) + '</em></span>';
+          + '<em>' + esc(ma5Pct(v.dev)) + '</em>'
+          + '<i class="nvd" aria-hidden="true">↗</i></a>';
       }).join('') + '</div></div>';
   }
 
@@ -1284,8 +1317,11 @@
       }
       return '<div class="holding">'
         + '<div class="holding-top">'
-        + '<div class="holding-name"><div class="holding-symbol">' + esc(title)
-        + '<span class="cur">' + h.currency + '</span></div>' + full + '</div>'
+        + '<div class="holding-name"><a class="holding-link" href="' + esc(naverChartUrl(title)) + '"'
+        + ' target="_blank" rel="noopener noreferrer" title="' + esc(title) + ' · 네이버 증권 차트 열기">'
+        + '<div class="holding-symbol">' + esc(title)
+        + '<span class="cur">' + h.currency + '</span>'
+        + '<i class="nvd" aria-hidden="true">↗</i></div>' + full + '</a></div>'
         + '<div class="holding-tags">'
         + '<span class="account-tag">' + tintDot(h.account) + esc(h.account) + '</span>'
         + '<button type="button" class="sector-tag" data-sector-sym="' + esc(title) + '" title="분야 바꾸기">'
@@ -3135,7 +3171,8 @@
     registerSync: registerSync,
     reload: function () { state.loaded = false; return loadAll(); },
     isReady: function () { return !!state.loaded; },
-    getData: function () { return state.data; }
+    getData: function () { return state.data; },
+    naverChartUrl: naverChartUrl
   };
 
 })(typeof globalThis !== 'undefined' ? globalThis : this);

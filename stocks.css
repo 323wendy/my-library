@@ -777,6 +777,33 @@
   min-width: 0;
 }
 #view-stocks .holding-name { min-width: 0; }
+/* 종목명 줄을 누르면 네이버 증권 차트가 새 탭으로 열립니다 */
+#view-stocks .holding-link {
+  display: block;
+  min-width: 0;
+  color: inherit;
+  text-decoration: none;
+  border-radius: 8px;
+  -webkit-tap-highlight-color: transparent;
+}
+#view-stocks .holding-link:active { opacity: .6; }
+#view-stocks .holding-symbol .nvd,
+#view-stocks .ma5-item .nvd {
+  flex: none;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--ink-3);
+  opacity: .85;
+}
+#view-stocks .holding-symbol .nvd { font-size: 11px; }
+#view-stocks .ma5-item .nvd { font-size: 9px; }
+@media (hover: hover) {
+  #view-stocks .holding-link:hover .holding-symbol { color: var(--sky-ink); }
+  #view-stocks .holding-link:hover .holding-symbol .nvd { color: var(--sky-ink); }
+  #view-stocks .ma5-item:hover { border-color: #c7d7ea; background: #fff; }
+  #view-stocks .ma5-item:hover .nvd { color: var(--sky-ink); }
+}
 #view-stocks .holding-symbol {
   display: flex;
   align-items: center;
@@ -1033,15 +1060,19 @@
 #view-stocks .ma5-item {
   display: inline-flex;
   align-items: baseline;
-  gap: 4px;
+  gap: 2px;
   max-width: 100%;
-  padding: 4px 8px;
+  padding: 4px 5.5px;
   border: 1px solid var(--line);
   border-radius: 9px;
   background: var(--surface-2);
+  color: inherit;
+  text-decoration: none;
   font-size: 11.5px;
   font-variant-numeric: tabular-nums;
+  -webkit-tap-highlight-color: transparent;
 }
+#view-stocks .ma5-item:active { opacity: .6; }
 #view-stocks .ma5-item b { font-weight: 800; color: var(--ink); overflow: hidden; text-overflow: ellipsis; }
 #view-stocks .ma5-item .arw { font-style: normal; font-size: 10px; font-weight: 800; line-height: 1; }
 #view-stocks .ma5-item small {
