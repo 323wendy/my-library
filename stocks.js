@@ -55,7 +55,8 @@
     quoteDone: 0,
     quoteTotal: 0,
     quoteError: '',
-    maBuffer: 0
+    maBuffer: 0,
+    ma5Open: ''            /* 펼쳐 둔 5주선 구간(up · down · flat) — 기본은 접힘 */
   };
 
   var form = {
@@ -723,6 +724,25 @@
     });
   }
 
+  /* 5주선 구간(위·아래·횡보) 접기/펼치기 — 한 번에 한 구간만 펼침 */
+  var MA5_SECTIONS = {
+    up: { label: '5주선 위', arrow: '▲' },
+    down: { label: '5주선 아래', arrow: '▼' },
+    flat: { label: '횡보 관망', arrow: '◆' }
+  };
+
+  function bindMa5Toggle() {
+    if (!el.ma5Sum) return;
+    el.ma5Sum.onclick = function (e) {
+      var btn = e.target && e.target.closest ? e.target.closest('.ma5-sec-btn') : null;
+      if (!btn || btn.disabled) return;
+      var key = btn.getAttribute('data-bucket');
+      if (!MA5_SECTIONS[key]) return;
+      state.ma5Open = state.ma5Open === key ? '' : key;
+      renderMa5();
+    };
+  }
+
   /* 자산 탭 — 보유 종목이 5주선 위인지 아래인지 한눈에 */
   function renderMa5() {
     if (!el.ma5Card) return;
@@ -761,32 +781,49 @@
     }
 
     var counts = { up: 0, down: 0, flat: 0 };
-    known.forEach(function (r) { counts[r.info.v.state] += 1; });
-    var sumHtml = '<span class="ma5-count up">▲ 5주선 위 <b>' + counts.up + '</b></span>'
-      + '<span class="ma5-count down">▼ 5주선 아래 <b>' + counts.down + '</b></span>';
-    if (counts.flat) {
-      sumHtml += '<span class="ma5-count flat">◆ 횡보 관망 <b>' + counts.flat + '</b></span>';
-    }
+    var groups = { up: [], down: [], flat: [] };
+    known.forEach(function (r) {
+      counts[r.info.v.state] += 1;
+      groups[r.info.v.state].push(r);
+    });
+    if (state.ma5Open && !(counts[state.ma5Open] > 0)) state.ma5Open = '';
+
+    var sumHtml = '';
+    ['up', 'down', 'flat'].forEach(function (key) {
+      if (key === 'flat' && !counts.flat) return;
+      var sec = MA5_SECTIONS[key];
+      var open = state.ma5Open === key;
+      sumHtml += '<button type="button" class="ma5-sec-btn ' + key + (open ? ' is-open' : '') + '"'
+        + ' data-bucket="' + key + '" aria-expanded="' + (open ? 'true' : 'false') + '"'
+        + ' aria-controls="stk-ma5-list"' + (counts[key] ? '' : ' disabled') + '>'
+        + '<i class="arw" aria-hidden="true">' + sec.arrow + '</i>'
+        + '<span class="lbl">' + sec.label + '</span>'
+        + '<b>' + counts[key] + '</b><span class="unit">개</span>'
+        + '<i class="chev" aria-hidden="true">▾</i></button>';
+    });
     sumHtml += '<span class="ma5-total">' + known.length + '종목 확인'
-      + (known.length < rows.length ? ' · ' + (rows.length - known.length) + '종목은 값 없음' : '') + '</span>';
+      + (known.length < rows.length ? ' · ' + (rows.length - known.length) + '종목은 값 없음' : '')
+      + ' · ' + (state.ma5Open ? '다시 누르면 접혀요' : '구간을 누르면 종목이 펼쳐져요') + '</span>';
     el.ma5Sum.innerHTML = sumHtml;
 
-    var order = { up: 0, flat: 1, down: 2 };
-    known.sort(function (a, b) {
-      if (a.info.v.state !== b.info.v.state) return order[a.info.v.state] - order[b.info.v.state];
-      return b.info.v.dev - a.info.v.dev;
-    });
-    el.ma5List.innerHTML = known.map(function (r) {
-      var v = r.info.v;
-      var arrow = v.state === 'up' ? '▲' : (v.state === 'down' ? '▼' : '◆');
-      var tip = r.sym + (r.info.und ? ' → ' + r.info.und : '')
-        + ' · 5주선 ' + C.fmtPrice(v.ma, r.info.kind) + ' · 이격도 ' + ma5Pct(v.dev);
-      return '<span class="ma5-item ' + v.state + '" title="' + esc(tip) + '">'
-        + '<i class="arw" aria-hidden="true">' + arrow + '</i>'
-        + '<b>' + esc(r.sym) + '</b>'
-        + (r.info.und ? '<small>' + esc(r.info.und) + '</small>' : '')
-        + '<em>' + esc(ma5Pct(v.dev)) + '</em></span>';
-    }).join('');
+    if (!state.ma5Open) { el.ma5List.innerHTML = ''; return; }
+    var openKey = state.ma5Open;
+    var openSec = MA5_SECTIONS[openKey];
+    var items = groups[openKey].slice().sort(function (a, b) { return Math.abs(b.info.v.dev) - Math.abs(a.info.v.dev); });
+    el.ma5List.innerHTML = '<div class="ma5-panel ' + openKey + '" role="region" aria-label="' + openSec.label + ' 종목 목록">'
+      + '<div class="ma5-panel-head"><span class="arw">' + openSec.arrow + '</span>'
+      + '<span>' + openSec.label + '</span><b>' + items.length + '종목</b>'
+      + '<small>이격도 큰 순서</small></div>'
+      + '<div class="ma5-items">' + items.map(function (r) {
+        var v = r.info.v;
+        var tip = r.sym + (r.info.und ? ' → ' + r.info.und : '')
+          + ' · 5주선 ' + C.fmtPrice(v.ma, r.info.kind) + ' · 이격도 ' + ma5Pct(v.dev);
+        return '<span class="ma5-item ' + v.state + '" title="' + esc(tip) + '">'
+          + '<i class="arw" aria-hidden="true">' + openSec.arrow + '</i>'
+          + '<b>' + esc(r.sym) + '</b>'
+          + (r.info.und ? '<small>' + esc(r.info.und) + '</small>' : '')
+          + '<em>' + esc(ma5Pct(v.dev)) + '</em></span>';
+      }).join('') + '</div></div>';
   }
 
   function renderAssets() {
@@ -1213,8 +1250,13 @@
     el.holdings.innerHTML = list.map(function (h) {
       var title = h.symbol || h.name;
       var full = (h.symbol && h.name && h.name !== h.symbol) ? '<div class="holding-full">' + esc(h.name) + '</div>' : '';
-      var row2 = '';
       var maRow = '';
+      /* 라벨과 값을 한 줄에 나란히 — 모든 항목을 한 격자에 모아 길이를 줄입니다. */
+      var cells = [
+        '<div><span>수량</span><b>' + C.fmtQty(h.qty) + '주</b></div>',
+        '<div><span>평단</span><b title="평균 매수단가">' + C.fmtPrice(h.avgNative, h.currency) + '</b></div>',
+        '<div><span>매수금액</span><b title="' + esc(C.fmtWon(h.costKRW)) + '">' + esc(C.fmtCompactWon(h.costKRW)) + '</b></div>'
+      ];
       if (q) {
         var price = C.quotePrice(q, title);
         var val = C.holdingValue(h, q, state.data);
@@ -1227,19 +1269,18 @@
         if (badge) {
           maRow = '<div class="holding-ma">' + badge + ma5Note(h, q) + '</div>';
         }
-        row2 = '<div class="holding-grid is-live">'
-          + '<div><span>현재가</span>'
+        cells.push('<div><span>현재가</span>'
           + (price
             ? '<b>' + esc(C.fmtPrice(price.p, h.currency)) + '</b>' + chg
             : '<b class="muted">—</b><small class="chg">시세 없음</small>')
-          + '</div>'
-          + '<div><span>평가금액</span><b' + (price ? '' : ' class="muted"') + ' title="' + esc(C.fmtWon(val)) + '">' + esc(C.fmtCompactWon(val)) + '</b></div>'
-          + '<div><span>평가손익</span>'
+          + '</div>');
+        cells.push('<div><span>평가금액</span><b' + (price ? '' : ' class="muted"') + ' title="' + esc(C.fmtWon(val)) + '">' + esc(C.fmtCompactWon(val)) + '</b></div>');
+        cells.push('<div><span>평가손익</span>'
           + (price
             ? '<b class="' + (plv > 0 ? 'up' : (plv < 0 ? 'down' : '')) + '" title="' + esc(C.fmtWon(plv)) + '">' + esc(C.fmtSigned(plv, C.fmtCompactWon)) + '</b>'
               + '<small class="chg ' + (plv > 0 ? 'up' : (plv < 0 ? 'down' : '')) + '">' + esc(C.fmtPct(plp)) + '</small>'
             : '<b class="muted">—</b>')
-          + '</div></div>';
+          + '</div>');
       }
       return '<div class="holding">'
         + '<div class="holding-top">'
@@ -1251,11 +1292,8 @@
         + esc(C.sectorOf(state.data, title)) + '</button>'
         + '</div>'
         + '</div>'
-        + '<div class="holding-grid">'
-        + '<div><span>수량</span><b>' + C.fmtQty(h.qty) + '</b></div>'
-        + '<div><span>평균 매수단가</span><b>' + C.fmtPrice(h.avgNative, h.currency) + '</b></div>'
-        + '<div><span>매수금액</span><b title="' + C.fmtWon(h.costKRW) + '">' + C.fmtCompactWon(h.costKRW) + '</b></div>'
-        + '</div>' + row2 + maRow + '</div>';
+        + '<div class="holding-grid' + (q ? ' is-live' : '') + '">' + cells.join('') + '</div>'
+        + maRow + '</div>';
     }).join('');
   }
 
@@ -3042,6 +3080,7 @@
     state.maBuffer = readMa5Buf();
     bindForms();
     bindMa5Filter();
+    bindMa5Toggle();
     registerSync();
   }
 
@@ -3077,6 +3116,7 @@
     state.unlocked = false;
     state.dirty = false;
     state.status = '';
+    state.ma5Open = '';
     clearTimeout(state.saveTimer);
     state.saveTimer = null;
     ['accountChips', 'holdings', 'tradeList', 'cashList', 'xList', 'dvList', 'pnlTable', 'snapTable',

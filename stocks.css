@@ -763,10 +763,10 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   min-width: 0;
-  gap: 9px;
-  padding: 13px 13px 12px;
+  gap: 6px;
+  padding: 10px 12px 10px;
   border: 1px solid var(--line);
-  border-radius: 17px;
+  border-radius: 15px;
   background: linear-gradient(180deg, #fff 0%, #fcfdfe 100%);
 }
 #view-stocks .holding-top {
@@ -817,41 +817,50 @@
   color: var(--ink-3);
   letter-spacing: 0;
 }
+/* 보유 종목 수치 — 라벨과 값을 한 줄에 나란히(2열). 라벨 위·숫자 아래 스택을 없앱니다. */
 #view-stocks .holding-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 6px;
-  padding-top: 9px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3px 12px;
+  padding-top: 7px;
   border-top: 1px solid var(--line-soft);
 }
-#view-stocks .holding-grid div { min-width: 0; }
+#view-stocks .holding-grid div {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  min-width: 0;
+  white-space: nowrap;
+}
 #view-stocks .holding-grid span {
-  display: block;
+  flex: none;
   font-size: 10.5px;
   color: var(--ink-3);
   font-weight: 600;
+  line-height: 1.5;
 }
 #view-stocks .holding-grid b {
-  display: block;
-  margin-top: 1px;
+  flex: 0 1 auto;
+  min-width: 0;
+  display: inline-block;
+  margin-top: 0;
   font-size: 12.5px;
   font-weight: 700;
+  line-height: 1.35;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
-#view-stocks .holding-grid.is-live {
-  border-top: 1px dashed var(--line);
-  padding-top: 8px;
-}
 #view-stocks .holding-grid .chg {
-  display: block;
+  flex: none;
+  display: inline;
   margin-top: 0;
   font-size: 10.5px;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   color: var(--ink-3);
+  line-height: 1.35;
 }
 #view-stocks .holding-grid .chg.up { color: var(--up); }
 #view-stocks .holding-grid .chg.down { color: var(--down); }
@@ -942,23 +951,81 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 6px;
-  margin-bottom: 10px;
+  margin-bottom: 0;
 }
-#view-stocks .ma5-count {
+/* 5주선 구간 접기/펼치기 버튼 — 기본은 개수만 보이는 한 줄 */
+#view-stocks .ma5-sec-btn {
+  flex: 1 1 96px;
   display: inline-flex;
-  align-items: baseline;
-  gap: 4px;
-  padding: 4px 9px;
-  border-radius: 10px;
-  font-size: 12px;
-  font-weight: 700;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-width: 0;
+  padding: 7px 6px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: var(--surface-2);
+  color: var(--ink-2);
+  font-size: 11.5px;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -.2px;
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
 }
-#view-stocks .ma5-count b { font-size: 13.5px; font-weight: 800; font-variant-numeric: tabular-nums; }
-#view-stocks .ma5-count.up { color: var(--up); background: var(--mint); }
-#view-stocks .ma5-count.down { color: var(--down); background: var(--rose); }
-#view-stocks .ma5-count.flat { color: var(--butter-ink); background: var(--butter); }
-#view-stocks .ma5-total { font-size: 11px; font-weight: 600; color: var(--ink-3); }
+#view-stocks .ma5-sec-btn .arw { font-style: normal; font-size: 10px; font-weight: 800; line-height: 1; }
+#view-stocks .ma5-sec-btn b { font-size: 13px; font-weight: 800; font-variant-numeric: tabular-nums; }
+#view-stocks .ma5-sec-btn .unit { font-size: 10.5px; font-weight: 700; }
+#view-stocks .ma5-sec-btn .chev {
+  font-style: normal;
+  margin-left: 1px;
+  font-size: 10px;
+  line-height: 1;
+  transition: transform .15s ease;
+}
+#view-stocks .ma5-sec-btn.up { color: var(--up); background: var(--mint); border-color: #cfe8dc; }
+#view-stocks .ma5-sec-btn.down { color: var(--down); background: var(--rose); border-color: #f5d7d3; }
+#view-stocks .ma5-sec-btn.flat { color: var(--butter-ink); background: var(--butter); border-color: #f0e2b4; }
+#view-stocks .ma5-sec-btn.is-open {
+  border-color: currentColor;
+  box-shadow: 0 0 0 2px rgba(77, 110, 158, .12);
+}
+#view-stocks .ma5-sec-btn.is-open .chev { transform: rotate(180deg); }
+#view-stocks .ma5-sec-btn:disabled { opacity: .45; cursor: default; }
+#view-stocks .ma5-total {
+  flex: 1 1 100%;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--ink-3);
+  padding: 1px 2px 0;
+}
 #view-stocks .ma5-list {
+  display: block;
+  margin-top: 0;
+}
+#view-stocks .ma5-panel {
+  margin-top: 9px;
+  padding-top: 9px;
+  border-top: 1px dashed var(--line);
+}
+#view-stocks .ma5-panel-head {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 7px;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--ink-2);
+}
+#view-stocks .ma5-panel-head .arw { font-style: normal; font-size: 10px; line-height: 1; }
+#view-stocks .ma5-panel-head b { font-size: 12px; font-weight: 800; font-variant-numeric: tabular-nums; }
+#view-stocks .ma5-panel-head small { font-size: 10px; font-weight: 600; color: var(--ink-3); }
+#view-stocks .ma5-panel.up .ma5-panel-head { color: var(--up); }
+#view-stocks .ma5-panel.down .ma5-panel-head { color: var(--down); }
+#view-stocks .ma5-panel.flat .ma5-panel-head { color: var(--butter-ink); }
+#view-stocks .ma5-items {
   display: flex;
   flex-wrap: wrap;
   gap: 5px;
@@ -1291,9 +1358,12 @@
 #view-stocks .holding-tags {
   flex: none;
   display: flex;
-  flex-direction: column;
-  align-items: flex-end;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
   gap: 4px;
+  max-width: 58%;
 }
 #view-stocks .sector-tag {
   padding: 2px 8px;
@@ -1512,7 +1582,9 @@
   from { transform: translateY(28px); opacity: .6; }
   to { transform: none; opacity: 1; }
 }
-@media (min-width: 620px) {#view-stocks .modal { align-items: center; padding: 24px; }
+@media (min-width: 620px) {
+  #view-stocks .holding-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  #view-stocks .modal { align-items: center; padding: 24px; }
 #view-stocks .sheet { border-radius: 26px; }
 #view-stocks .tab { font-size: 14px; gap: 5px; letter-spacing: -.3px; }
 #view-stocks .tab-emoji { font-size: 15px; }
