@@ -56,7 +56,8 @@
     quoteTotal: 0,
     quoteError: '',
     maBuffer: 0,
-    ma5Open: ''            /* 펼쳐 둔 5주선 구간(up · down · flat) — 기본은 접힘 */
+    ma5Open: '',           /* 펼쳐 둔 5주선 구간(up · down · flat) — 기본은 접힘 */
+    histKey: ''            /* 매매 기록을 펼쳐 둔 보유 카드(계좌|종목) — 기본은 닫힘 */
   };
 
   var form = {
@@ -1252,6 +1253,111 @@
 
   /* ---------------- 보유 · 매매 ---------------- */
 
+  /* ---------------- 종목별 매매 기록(보유 카드 펼침) ---------------- */
+
+  function symKeyOf(v) { return String(v === null || v === undefined ? '' : v).trim().toUpperCase(); }
+
+  /* 보유 카드 하나에 해당하는 매매 기록 — 카드와 같은 종목(티커/코드)이고 현재 계좌 필터 범위.
+     계좌가 ‘전체’면 다른 계좌의 같은 종목 거래도 함께 보여 주고 줄 끝에 계좌 이름을 붙입니다.
+     정렬은 거래 탭과 같은 C.tradesOf(날짜·기록 내림차순 → 위가 최근) 그대로입니다. */
+  function histTradesOf(title) {
+    var want = symKeyOf(title);
+    return C.tradesOf(state.data, state.account).filter(function (t) {
+      return symKeyOf(t.symbol || t.name) === want;
+    });
+  }
+
+  /* 종목 하나의 매도 실현손익 합계 — 보유 계산(C.holdings)과 같은 이동평균 원가를
+     계좌·통화별로 따로 따라가며, 매도마다 (매도가 − 그때 평단) × 수량을 더합니다.
+     USD 거래는 달러로, KRW 거래는 원으로 계산합니다(환전 손익은 섞지 않음). */
+  function histRealizedOf(list) {
+    var st = {};
+    var out = { sells: 0, usdSells: 0, krwSells: 0, usd: 0, krw: 0 };
+    list.slice().reverse().forEach(function (t) {
+      var k = t.account + '|' + t.currency;
+      var s = st[k] || (st[k] = { qty: 0, cost: 0 });
+      if (t.side === 'buy') {
+        s.qty += t.qty;
+        s.cost += t.price * t.qty;
+        return;
+      }
+      out.sells += 1;
+      var sellQty = s.qty > 0 ? Math.min(s.qty, t.qty) : 0;
+      var avg = s.qty > 0 ? s.cost / s.qty : 0;
+      var pnl = (t.price - avg) * sellQty;
+      if (sellQty) {
+        s.qty -= sellQty;
+        s.cost -= avg * sellQty;
+        if (s.qty <= 1e-9) { s.qty = 0; s.cost = 0; }
+      }
+      if (t.currency === 'USD') { out.usd += pnl; out.usdSells += 1; }
+      else { out.krw += pnl; out.krwSells += 1; }
+    });
+    return out;
+  }
+
+  function signedUsd(v) {
+    var n = Math.round((Number(v) || 0) * 100) / 100;
+    if (n > 0) return '+' + C.fmtUsd(n);
+    if (n < 0) return C.fmtUsd(n);
+    return '$0.00';
+  }
+
+  function histRowHTML(t, multiAcc) {
+    var d = String(t.date || '');
+    var date = d.length >= 10 ? d.slice(2, 4) + '.' + d.slice(5, 7) + '.' + d.slice(8, 10) : d;
+    var side = t.side === 'buy' ? 'buy' : 'sell';
+    return '<li class="hist-row">'
+      + '<span class="hist-date">' + esc(date) + '</span>'
+      + '<span class="badge ' + side + '">' + (side === 'buy' ? '매수' : '매도') + '</span>'
+      + '<span class="hist-price">' + esc(C.fmtPrice(t.price, t.currency)) + '</span>'
+      + '<span class="hist-qty">' + esc(C.fmtQty(t.qty)) + '주</span>'
+      + (multiAcc ? '<span class="hist-acc">' + esc(t.account) + '</span>' : '')
+      + '</li>';
+  }
+
+  function histPanelHTML(h, list, idx) {
+    var title = h.symbol || h.name;
+    var r = histRealizedOf(list);
+    var pnl;
+    if (!r.sells) {
+      pnl = '<span class="hist-pnl-label">실현손익</span><b class="muted">없음</b>';
+    } else {
+      var parts = [];
+      var num = 0;
+      if (r.usdSells) { parts.push(signedUsd(r.usd)); num = r.usd; }
+      if (r.krwSells) {
+        parts.push(C.fmtSigned(Math.round(r.krw), C.fmtWon));
+        if (!r.usdSells) num = r.krw;
+      }
+      var toneCls = num > 0 ? 'up' : (num < 0 ? 'down' : '');
+      pnl = '<span class="hist-pnl-label">실현손익</span><b class="' + toneCls + '">' + esc(parts.join(' · ')) + '</b>';
+    }
+    var accs = {};
+    list.forEach(function (t) { accs[t.account] = 1; });
+    var multiAcc = Object.keys(accs).length > 1;
+    var rows = list.length
+      ? list.map(function (t) { return histRowHTML(t, multiAcc); }).join('')
+      : '<li class="hist-empty">매매 기록이 없어요.</li>';
+    var fold = list.length > 6
+      ? '<button type="button" class="hist-fold" data-hist-close="1" aria-label="매매 기록 접기">접기 <i aria-hidden="true">▲</i></button>'
+      : '';
+    return '<div class="hist-panel" id="hist-panel-' + idx + '" role="region" aria-label="' + esc(title) + ' 매매 기록">'
+      + '<div class="hist-head">'
+      + '<span class="hist-title">' + esc(title) + ' 매매 기록 <b>' + list.length + '건</b></span>'
+      + '<button type="button" class="hist-x" data-hist-close="1" aria-label="매매 기록 닫기" title="닫기">✕</button>'
+      + '</div>'
+      + '<div class="hist-pnl">' + pnl + '</div>'
+      + '<ul class="hist-list">' + rows + '</ul>'
+      + fold
+      + '</div>';
+  }
+
+  function toggleHist(key) {
+    state.histKey = state.histKey === key ? '' : key;
+    renderHoldings();
+  }
+
   function renderHoldings() {
     var list = C.holdings(state.data, state.account);
     var cost = list.reduce(function (s, h) { return s + h.costKRW; }, 0);
@@ -1280,8 +1386,10 @@
       return;
     }
 
-    el.holdings.innerHTML = list.map(function (h) {
+    el.holdings.innerHTML = list.map(function (h, idx) {
       var title = h.symbol || h.name;
+      var histKey = h.account + '|' + title;
+      var open = state.histKey === histKey;
       var full = (h.symbol && h.name && h.name !== h.symbol) ? '<div class="holding-full">' + esc(h.name) + '</div>' : '';
       var maRow = '';
       /* 라벨과 값을 한 줄에 나란히 — 모든 항목을 한 격자에 모아 길이를 줄입니다. */
@@ -1315,13 +1423,23 @@
             : '<b class="muted">—</b>')
           + '</div>');
       }
-      return '<div class="holding">'
+      var histPanel = open ? histPanelHTML(h, histTradesOf(title), idx) : '';
+      return '<div class="holding' + (open ? ' is-hist-open' : '') + '">'
         + '<div class="holding-top">'
-        + '<div class="holding-name"><a class="holding-link" href="' + esc(naverChartUrl(title)) + '"'
-        + ' target="_blank" rel="noopener noreferrer" title="' + esc(title) + ' · 네이버 증권 차트 열기">'
-        + '<div class="holding-symbol">' + esc(title)
-        + '<span class="cur">' + h.currency + '</span>'
-        + '<i class="nvd" aria-hidden="true">↗</i></div>' + full + '</a></div>'
+        + '<div class="holding-name" data-hist-key="' + esc(histKey) + '">'
+        + '<div class="holding-symbol">'
+        + '<span class="holding-sym">' + esc(title) + '</span>'
+        + '<span class="cur">' + esc(h.currency) + '</span>'
+        + '<a class="holding-chart" href="' + esc(naverChartUrl(title)) + '"'
+        + ' target="_blank" rel="noopener noreferrer"'
+        + ' title="' + esc(title) + ' · 네이버 증권 차트 열기" aria-label="' + esc(title) + ' 네이버 증권 차트 열기">'
+        + '<i class="nvd" aria-hidden="true">↗</i></a>'
+        + '<button type="button" class="hist-btn' + (open ? ' is-open' : '') + '" data-hist-key="' + esc(histKey) + '"'
+        + ' aria-expanded="' + (open ? 'true' : 'false') + '" aria-controls="hist-panel-' + idx + '"'
+        + ' title="' + esc(title) + ' 매매 기록 보기" aria-label="' + esc(title) + ' 매매 기록 보기">'
+        + '<i class="hist-ico" aria-hidden="true">≡</i></button>'
+        + '</div>'
+        + full + '</div>'
         + '<div class="holding-tags">'
         + '<span class="account-tag">' + tintDot(h.account) + esc(h.account) + '</span>'
         + '<button type="button" class="sector-tag" data-sector-sym="' + esc(title) + '" title="분야 바꾸기">'
@@ -1329,7 +1447,7 @@
         + '</div>'
         + '</div>'
         + '<div class="holding-grid' + (q ? ' is-live' : '') + '">' + cells.join('') + '</div>'
-        + maRow + '</div>';
+        + maRow + histPanel + '</div>';
     }).join('');
   }
 
@@ -2745,8 +2863,17 @@
 
     el.holdings.addEventListener('click', function (e) {
       var b = e.target.closest('[data-sector-sym]');
-      if (!b) return;
-      openSector(b.getAttribute('data-sector-sym'));
+      if (b) { openSector(b.getAttribute('data-sector-sym')); return; }
+      if (e.target.closest('[data-hist-close]')) {
+        if (state.histKey) { state.histKey = ''; renderHoldings(); }
+        return;
+      }
+      /* ↗ 네이버 차트 링크는 예전처럼 새 탭으로 열도록 그대로 둡니다. */
+      if (e.target.closest('a.holding-chart')) return;
+      /* ≡ 내역 버튼이나 종목명·상단 영역을 누르면 그 종목 매매 기록을 펼치거나 접습니다. */
+      var hit = e.target.closest('[data-hist-key]');
+      if (!hit) return;
+      toggleHist(hit.getAttribute('data-hist-key'));
     });
     el.sectorCancel.addEventListener('click', function () { closeModal(el.sectorModal); });
     el.sectorModal.addEventListener('click', function (e) { if (e.target === el.sectorModal) closeModal(el.sectorModal); });
@@ -3153,6 +3280,7 @@
     state.dirty = false;
     state.status = '';
     state.ma5Open = '';
+    state.histKey = '';
     clearTimeout(state.saveTimer);
     state.saveTimer = null;
     ['accountChips', 'holdings', 'tradeList', 'cashList', 'xList', 'dvList', 'pnlTable', 'snapTable',
