@@ -1042,8 +1042,12 @@
   function series(data, account) {
     var snaps = (data && data.snapshots) || [];
     var rows = [];
-    snaps.forEach(function (s) {
-      var totals = snapshotTotals(s, account, data);
+    var lastIdx = snaps.length - 1;
+    snaps.forEach(function (s, i) {
+      /* 아직 스냅샷 예수금에 들어가지 않은 배당은 가장 최근 스냅샷에만 더해요.
+         뒤에 새 스냅샷이 생기면 그 달까지의 배당은 새 스냅샷 값에 들어가 있으므로
+         지난달 그래프에는 다시 더하지 않아 두 달에 겹쳐 오르지 않게 합니다. */
+      var totals = snapshotTotals(s, account, i === lastIdx ? data : null);
       rows.push({ month: s.month, total: totals ? totals.total : null, cash: totals ? totals.cash : null });
     });
     var prev = null;
