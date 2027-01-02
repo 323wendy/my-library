@@ -42,12 +42,25 @@
      작은 스티커에서 너무 민감해지지 않도록 기준 거리에 바닥을 둡니다. */
   var STK_DRAG_FLOOR = 44;
 
-  /* 자판 기록은 보드 위에서 손으로 옮기고 크기를 바꾸는 '글상자' 하나로 다룹니다.
-     스티커와 같은 정규화 좌표(x·y는 카드 너비·높이에 대한 0~1, scale은 0.5~2.6배)를 써서
-     확대 보드에서 옮기고 키운 그대로 달력 네모칸에 1:1로 들어갑니다.
-     글자 크기는 카드 너비(cqw)에 비례해 보드든 작은 칸이든 같은 비율입니다. */
-  var TEXT_ID = 'txt';
+  /* 자판 기록 — 한 날짜에 글상자를 **여러 개** 독립적으로 올립니다(스티커와 같은 방식).
+     글상자 하나하나가 자기 글(text)·글자색(color)·자리(x·y)·글자 크기(scale)·너비(w)를 따로 가집니다.
+     · x·y는 카드 너비·높이에 대한 0~1(상자 한가운데 좌표), scale은 0.3~4.0배,
+       w는 카드 너비에 대한 0.04~1(없으면 글 길이에 맞춘 자동 너비)입니다.
+     · 글자 크기는 카드 너비(cqw)에 비례하고 너비도 %라서 확대 보드와 달력 칸이 1:1로 같습니다.
+     · 예전에는 날짜마다 글상자 하나(text·textColor·textPos)만 있었는데, 그 기록은 읽을 때
+       글상자 배열(texts) 하나짜리로 바꿔 넣어 그대로 이어 갑니다. */
+  var TEXT_ID = 'txt';         /* 예전 한 개짜리 글상자를 옮길 때 쓰는 id */
+  var DRAFT_ID = 'draft';      /* 자판에 치는 중인 새 글상자(아직 '추가' 전 미리보기) */
   var TEXT_DEFAULT = { x: 0.5, y: 0.52, scale: 1 };
+  var TXT_MIN = 0.3;           /* 글자 크기 0.3배 ~ 4.0배 (스티커 0.5~2.6과 따로) */
+  var TXT_MAX = 4.0;
+  var TXT_W_MIN = 0.04;        /* 글상자 너비 4% ~ 100% — 달력 카드 좌우 끝까지 닿습니다. */
+  var TXT_W_MAX = 1;
+  /* 새 글상자가 처음 놓이는 자리 — 날짜 숫자(좌상단)를 피해 보드 가운데부터 차례로. */
+  var TXT_SPOTS = [
+    [0.5, 0.34], [0.5, 0.68], [0.3, 0.5], [0.7, 0.5], [0.5, 0.2],
+    [0.5, 0.84], [0.24, 0.32], [0.76, 0.68], [0.24, 0.72], [0.76, 0.32]
+  ];
 
   /* 2026년은 12월부터, 그 뒤 해는 1월부터 시작합니다.
      2026년부터 2040년(그보다 미래면 올해+15년)까지 드롭다운에서 고를 수 있습니다. */
@@ -289,11 +302,13 @@
     drag: null,
     resize: null,
     selected: null,
-    text: '',             /* 자판 기록 — 보드 위 글상자의 글 */
-    /* 자판 글상자의 고정 글자색 — 새 글상자를 만들 때 그때 고른 색으로 한 번 정해집니다.
-       색 선택기의 현재 색(ed.color)과 따로 두어, 나중에 색을 골라도 이미 있는 글씨 색은 그대로입니다. */
-    textColor: '',
-    textPos: { x: TEXT_DEFAULT.x, y: TEXT_DEFAULT.y, scale: TEXT_DEFAULT.scale }
+    /* 자판 글상자 — 보드에 올려 둔 글상자들. 각자 { id, text, color, x, y, scale, w }.
+       color는 만들 때 고른 색으로 고정되어, 뒤에 다른 색을 골라도 바뀌지 않습니다. */
+    texts: [],
+    /* 자판에 치는 중인 새 글상자 미리보기 — '추가'를 누르면 ed.texts로 들어가 확정됩니다. */
+    draft: null,
+    txtEdit: null,        /* ✏️로 글자를 고치고 있는 글상자의 id (없으면 새 글상자 입력) */
+    widthDrag: null       /* ↔ 손잡이로 너비를 조절하는 중 */
   };
 
   /* ---------------- 도우미 ---------------- */
@@ -585,16 +600,27 @@
         scale: clampScale(s.scale)
       };
     }).filter(Boolean) : [];
-    var text = String(raw.text || '');
+    /* 글상자 — 새 형식(texts 배열)이 있으면 그대로 읽고, 없으면 예전 한 개짜리
+       글상자(text·textColor·textPos)를 읽을 때만 배열 하나로 바꿔 넣습니다. */
+    var addedTexts = [];
+    var usedTextIds = {};
+    if (Array.isArray(raw.texts)) {
+      raw.texts.forEach(function (t, i) {
+        var it = normalizeTextItem(t, usedTextIds, i);
+        if (it) addedTexts.push(it);
+      });
+    }
+    if (!addedTexts.length) addedTexts = legacyTextsOf(raw);
+    var firstText = addedTexts[0] || null;
     var drawing = typeof raw.drawing === 'string' && /^data:image\//.test(raw.drawing) ? raw.drawing : '';
     var photo = typeof raw.photo === 'string' && /^data:image\//.test(raw.photo) ? raw.photo : '';
     return {
       date: date,
-      text: text,
-      /* 글상자 색 — 저장하지 않은 옛 기록은 기본 잉크색(#3b3532) 그대로입니다. */
-      textColor: isHex6(raw.textColor) ? raw.textColor.toLowerCase() : DEFAULT_INK,
-      /* 글만 있고 자리를 저장하지 않은 옛 기록은 보드 가운데·100%로 그대로 이어집니다. */
-      textPos: textPosOf(raw.textPos),
+      texts: addedTexts,
+      /* 옛 버전 앱과의 호환 — 첫 글상자를 예전 단일 글상자 필드에도 비춰 둡니다. */
+      text: firstText ? firstText.text : '',
+      textColor: firstText ? firstText.color : (isHex6(raw.textColor) ? raw.textColor.toLowerCase() : DEFAULT_INK),
+      textPos: firstText ? { x: firstText.x, y: firstText.y, scale: firstText.scale } : textPosOf(raw.textPos),
       drawing: drawing,
       photo: photo,
       stickers: stickers,
@@ -623,19 +649,25 @@
       e.updatedAt || '',
       (e.photo || '').length,
       (e.drawing || '').length,
-      (e.text || '').length,
-      e.textColor || '',
-      /* 글은 길이만 같아도 자리나 크기를 옮기면 다른 기록입니다. */
-      e.textPos ? Math.round(e.textPos.x * 1000) + ',' + Math.round(e.textPos.y * 1000) + ',' + Math.round(clampScale(e.textPos.scale) * 100) : '',
+      /* 글상자 하나하나의 글·색·자리·크기·너비 — 하나라도 다르면 다른 기록입니다. */
+      (e.texts || []).map(textSignature).join(';'),
       (e.stickers || []).length
     ].join('|');
+  }
+
+  function textSignature(t) {
+    if (!t) return '';
+    return [String(t.text || ''), t.color || '',
+      Math.round(Number(t.x) * 1000), Math.round(Number(t.y) * 1000),
+      Math.round(clampTextScale(t.scale) * 100),
+      t.w === null || t.w === undefined ? '' : Math.round(clampTextW(t.w) * 1000)].join(',');
   }
 
   /* 시각이 같을 때는 내용이 더 많은 쪽(사진 → 그림 → 글씨 → 스티커 순)을 남깁니다. */
   function richerEntry(a, b) {
     function rank(e) {
       return [e && e.photo ? 1 : 0, e && e.drawing ? 1 : 0,
-        e && e.text ? 1 : 0, e && e.stickers ? e.stickers.length : 0];
+        e && e.texts ? e.texts.length : 0, e && e.stickers ? e.stickers.length : 0];
     }
     var ra = rank(a);
     var rb = rank(b);
@@ -829,7 +861,9 @@
       } else {
         st.entries[date] = {
           date: date,
+          texts: [],
           text: '',
+          textColor: DEFAULT_INK,
           textPos: textPosOf(null),
           drawing: '',
           photo: '',
@@ -842,7 +876,7 @@
     } else {
       if (!hasEnglishSticker(prev)) return false;
       var rest = (prev.stickers || []).filter(function (s) { return s && s.kind !== '영어'; });
-      if (!prev.text && !prev.drawing && !prev.photo && !rest.length) {
+      if (!(prev.texts && prev.texts.length) && !prev.text && !prev.drawing && !prev.photo && !rest.length) {
         delete st.entries[date];
       } else {
         prev.stickers = rest;
@@ -1192,36 +1226,125 @@
     return Math.min(1, Math.max(0, n));
   }
 
+  /* 글상자 글자 크기 — 스티커(0.5~2.6)와 따로 0.3~4.0배까지. */
+  function clampTextScale(v) {
+    var n = Number(v);
+    if (!isFinite(n) || n <= 0) n = 1;
+    n = Math.round(n * 100) / 100;
+    return Math.min(TXT_MAX, Math.max(TXT_MIN, n));
+  }
+
+  /* 글상자 너비 — 카드 너비의 4%~100%. 값이 없으면(null) 글 길이에 맞춘 자동 너비입니다. */
+  function clampTextW(v) {
+    if (v === null || v === undefined || v === '') return null;
+    var n = Number(v);
+    if (!isFinite(n) || n <= 0) return null;
+    n = Math.round(n * 10000) / 10000;
+    return Math.min(TXT_W_MAX, Math.max(TXT_W_MIN, n));
+  }
+
   /* 글상자 자리·크기 — 저장값이 없거나 옛 기록이면 보드 가운데·100%로 맞춥니다. */
   function textPosOf(raw) {
     var p = raw && typeof raw === 'object' ? raw : {};
     return {
       x: clamp01(p.x, TEXT_DEFAULT.x),
       y: clamp01(p.y, TEXT_DEFAULT.y),
-      scale: clampScale(p.scale)
+      scale: clampTextScale(p.scale)
     };
   }
 
-  function textItemInfo() {
-    return { id: TEXT_ID, x: ed.textPos.x, y: ed.textPos.y, scale: clampScale(ed.textPos.scale) };
+  /* 새 글상자 id — 스티커('s…')·옛 글상자('txt')와 겹치지 않게 't…'. */
+  function newTextId() {
+    var id;
+    do { id = 't' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+    while (findText(id));
+    return id;
   }
 
-  /* 글상자의 고정 글자색 — 값이 없으면 예전 기록의 기본 잉크색(#3b3532) 그대로입니다. */
-  function fixedTextColor() {
-    return isHex6(ed.textColor) ? ed.textColor.toLowerCase() : DEFAULT_INK;
+  function findText(id) {
+    for (var i = 0; i < ed.texts.length; i++) {
+      if (ed.texts[i].id === id) return ed.texts[i];
+    }
+    return null;
   }
 
+  function isTextId(id) { return id === DRAFT_ID || !!findText(id); }
+
+  function textInfo(t) {
+    return { id: t.id, x: t.x, y: t.y, scale: clampTextScale(t.scale) };
+  }
+
+  /* 저장된 글상자 하나를 다듬습니다 — 글(trim 후 빈 글은 버림)·색·자리·크기·너비.
+     id가 없는 옛 기록은 첫 글상자는 'txt', 그 뒤는 't1'·'t2'…로 고정해 늘 같은 id가 되게 합니다. */
+  function normalizeTextItem(raw, used, idx) {
+    if (!raw || typeof raw !== 'object') return null;
+    var text = String(raw.text === null || raw.text === undefined ? '' : raw.text);
+    if (!text.trim()) return null;
+    var id = typeof raw.id === 'string' && raw.id && raw.id !== DRAFT_ID ? raw.id : '';
+    if (!id || used[id]) {
+      id = idx === 0 ? TEXT_ID : 'txt' + idx;
+      var n = idx;
+      while (used[id]) { n += 1; id = 'txt' + n; }
+    }
+    used[id] = 1;
+    var p = textPosOf(raw);
+    return {
+      id: id,
+      text: text,
+      color: isHex6(raw.color) ? raw.color.toLowerCase() : DEFAULT_INK,
+      x: p.x, y: p.y, scale: p.scale,
+      w: clampTextW(raw.w)
+    };
+  }
+
+  /* 예전 한 개짜리 글상자(text·textColor·textPos) → 글상자 배열 한 개. */
+  function legacyTextsOf(raw) {
+    var text = String(raw.text || '');
+    if (!text.trim()) return [];
+    var p = textPosOf(raw.textPos);
+    return [{
+      id: TEXT_ID,
+      text: text,
+      color: isHex6(raw.textColor) ? raw.textColor.toLowerCase() : DEFAULT_INK,
+      x: p.x, y: p.y, scale: p.scale,
+      w: null
+    }];
+  }
+
+  /* 앨범 칸·보드에 내보낼 글상자들 — 저장된 항목의 texts를 그대로 복사합니다. */
+  function textsOfEntry(e) {
+    if (!e || !Array.isArray(e.texts)) return [];
+    return e.texts.map(function (t) {
+      return {
+        id: t.id, text: String(t.text || ''), color: t.color,
+        x: clamp01(t.x, TEXT_DEFAULT.x), y: clamp01(t.y, TEXT_DEFAULT.y),
+        scale: clampTextScale(t.scale), w: clampTextW(t.w)
+      };
+    });
+  }
+
+  //__NEXT_MARK__
   /* 스티커든 글상자든 같은 방식으로 다루기 위한 하나의 문 — id로 자리·크기를 꺼냅니다. */
   function itemInfo(id) {
-    return id === TEXT_ID ? textItemInfo() : findSticker(id);
+    if (id === DRAFT_ID) return ed.draft ? textInfo(ed.draft) : null;
+    var t = findText(id);
+    if (t) return textInfo(t);
+    return findSticker(id);
   }
 
   function itemNode(id) {
-    return els.layer ? els.layer.querySelector('[data-stk-id="' + id + '"]') : null;
+    if (!els.layer) return null;
+    var nodes = els.layer.querySelectorAll('[data-stk-id]');
+    for (var i = 0; i < nodes.length; i++) {
+      if (nodes[i].getAttribute('data-stk-id') === id) return nodes[i];
+    }
+    return null;
   }
 
   function setItemPos(id, x, y) {
-    if (id === TEXT_ID) { ed.textPos.x = x; ed.textPos.y = y; return; }
+    if (id === DRAFT_ID) { if (ed.draft) { ed.draft.x = x; ed.draft.y = y; } return; }
+    var t = findText(id);
+    if (t) { t.x = x; t.y = y; return; }
     var s = findSticker(id);
     if (s) { s.x = x; s.y = y; }
   }
@@ -1232,7 +1355,7 @@
     return Math.round(base * clampScale(scale) * 100) / 100;
   }
 
-  function scaleLabel(scale) { return Math.round(clampScale(scale) * 100) + '%'; }
+  function scaleLabel(scale) { return Math.round((Number(scale) || 1) * 100) + '%'; }
 
   /* 캔버스·달력 칸 모두 같은 상자에 담아 크기·그림자·미리보기가 똑같이 동작합니다.
      사진 스티커(img) → 그린 그림(svg: 손그림·하트) → 이모지 글꼴 순서로 그립니다. */
@@ -1253,27 +1376,40 @@
     return '<svg class="stk ' + (cls || '') + '" viewBox="0 0 40 40" aria-hidden="true" focusable="false"></svg>';
   }
 
-  /* 자판 기록 글상자 — 확대 보드에서는 스티커처럼 끌어 옮기고 ↘/−·+로 크기를 바꾸고,
-     달력 칸에서는 보드와 똑같은 자리·비율로 보기만 합니다(칸을 누르면 확대 보드가 열립니다). */
-  function textItemHTML(text, pos, viewOnly, hasBg, color) {
-    var p = textPosOf(pos);
-    var tcol = isHex6(color) ? color.toLowerCase() : DEFAULT_INK;
+  /* 자판 기록 글상자 하나 — 확대 보드에서는 스티커처럼 끌어 옮기고 ↘/−·+로 글자 크기를,
+     ↔ 손잡이로 좌우 너비를 바꾸고, 달력 칸에서는 보드와 똑같은 자리·비율로 보기만 합니다.
+     box = { id, text, color, x, y, scale, w } (w가 없으면 글 길이에 맞는 자동 너비). */
+  function textItemHTML(box, viewOnly, hasBg) {
+    var p = textPosOf(box);
+    var isDraft = box.id === DRAFT_ID;
+    /* 미리보기(아직 추가 전)는 지금 고른 색(ed.color)을 그대로 따라가고,
+       이미 올려 둔 글상자는 만들 때 굳은 자기 색(box.color)을 씁니다. */
+    var tcol = isDraft
+      ? (isHex6(ed.color) ? ed.color.toLowerCase() : DEFAULT_INK)
+      : (isHex6(box.color) ? box.color.toLowerCase() : DEFAULT_INK);
+    var w = clampTextW(box.w);
+    var selected = isDraft ? ed.selected === DRAFT_ID : ed.selected === box.id;
     var cls = 'dstk-item dtxt-item'
       + (viewOnly ? ' is-static' : '')
       + (hasBg ? ' has-bg' : '')
-      + (!viewOnly && ed.selected === TEXT_ID ? ' is-selected' : '');
-    var html = '<div class="' + cls + '" data-stk-id="' + TEXT_ID + '" data-scale="' + p.scale + '"'
-      + ' style="left:' + (p.x * 100) + '%;top:' + (p.y * 100) + '%;--tsc:' + p.scale + ';--tcol:' + tcol + '">'
-      + '<span class="dtxt-body">' + esc(text) + '</span>';
+      + (isDraft ? ' is-draft' : '')
+      + (!viewOnly && selected ? ' is-selected' : '');
+    var style = 'left:' + (p.x * 100) + '%;top:' + (p.y * 100) + '%;--tsc:' + p.scale + ';--tcol:' + tcol
+      + (w ? ';width:' + (w * 100) + '%' : '');
+    var html = '<div class="' + cls + '" data-stk-id="' + esc(box.id) + '" data-scale="' + p.scale + '"'
+      + ' style="' + style + '">'
+      + '<span class="dtxt-body">' + esc(box.text) + '</span>';
     if (viewOnly) return html + '</div>';
     return html
-      + '<button type="button" class="dstk-del" data-stk-del="' + TEXT_ID + '" aria-label="글 지우기">×</button>'
+      + '<button type="button" class="dstk-del" data-stk-del="' + esc(box.id) + '" aria-label="글상자 지우기">×</button>'
       + '<span class="dstk-size">'
+      + (isDraft ? '' : '<button type="button" class="dstk-edit" data-txt-edit="' + esc(box.id) + '" aria-label="글 고치기" title="글 고치기">✏️</button>')
       + '<button type="button" class="dstk-step" data-stk-step="-1" aria-label="글 작게" title="작게">−</button>'
       + '<span class="dstk-pct" aria-hidden="true">' + scaleLabel(p.scale) + '</span>'
       + '<button type="button" class="dstk-step" data-stk-step="1" aria-label="글 크게" title="크게">+</button>'
       + '</span>'
       + '<button type="button" class="dstk-handle" data-stk-handle="1" aria-label="끌어서 글 크기 조절" title="끌어서 크기 조절">↘</button>'
+      + '<button type="button" class="dstk-w" data-txt-width="1" aria-label="끌어서 글상자 좌우 너비 조절" title="끌어서 좌우 너비 조절">↔</button>'
       + '</div>';
   }
 
@@ -1324,9 +1460,9 @@
     /* 공휴일 이름 — 사진·손글씨를 가리지 않게 칸 아래에 작고 반투명하게 */
     if (hol) card += '<span class="dhol">' + esc(holidayShort(hol)) + '</span>';
 
-    /* 자판 기록 — 카드 안에 같은 자리·비율로 겹쳐 그립니다(칸 크기를 밀지 않습니다). */
-    if (e && e.text && String(e.text).trim()) {
-      card += textItemHTML(e.text, e.textPos, true, !!e.photo, e.textColor);
+    /* 자판 기록 — 올려 둔 글상자들을 카드 안에 같은 자리·비율로 겹쳐 그립니다(칸 크기를 밀지 않습니다). */
+    if (e && e.texts && e.texts.length) {
+      card += e.texts.map(function (t) { return textItemHTML(t, true, !!e.photo); }).join('');
     }
     return '<button type="button" class="' + cls + '" data-date="' + date + '"'
       + ' aria-label="' + y + '년 ' + m + '월 ' + d + '일' + (hol ? ' ' + esc(hol) : '') + ' 열기"'
@@ -1847,9 +1983,9 @@
     }
   }
 
-  /* 색 선택기가 바꾸는 것은 펜 획 색(ed.color)과 **앞으로 새로 만들 글상자**의 색뿐입니다.
-     이미 보드에 있는 글상자의 글자색(--tcol)은 만들 때 정해진 ed.textColor 에 고정되어 있어,
-     글을 써 둔 날에 다른 색을 골라도 그 글씨 색은 함께 바뀌지 않습니다. */
+  /* 색 선택기가 바꾸는 것은 펜 획 색(ed.color)과 **아직 추가하지 않은 새 글상자(미리보기)**의 색뿐입니다.
+     이미 보드에 올려 둔 글상자의 글자색(--tcol)은 그 글상자를 만들 때 색(color)으로 굳어 있어,
+     뒤에 다른 색을 골라도 절대 바뀌지 않습니다. */
   function applyPickerColor() {
     ed.color = hslToHex(pick.h, pick.s, pick.l);
     if (ed.tool !== 'pen') {
@@ -1989,8 +2125,13 @@
 
   function renderStickers() {
     if (!els.layer) return;
-    /* 자판 기록은 스티커보다 아래(z-index 2)에 깔아, 작은 스티커가 글을 덮지 않게 합니다. */
-    var html = (ed.text && ed.text.trim()) ? textItemHTML(ed.text, ed.textPos, false, !!ed.photo, fixedTextColor()) : '';
+    /* 자판 글상자는 스티커보다 아래(z-index 2)에 깔아, 작은 스티커가 글을 덮지 않게 합니다.
+       올려 둔 글상자를 차례로 그리고, 자판에 치는 중인 새 글상자(미리보기)는 맨 뒤에 붙입니다. */
+    var html = '';
+    ed.texts.forEach(function (t) {
+      if (String(t.text || '').trim()) html += textItemHTML(t, false, !!ed.photo);
+    });
+    if (ed.draft && String(ed.draft.text || '').trim()) html += textItemHTML(ed.draft, false, !!ed.photo);
     html += ed.stickers.map(function (s) {
       /* 그림 스티커는 안쪽 여백이 있어 조금 크게 붙여 이모지와 비슷한 크기로 보이게 합니다. */
       var sc = clampScale(s.scale);
@@ -2008,11 +2149,12 @@
         + '</div>';
     }).join('');
     els.layer.innerHTML = html;
-    settleTextPos();
+    settleTextItems();
     placeChrome();
   }
 
-  /* 선택한 글상자의 −/%/+ 가 보드 아래로 잘리면 글 위로 올립니다(보드 밖은 overflow: hidden). */
+  /* 선택한 글상자의 −/%/+ 가 보드 아래로 잘리면 글 위로 올리고,
+     오른쪽 끝에 닿은 글상자는 바깥으로 붙는 손잡이(×·↘·↔)를 안쪽으로 들입니다(보드 밖은 overflow: hidden). */
   function placeChrome() {
     var board = els.board;
     if (!board || !els.layer) return;
@@ -2024,68 +2166,90 @@
       var above = r.top - 40 < br.top;
       n.classList.toggle('ctrl-top', below && !above);
       n.classList.toggle('ctrl-in', below && above);
+      /* 바깥으로 붙는 손잡이(↔까지 합쳐 52px)가 보드 밖에서 잘리지 않도록,
+         오른쪽 끝에 가까우면 왼쪽 바깥으로, 양쪽 끝에 다 닿으면 안쪽으로 들입니다. */
+      var pad = 52;
+      n.classList.toggle('ctrl-right', r.right + pad > br.right);
+      n.classList.toggle('ctrl-left', r.left - pad < br.left);
     });
   }
 
-  /* 글상자를 보드 안으로 다듬은 자리 — 글이 보드보다 작으면 네 변 모두 안으로 들어가게,
-     보드보다 크면 글의 처음(위·왼쪽)이 보드 모서리에 닿게 맞춥니다. */
-  function fitTextPos(x, y) {
-    var node = itemNode(TEXT_ID);
+  /* 글상자 하나를 보드 안으로 다듬은 자리 — 글이 보드보다 작으면 네 변이 보드 가장자리에
+     딱 닿을 때까지(왼쪽 0 · 오른쪽 100%) 옮길 수 있고, 보드보다 크면 위·왼쪽 모서리부터 맞춥니다. */
+  function fitTextPosFor(id, x, y) {
+    var node = itemNode(id);
     var board = els.board;
     if (!node || !board) return { x: x, y: y };
     var br = board.getBoundingClientRect();
     var r = node.getBoundingClientRect();
     var w = r.width, h = r.height, bw = br.width, bh = br.height;
     if (!bw || !bh) return { x: x, y: y };
-    /* 카드 테두리에 글씨가 닿지 않게 2.5%만 안쪽으로 둡니다. */
-    var padX = Math.min(10, bw * 0.025);
-    var padY = Math.min(10, bh * 0.025);
     var left = x * bw - w / 2;
     var top = y * bh - h / 2;
-    left = w <= bw - padX * 2 ? Math.min(Math.max(left, padX), bw - w - padX) : 0;
-    top = h <= bh - padY * 2 ? Math.min(Math.max(top, padY), bh - h - padY) : 0;
-    return { x: (left + w / 2) / bw, y: (top + h / 2) / bh };
+    left = w <= bw ? Math.min(Math.max(left, 0), bw - w) : 0;
+    top = h <= bh ? Math.min(Math.max(top, 0), bh - h) : 0;
+    return { x: clamp01n((left + w / 2) / bw), y: clamp01n((top + h / 2) / bh) };
   }
 
   /* 글을 치거나 크기를 바꿔 상자가 보드 밖으로 나가면 다시 안으로 앉힙니다. */
-  function settleTextPos() {
-    if (!ed.text || !ed.text.trim()) return;
-    var node = itemNode(TEXT_ID);
+  function settleTextItem(box) {
+    if (!box || !String(box.text || '').trim()) return;
+    var node = itemNode(box.id);
     if (!node) return;
-    var p = fitTextPos(ed.textPos.x, ed.textPos.y);
-    if (Math.abs(p.x - ed.textPos.x) < 0.0005 && Math.abs(p.y - ed.textPos.y) < 0.0005) return;
-    ed.textPos.x = p.x;
-    ed.textPos.y = p.y;
+    var p = fitTextPosFor(box.id, box.x, box.y);
+    if (Math.abs(p.x - box.x) < 0.0005 && Math.abs(p.y - box.y) < 0.0005) return;
+    box.x = p.x;
+    box.y = p.y;
     node.style.left = (p.x * 100) + '%';
     node.style.top = (p.y * 100) + '%';
   }
 
-  /* 크기 바꾸기 — 보드에 붙은 그 스티커(또는 글상자)만 바로 키우거나 줄입니다. */
+  function settleTextItems() {
+    ed.texts.forEach(settleTextItem);
+    if (ed.draft) settleTextItem(ed.draft);
+  }
+
+  /* 크기 바꾸기 — 보드에 붙은 그 스티커(또는 글상자)만 바로 키우거나 줄입니다.
+     글상자는 글자 크기만 0.3~4.0배로 바뀌고 너비(w)는 그대로입니다(너비는 ↔ 손잡이로 따로). */
   function setItemScale(id, next) {
-    var sc = clampScale(next);
     var node;
-    if (id === TEXT_ID) {
-      if (sc === clampScale(ed.textPos.scale)) return;
-      ed.textPos.scale = sc;
+    var box = id === DRAFT_ID ? ed.draft : findText(id);
+    if (box) {
+      var sc = clampTextScale(next);
+      if (sc === clampTextScale(box.scale)) return;
+      box.scale = sc;
       ed.dirty = true;
       node = itemNode(id);
       if (!node) { renderStickers(); return; }
       /* 글자 크기는 CSS가 카드 너비(cqw) × --tsc 로 그립니다 — 보드와 달력 칸이 같은 비율. */
       node.style.setProperty('--tsc', String(sc));
-    } else {
-      var s = findSticker(id);
-      if (!s) return;
-      if (sc === clampScale(s.scale)) return;
-      s.scale = sc;
-      ed.dirty = true;
-      node = itemNode(id);
-      if (!node) { renderStickers(); return; }
-      node.style.width = stickerWidth(s.kind, sc) + '%';
+      node.setAttribute('data-scale', String(sc));
+      var pctT = node.querySelector('.dstk-pct');
+      if (pctT) pctT.textContent = scaleLabel(sc);
+      settleTextItem(box);
+      placeChrome();
+      return;
     }
-    node.setAttribute('data-scale', String(sc));
+    var s = findSticker(id);
+    if (!s) return;
+    var sc2 = clampScale(next);
+    if (sc2 === clampScale(s.scale)) return;
+    s.scale = sc2;
+    ed.dirty = true;
+    node = itemNode(id);
+    if (!node) { renderStickers(); return; }
+    node.style.width = stickerWidth(s.kind, sc2) + '%';
+    node.setAttribute('data-scale', String(sc2));
     var pct = node.querySelector('.dstk-pct');
-    if (pct) pct.textContent = scaleLabel(sc);
-    if (id === TEXT_ID) { settleTextPos(); placeChrome(); }
+    if (pct) pct.textContent = scaleLabel(sc2);
+  }
+
+  /* 새 글상자가 처음 놓이는 자리 — 이미 있는 글상자 수만큼 자리를 옮겨 겹치지 않게. */
+  function nextTextSpot() {
+    var i = ed.texts.length;
+    if (i < TXT_SPOTS.length) return TXT_SPOTS[i].slice();
+    var j = i - TXT_SPOTS.length;
+    return [0.2 + (j % 4) * 0.2, 0.2 + (Math.floor(j / 4) % 4) * 0.2];
   }
 
   function stickersOfEntry(e) {
@@ -2101,19 +2265,21 @@
     var p = date.split('-');
     ed.date = date;
     ed.stickers = stickersOfEntry(e);
+    /* 이 날에 올려 둔 글상자들 — 각자 자기 글·색·자리·크기·너비 그대로입니다. */
+    ed.texts = textsOfEntry(e);
+    ed.draft = null;
+    ed.txtEdit = null;
+    ed.widthDrag = null;
     ed.undo = [];
     ed.dirty = false;
     ed.selected = null;
     ed.drag = null;
     ed.resize = null;
     ed.tool = 'pen';
-    /* 글상자 색은 만들 때 정해진 그 색(textColor, 없으면 기본 잉크색)으로 고정합니다.
-       글상자가 있는 날은 색 선택기도 그 글자 색에서 시작하고, 없는 날은 지난번에 고른 색(없으면 기본 잉크색)에서 시작합니다. */
-    var hasText = !!(e && e.text && String(e.text).trim());
-    ed.textColor = hasText
-      ? (isHex6(e.textColor) ? e.textColor.toLowerCase() : DEFAULT_INK)
-      : '';
-    ed.color = hasText ? ed.textColor : (readLastColor() || DEFAULT_INK);
+    /* 색 선택기는 펜과 '새로 추가할 글상자'의 색입니다. 이미 올려 둔 글상자 색은 만들 때 정해진
+       그 색(color)으로 고정되어 있어, 여기서 색을 골라도 바뀌지 않습니다.
+       날을 열면 지난번에 고른 색(없으면 기본 잉크색)에서 시작합니다. */
+    ed.color = readLastColor() || DEFAULT_INK;
     syncPickFromColor(ed.color);
     toneTouched = ed.color.toLowerCase() !== DEFAULT_INK;
     ed.widthId = 'mid';
@@ -2127,9 +2293,8 @@
       els.boardNum.className = dnumClass(Number(p[0]), Number(p[1]), Number(p[2]), !!e) + ' dnum-board';
       els.boardNum.textContent = String(Number(p[2]));
     }
-    if (els.text) els.text.value = e ? e.text : '';
-    ed.text = e ? String(e.text || '') : '';
-    ed.textPos = textPosOf(e && e.textPos);
+    if (els.text) els.text.value = '';
+    updateTextAddBtn();
     if (els.modalDay) els.modalDay.textContent = e && e.drawing ? '그림 있음' : '';
     ed.photo = e && e.photo ? e.photo : '';
     ed.photoBusy = false;
@@ -2162,9 +2327,12 @@
     if (!silent) ed.dirty = false;
     ed.date = '';
     ed.stickers = [];
-    ed.text = '';
-    ed.textColor = '';
-    ed.textPos = { x: TEXT_DEFAULT.x, y: TEXT_DEFAULT.y, scale: TEXT_DEFAULT.scale };
+    ed.texts = [];
+    ed.draft = null;
+    ed.txtEdit = null;
+    ed.widthDrag = null;
+    if (els.text) els.text.value = '';
+    updateTextAddBtn();
     ed.photo = '';
     ed.photoBusy = false;
     clearTrace();
@@ -2175,7 +2343,27 @@
   function saveEditor() {
     if (!ed.date) return;
     var date = ed.date;
-    var text = els.text ? els.text.value.trim() : '';
+    /* ✏️로 고치던 글이 있으면 먼저 확정합니다. */
+    if (ed.txtEdit) finishTextEdit();
+    /* '➕ 글상자 추가'를 누르지 않았어도 자판에 남은 글이 있으면 글상자로 올려 저장합니다(잃지 않게). */
+    if (ed.draft && String(ed.draft.text || '').trim()) {
+      commitDraft();
+      if (els.text) els.text.value = '';
+    }
+    ed.draft = null;
+    var texts = ed.texts.filter(function (t) {
+      return t && String(t.text || '').trim();
+    }).map(function (t) {
+      return {
+        id: t.id,
+        text: String(t.text).trim(),
+        color: isHex6(t.color) ? t.color.toLowerCase() : DEFAULT_INK,
+        x: clamp01n(t.x), y: clamp01n(t.y),
+        scale: clampTextScale(t.scale),
+        w: clampTextW(t.w)
+      };
+    });
+    var first = texts[0] || null;
     var drawing = hasInk() ? exportDrawing() : '';
     var stickers = ed.stickers.slice();
     var photo = ed.photo || '';
@@ -2184,7 +2372,7 @@
     var hasEng = stickers.some(function (s) { return s && s.kind === '영어'; });
     if (hadEng && !hasEng) setEngDismissed(date, true);
     else if (hasEng) setEngDismissed(date, false);
-    if (!text && !drawing && !stickers.length && !photo) {
+    if (!texts.length && !drawing && !stickers.length && !photo) {
       delete st.entries[date];
       saveLocalSoon();
       schedulePush();
@@ -2195,12 +2383,12 @@
     }
     st.entries[date] = {
       date: date,
-      text: text,
-      /* 글상자 색 — 새 글상자를 만들 때 고른 색을 '#rrggbb' hex 로 고정해 저장합니다.
-         글을 한 글자도 안 썼으면 색도 없습니다. */
-      textColor: text ? fixedTextColor() : '',
-      /* 글상자를 옮기고 키운 자리·크기도 함께 저장합니다 — 달력 칸에 1:1로 들어갑니다. */
-      textPos: { x: ed.textPos.x, y: ed.textPos.y, scale: clampScale(ed.textPos.scale) },
+      /* 새 형식 — 글상자 여러 개를 각자의 글·글자색·자리·크기·너비(w)로 저장합니다. */
+      texts: texts,
+      /* 옛 버전 앱과의 호환 — 첫 글상자를 예전 단일 글상자 필드에도 그대로 비춰 둡니다. */
+      text: first ? first.text : '',
+      textColor: first ? first.color : '',
+      textPos: first ? { x: first.x, y: first.y, scale: first.scale } : textPosOf(null),
       drawing: drawing || '',
       photo: photo,
       stickers: stickers,
@@ -2212,7 +2400,7 @@
     schedulePush();
     closeEditor();
     renderMonths(false);
-    toast(text || drawing || stickers.length ? '하루 기록을 저장했어요.' : '저장했어요.');
+    toast((texts.length || drawing || stickers.length) ? '하루 기록을 저장했어요.' : '저장했어요.');
   }
 
   /* ---------------- 캔버스 이벤트 ---------------- */
@@ -2276,14 +2464,20 @@
     Array.prototype.forEach.call(els.layer.querySelectorAll('.dstk-item'), function (n) {
       n.classList.toggle('is-selected', n.getAttribute('data-stk-id') === id);
     });
-    if (id === TEXT_ID) placeChrome();
+    if (isTextId(id)) placeChrome();
+    /* ↔ 오른쪽 가장자리 손잡이 — 끌어서 글상자의 좌우 너비를 늘리거나 줄입니다. */
+    var wHandle = e.target.closest('[data-txt-width]');
+    if (wHandle) {
+      startWidthResize(e, id, wHandle);
+      return;
+    }
     /* 오른쪽 아래 ↘ 손잡이 — 끌어서 크기 조절 */
     var handle = e.target.closest('[data-stk-handle]');
     if (handle) {
       startResize(e, s, handle);
       return;
     }
-    /* −/+ 버튼과 % 표시는 크기만 건드리고 스티커를 옮기지 않습니다. */
+    /* ✏️·−/+ 버튼과 % 표시는 크기·글만 건드리고 상자를 옮기지 않습니다. */
     if (e.target.closest('.dstk-size')) return;
     if (item.setPointerCapture) {
       try { item.setPointerCapture(e.pointerId); } catch (err) { /* noop */ }
@@ -2292,7 +2486,7 @@
     e.preventDefault();
   }
 
-  /* 크기 조절 시작 — 스티커 중심에서 손가락까지의 거리를 기준으로 잡습니다. */
+  /* 크기 조절 시작 — 스티커·글상자 중심에서 손가락까지의 거리를 기준으로 잡습니다. */
   function startResize(e, s, handle) {
     var board = els.board;
     if (!board) return;
@@ -2306,11 +2500,66 @@
     if (handle.setPointerCapture) {
       try { handle.setPointerCapture(e.pointerId); } catch (err) { /* noop */ }
     }
-    ed.resize = { id: s.id, pointerId: e.pointerId, startScale: clampScale(s.scale), d0: d0, cx: cx, cy: cy };
+    var text = s.id === DRAFT_ID || !!findText(s.id);
+    ed.resize = {
+      id: s.id, pointerId: e.pointerId,
+      startScale: text ? clampTextScale(s.scale) : clampScale(s.scale),
+      d0: d0, cx: cx, cy: cy
+    };
+    e.preventDefault();
+  }
+
+  /* ↔ 너비 조절 시작 — 글상자의 왼쪽 끝은 그 자리에 두고 오른쪽 끝을 끌어 너비를 바꿉니다.
+     자동 너비(글 길이에 맞춘)였던 상자자도 이 순간의 너비(w)를 고정값으로 잡고 시작합니다. */
+  function startWidthResize(e, id, handle) {
+    var board = els.board;
+    var box = id === DRAFT_ID ? ed.draft : findText(id);
+    var node = itemNode(id);
+    if (!board || !box || !node) return;
+    var br = board.getBoundingClientRect();
+    var r = node.getBoundingClientRect();
+    if (!br.width) return;
+    var left = clamp01n((r.left - br.left) / br.width);
+    var w = clampTextW(r.width / br.width) || TXT_W_MIN;
+    /* 왼쪽 끝 + 너비가 카드 오른쪽 끝(100%)을 넘지 않게 너비를 다듬습니다. */
+    w = clampTextW(Math.min(w, 1 - left)) || TXT_W_MIN;
+    box.w = w;
+    box.x = clamp01n(left + w / 2);
+    node.style.width = (w * 100) + '%';
+    node.style.left = (box.x * 100) + '%';
+    if (handle.setPointerCapture) {
+      try { handle.setPointerCapture(e.pointerId); } catch (err) { /* noop */ }
+    }
+    ed.widthDrag = { id: id, pointerId: e.pointerId, left: left };
+    ed.dirty = true;
+    placeChrome();
     e.preventDefault();
   }
 
   function onLayerPointerMove(e) {
+    if (ed.widthDrag && e.pointerId === ed.widthDrag.pointerId) {
+      var wd = ed.widthDrag;
+      var wboard = els.board;
+      if (!wboard) return;
+      var wbr = wboard.getBoundingClientRect();
+      if (!wbr.width) return;
+      var wbox = wd.id === DRAFT_ID ? ed.draft : findText(wd.id);
+      if (!wbox) { ed.widthDrag = null; return; }
+      /* 왼쪽 끝은 그대로 두고, 오른쪽 끝을 손가락이 있는 곳까지(최소 4% ~ 최대 카드 오른쪽 끝 100%). */
+      var px = (e.clientX - wbr.left) / wbr.width;
+      var nw = clampTextW(Math.max(TXT_W_MIN, Math.min(1 - wd.left, px - wd.left))) || TXT_W_MIN;
+      wbox.w = nw;
+      wbox.x = clamp01n(wd.left + nw / 2);
+      var wnode = itemNode(wd.id);
+      if (wnode) {
+        wnode.style.width = (nw * 100) + '%';
+        wnode.style.left = (wbox.x * 100) + '%';
+      }
+      ed.dirty = true;
+      placeChrome();
+      e.preventDefault();
+      return;
+    }
     if (ed.resize && e.pointerId === ed.resize.pointerId) {
       var r = ed.resize;
       var rdx = e.clientX - r.cx;
@@ -2328,8 +2577,9 @@
     var y = (e.clientY - rect.top) / rect.height;
     x = Math.min(1, Math.max(0, x));
     y = Math.min(1, Math.max(0, y));
-    if (ed.drag.id === TEXT_ID) {
-      var fp = fitTextPos(x, y);
+    /* 글상자는 상자 네 변이 보드 가장자리(0%~100%)에 닿을 때까지 그대로 옮길 수 있습니다. */
+    if (isTextId(ed.drag.id)) {
+      var fp = fitTextPosFor(ed.drag.id, x, y);
       x = fp.x;
       y = fp.y;
     }
@@ -2340,12 +2590,20 @@
     if (node) {
       node.style.left = (x * 100) + '%';
       node.style.top = (y * 100) + '%';
-      if (ed.drag.id === TEXT_ID) placeChrome();
+      if (isTextId(ed.drag.id)) placeChrome();
     }
     e.preventDefault();
   }
 
   function onLayerPointerUp(e) {
+    if (ed.widthDrag && (e.pointerId === undefined || e.pointerId === ed.widthDrag.pointerId)) {
+      var wbox = ed.widthDrag.id === DRAFT_ID ? ed.draft : findText(ed.widthDrag.id);
+      ed.widthDrag = null;
+      if (wbox) settleTextItem(wbox);
+      ed.dirty = true;
+      renderStickers();
+      return;
+    }
     if (ed.resize && (e.pointerId === undefined || e.pointerId === ed.resize.pointerId)) {
       ed.resize = null;
       ed.dirty = true;
@@ -2393,6 +2651,122 @@
     if (ed.selected === id) ed.selected = null;
     ed.dirty = true;
     renderStickers();
+  }
+
+  /* ---------------- 자판 글상자 여러 개 ---------------- */
+
+  /* '추가' 버튼 글자 — 새 글을 쓰는 중이면 ➕, 고치는 중이면 ✓. */
+  function updateTextAddBtn() {
+    if (!els.textAdd) return;
+    els.textAdd.textContent = ed.txtEdit ? '✓ 고치기 완료' : '➕ 글상자 추가';
+    els.textAdd.classList.toggle('is-edit', !!ed.txtEdit);
+  }
+
+  /* 자판에 친 글 → 임시 글상자(미리보기) 초안. 자판에 글이 남아 있을 때만 있습니다. */
+  function ensureDraft() {
+    var val = els.text ? els.text.value : '';
+    if (!String(val).trim()) { ed.draft = null; return null; }
+    if (!ed.draft) {
+      var spot = nextTextSpot();
+      ed.draft = { id: DRAFT_ID, text: val, x: spot[0], y: spot[1], scale: TEXT_DEFAULT.scale, w: null };
+    } else {
+      ed.draft.text = val;
+    }
+    return ed.draft;
+  }
+
+  /* 미리보기 → 확정. 그때 고른 색(ed.color)이 이 글상자의 색으로 굳고, 뒤에 색을 바꿔도 안 바뀝니다. */
+  function commitDraft() {
+    if (!ed.draft) return null;
+    var text = String(ed.draft.text || '').trim();
+    if (!text) { ed.draft = null; return null; }
+    var box = {
+      id: newTextId(),
+      text: text,
+      color: isHex6(ed.color) ? ed.color.toLowerCase() : DEFAULT_INK,
+      x: clamp01n(ed.draft.x), y: clamp01n(ed.draft.y),
+      scale: clampTextScale(ed.draft.scale),
+      w: clampTextW(ed.draft.w)
+    };
+    ed.texts.push(box);
+    ed.draft = null;
+    ed.selected = box.id;
+    return box;
+  }
+
+  /* ➕ 글상자 추가 — 자판에 쓴 글을 새 글상자 하나로 보드에 올립니다.
+     고치는 중(ed.txtEdit)이면 그 글상자를 확정하고 입력을 비웁니다. */
+  function addTextFromInput() {
+    if (ed.txtEdit) { finishTextEdit(); return true; }
+    var val = els.text ? els.text.value : '';
+    if (!String(val).trim()) { toast('자판에 글을 먼저 써 주세요.'); return false; }
+    ensureDraft();
+    var box = commitDraft();
+    if (els.text) els.text.value = '';
+    ed.dirty = true;
+    if (box) ed.selected = box.id;
+    renderStickers();
+    toast(box ? '글상자를 추가했어요. 끌어서 옮기고 ↔·↘ 손잡이로 크기를 바꿔 보세요.' : '');
+    return !!box;
+  }
+
+  /* ✏️ 글 고치기 — 누른 글상자의 글을 자판으로 불러와 고칩니다(색·자리·크기·너비는 그대로). */
+  function startTextEdit(id) {
+    var box = findText(id);
+    if (!box) return;
+    if (ed.txtEdit === id) return;
+    /* 다른 글을 고치던 중이면 먼저 확정하고, 자판에 새 글을 쓰다 말았으면 잃지 않게 올려 둡니다. */
+    if (ed.txtEdit) finishTextEdit();
+    if (ed.draft && String(ed.draft.text || '').trim()) commitDraft();
+    ed.txtEdit = id;
+    ed.selected = id;
+    if (els.text) els.text.value = box.text;
+    updateTextAddBtn();
+    renderStickers();
+    if (els.text) {
+      try { els.text.focus(); } catch (err) { /* noop */ }
+    }
+  }
+
+  function finishTextEdit() {
+    if (!ed.txtEdit) return;
+    var id = ed.txtEdit;
+    ed.txtEdit = null;
+    var box = findText(id);
+    if (box) {
+      var text = String(els.text ? els.text.value : box.text).trim();
+      if (!text) {
+        ed.texts = ed.texts.filter(function (t) { return t.id !== id; });
+        if (ed.selected === id) ed.selected = null;
+        toast('빈 글상자를 지웠어요. 저장을 눌러야 반영돼요.');
+      } else {
+        box.text = text;
+        ed.selected = id;
+        toast('글상자 글을 고쳤어요. 저장을 눌러야 반영돼요.');
+      }
+    }
+    if (els.text) els.text.value = '';
+    ed.dirty = true;
+    updateTextAddBtn();
+    renderStickers();
+  }
+
+  function deleteTextBox(id) {
+    if (id === DRAFT_ID) {
+      ed.draft = null;
+      if (els.text) els.text.value = '';
+      if (ed.selected === DRAFT_ID) ed.selected = null;
+      ed.dirty = true;
+      renderStickers();
+      toast('쓰던 글을 지웠어요.');
+      return;
+    }
+    ed.texts = ed.texts.filter(function (t) { return t.id !== id; });
+    if (ed.txtEdit === id) { ed.txtEdit = null; if (els.text) els.text.value = ''; updateTextAddBtn(); }
+    if (ed.selected === id) ed.selected = null;
+    ed.dirty = true;
+    renderStickers();
+    toast('글상자를 지웠어요. 저장을 눌러야 반영돼요.');
   }
 
   /* ---------------- 이벤트 묶기 ---------------- */
@@ -2450,6 +2824,7 @@
       stkClear: $('diary-sticker-search-clear'),
       stkNote: $('diary-sticker-note'),
       text: $('diary-text'),
+      textAdd: $('diary-text-add'),
       save: $('diary-save'),
       cancel: $('diary-cancel'),
       close: $('diary-close'),
@@ -2495,17 +2870,14 @@
         if (del) {
           e.stopPropagation();
           var did = del.getAttribute('data-stk-del');
-          if (did === TEXT_ID) {
-            if (els.text) els.text.value = '';
-            ed.text = '';
-            ed.textColor = '';
-            ed.dirty = true;
-            ed.selected = null;
-            renderStickers();
-            toast('자판 기록을 지웠어요. 저장을 눌러야 반영돼요.');
-          } else {
-            deleteSticker(did);
-          }
+          if (isTextId(did)) deleteTextBox(did);
+          else deleteSticker(did);
+          return;
+        }
+        var edBtn = e.target.closest('[data-txt-edit]');
+        if (edBtn) {
+          e.stopPropagation();
+          startTextEdit(edBtn.getAttribute('data-txt-edit'));
           return;
         }
         var step = e.target.closest('[data-stk-step]');
@@ -2513,7 +2885,7 @@
           e.stopPropagation();
           var item = step.closest('.dstk-item');
           var s = item ? itemInfo(item.getAttribute('data-stk-id')) : null;
-          if (s) setItemScale(s.id, clampScale(s.scale) + Number(step.getAttribute('data-stk-step')) * STK_STEP);
+          if (s) setItemScale(s.id, Number(s.scale) + Number(step.getAttribute('data-stk-step')) * STK_STEP);
         }
       });
     }
@@ -2547,19 +2919,37 @@
         drawStickerPanel();
       });
     }
-    /* 자판 기록 — 입력하는 대로 보드 위 글상자에 바로 나타납니다. */
+    /* 자판 기록 — 여기는 늘 '새 글상자'를 쓰는 칸입니다.
+       글을 치면 그때 고른 색으로 보드에 미리보기(점선 상자)가 먼저 보이고,
+       ➕ 글상자 추가를 누르면 그 자리·크기·너비 그대로 독립된 글상자 하나가 됩니다. */
     if (els.text) {
       els.text.addEventListener('input', function () {
-        var had = !!(ed.text && ed.text.trim());
-        ed.text = els.text.value;
-        var has = !!ed.text.trim();
-        /* 빈 자리에 처음 글을 치면 그때 고른 색으로 새 글상자가 만들어집니다.
-           이미 있던 글상자의 글은 이어 쓰거나 고쳐 써도 처음 만든 색 그대로입니다. */
-        if (!had && has) ed.textColor = ed.color;
-        else if (had && !has) ed.textColor = '';
+        if (ed.txtEdit) {
+          /* ✏️로 고치는 중인 글상자의 글만 바꿉니다 — 색·자리·크기·너비는 그대로. */
+          var ebox = findText(ed.txtEdit);
+          if (ebox) ebox.text = els.text.value;
+          ed.dirty = true;
+          renderStickers();
+          return;
+        }
+        var hadDraft = ed.draft;
+        ensureDraft();
+        if (!ed.draft) {
+          if (ed.selected === DRAFT_ID) ed.selected = null;
+        } else if (!hadDraft) {
+          ed.selected = DRAFT_ID;
+        }
         ed.dirty = true;
         renderStickers();
       });
+      els.text.addEventListener('keydown', function (e) {
+        if (e.key !== 'Enter' || !(e.ctrlKey || e.metaKey)) return;
+        e.preventDefault();
+        addTextFromInput();
+      });
+    }
+    if (els.textAdd) {
+      els.textAdd.addEventListener('click', function () { addTextFromInput(); });
     }
     if (els.photoBtn && els.photoInput) {
       els.photoBtn.addEventListener('click', function () { els.photoInput.click(); });
@@ -2791,7 +3181,15 @@
         status: st.status,
         sha: st.sha,
         color: ed.color,
-        textColor: ed.textColor,
+        selected: ed.selected,
+        txtEdit: ed.txtEdit,
+        texts: ed.texts.map(function (t) {
+          return { id: t.id, text: t.text, color: t.color, x: t.x, y: t.y, scale: t.scale, w: t.w };
+        }),
+        draft: ed.draft ? {
+          id: ed.draft.id, text: ed.draft.text, x: ed.draft.x, y: ed.draft.y,
+          scale: ed.draft.scale, w: ed.draft.w
+        } : null,
         trace: {
           on: !!ed.traceUrl, opacity: ed.traceOpacity, hidden: ed.traceHidden,
           x: ed.traceX, y: ed.traceY, scale: ed.traceScale, unlocked: ed.traceUnlocked

@@ -15,7 +15,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<link rel="stylesheet" href="styles.css?v=44">
+<link rel="stylesheet" href="styles.css?v=45">
 <link rel="stylesheet" href="english.css?v=42">
 <link rel="stylesheet" href="stocks.css?v=42">
 </head>
@@ -211,7 +211,7 @@
         </div>
         <div class="year-tabs" id="diary-years" role="group" aria-label="연도 선택"></div>
       </div>
-      <p class="diary-hint" id="diary-hint">날짜 칸을 누르면 그 칸이 그대로 커져요. 펜으로 쓰거나 색칠하고, 📷 사진을 배경에 깔고 스티커도 붙일 수 있어요. 붙인 스티커나 자판으로 쓴 글을 누르면 ↘ 손잡이나 −/+ 로 옮기고 크기를 바꿀 수 있어요.</p>
+      <p class="diary-hint" id="diary-hint">날짜 칸을 누르면 그 칸이 그대로 커져요. 펜으로 쓰거나 색칠하고, 📷 사진을 배경에 깔고 스티커도 붙일 수 있어요. 자판에 글을 쓰고 ➕ 글상자 추가를 누르면 글상자가 스티커처럼 하나씩 따로 올라가요.</p>
       <div class="months" id="diary-months"></div>
       <div class="months-foot" id="diary-sentinel">
         <button type="button" class="diary-more" id="diary-more">다음 달 더 보기 ⌄</button>
@@ -1479,8 +1479,10 @@
         <div class="dstk-grid" id="diary-sticker-grid" role="group" aria-label="스티커 고르기"></div>
         <div class="dstk-note" id="diary-sticker-note" aria-live="polite" hidden></div>
       </div>
-      <label class="diary-textlabel" for="diary-text">자판 기록</label>
-      <textarea class="input diary-textarea" id="diary-text" rows="3" placeholder="오늘은 어떤 하루였나요?"></textarea>
+      <label class="diary-textlabel" for="diary-text">자판 기록 <span class="diary-textlabel-sub">— 새 글상자 하나씩 추가</span></label>
+      <textarea class="input diary-textarea" id="diary-text" rows="3" placeholder="새로 올릴 글을 쓰세요. 위에서 고른 색이 이 글상자 글자색이 돼요."></textarea>
+      <button type="button" class="diary-textadd" id="diary-text-add">➕ 글상자 추가</button>
+      <p class="diary-texthint">글상자는 스티커처럼 여러 개를 따로 올릴 수 있어요. 이미 올린 글상자는 색이 그대로이고, 끌어서 옮기고 ↔(좌우 너비)·↘(글자 크기)로 달력 끝까지 늘릴 수 있어요.</p>
     </div>
     <div class="sheet-actions">
       <button type="button" class="btn-soft" id="diary-cancel">취소</button>
@@ -1493,7 +1495,7 @@
 <script src="vault.js?v=39"></script>
 <script src="sync.js?v=39"></script>
 <script src="secret.js?v=39"></script>
-<script src="diary.js?v=49"></script>
+<script src="diary.js?v=50"></script>
 <script src="english.js?v=42"></script>
 <script src="stocks-core.js?v=40"></script>
 <script src="stocks-quotes.js?v=39"></script>
